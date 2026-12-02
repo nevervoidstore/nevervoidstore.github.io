@@ -157,7 +157,7 @@ footer a{font-weight:700;color:var(--ink)}
 .hp-psg p{color:var(--muted);font-size:16px;max-width:400px;margin:0 0 24px}
 .hp-mk{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .hp-mk a{text-decoration:none;color:var(--ink);text-align:center;font-size:14px;font-weight:600}
-.hp-mk img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#fff;margin-bottom:8px}
+.hp-mk img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:8px;background:#fbf6ec;mix-blend-mode:multiply;margin-bottom:8px}
 .hp-xm{display:grid;grid-template-columns:1fr 1fr;border-radius:6px;overflow:hidden;background:var(--green);color:#fff}
 .hp-xtx{padding:48px}
 .hp-xm h2{font-family:Fraunces,serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.08;margin:10px 0 12px;text-align:left;color:#fff}
