@@ -713,7 +713,7 @@ const extraCss = `
 .card .buy{margin-top:6px}
 .crumbs{font-size:13px;color:var(--muted);padding:18px 0 0}
 .crumbs a{color:var(--muted)}
-.pdp{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;padding:22px 0 48px;align-items:start}
+.pdp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;padding:22px 0 48px;align-items:start}
 .gal-col{position:sticky;top:80px;align-self:start}
 .views{display:flex;gap:10px;margin-top:12px}
 .views .view{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;color:var(--muted)}
@@ -1034,7 +1034,7 @@ body.co-lock{overflow:hidden}
 @media (max-width:760px){
   .posts{grid-template-columns:1fr}
   .hide-sm{display:none}
-  .pdp{grid-template-columns:1fr;gap:22px}
+  .pdp{grid-template-columns:minmax(0,1fr);gap:22px}
   .gal-col{position:static}
   .pdp .gallery{position:relative;top:auto;padding:20px}
   .ig.corp{white-space:nowrap;padding:7px 11px;font-size:13px}
