@@ -1,0 +1,38 @@
+// Share images (1200x630) for Send a Wish: a real-mug preview of a sample wish with the occasion's line pattern.
+// Rendered with the site's own mug engine, so the picture matches what the page makes. Output: site/images/og-wish-<slug>.jpg
+const {chromium} = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const SITE = path.join(__dirname, '..', 'site'), OCC = JSON.parse(fs.readFileSync(path.join(__dirname, 'wish', 'occasions.json'), 'utf8'));
+const TYPES = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.json':'application/json','.svg':'image/svg+xml'};
+const srv = http.createServer((q, r) => { let f = path.join(SITE, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
+  fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, {'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream'}); r.end(d); } }); });
+const fonts = `<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">`;
+const SAMPLE = {christmas:["Merry Christmas, Dearest Mom","Priya"], newyear:["Here's to a happy new year","Arjun"], birthday:["Happy birthday, Appa!","Meera"], anniversary:["Happy anniversary, my love","Rahul"],
+  love:["You make every day brighter","Kiran"], mom:["Best Amma in the world","Ananya"], dad:["To the best dad ever","Rohan"], friend:["To my partner in crime","Divya"],
+  thanks:["Thank you for everything","Sneha"], congrats:["So proud of you!","Vikram"], pets:["To the best dog mom ever","Bruno"]};
+(async () => {
+  await new Promise(ok => srv.listen(0, ok)); const port = srv.address().port, b = await chromium.launch();
+  const p = await b.newPage({viewport: {width: 1200, height: 630}});
+  await p.goto(`http://127.0.0.1:${port}/send-a-wish-custom-mug/`); await p.waitForFunction(() => window.NVMug, null, {timeout: 20000}); await p.waitForTimeout(800);
+  const jobs = [["", "christmas"], ...Object.entries(OCC).map(([k, x]) => [x.seo.slug, k])];
+  for (const [slug, k] of jobs) {
+    const s = SAMPLE[k] || [OCC[k].def, "Priya"];
+    const imgs = await p.evaluate(async ([k, wish, by]) => { const M = window.NVMug, pr = M.newPrint(), d = {kind: "wish", occ: k, wish, by, art: "patternlabel", color: "white"};
+      await M.render(pr, d); const out = []; for (const v of ["r", "l"]) { const c = document.createElement("canvas"); c.width = c.height = 620; await M.wrapMug(pr, v, c, "white"); out.push(c.toDataURL("image/png")); out.bg = out.bg || Array.from(c.getContext("2d").getImageData(4, 4, 1, 1).data.slice(0, 3)); } return out.concat([out.bg]); }, [k, s[0], s[1]]);
+    const o = OCC[k], head = slug ? o.seo.h1.replace(/ wish mug$/i, "") : "Send a Wish";
+    await p.setContent(`<body style="margin:0;width:1200px;height:630px;background:#fbf6ec;font-family:'DM Sans',sans-serif;display:flex;align-items:center;overflow:hidden">${fonts}
+      <div style="width:520px;padding-left:56px;flex:none;box-sizing:border-box">
+        <div style="font-family:Fraunces,serif;font-weight:700;font-size:26px;color:#1c2420">NevervoidStore</div>
+        <div style="margin-top:26px;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:${o.ink}">${head}</div>
+        <div style="font-family:Fraunces,serif;font-weight:700;font-size:52px;line-height:1.04;color:#1c2420;margin:10px 0 18px">Write your wish.<br><i style="font-weight:500;color:#1f4d36">We put it on a mug.</i></div>
+        <div style="font-size:22px;color:#5d6862;line-height:1.4">Type it, add your name and see your mug live before you buy.</div>
+        <div style="display:inline-block;margin-top:26px;background:#1f4d36;color:#fff;font-weight:700;font-size:22px;padding:14px 26px;border-radius:12px">Try it now →</div>
+      </div>
+      <div style="width:600px;height:540px;margin:0 40px 0 40px;background:rgb(${imgs[2].join(",")});border-radius:28px;display:flex;align-items:center;justify-content:center;gap:0;flex:none;overflow:hidden">
+        <img src="${imgs[0]}" style="width:310px;height:310px;display:block">
+        <img src="${imgs[1]}" style="width:280px;height:280px;display:block;margin-top:40px">
+      </div></body>`);
+    await p.waitForTimeout(700);
+    await p.screenshot({path: path.join(SITE, "images", `og-wish${slug ? "-" + slug : ""}.jpg`), type: "jpeg", quality: 86});
+  }
+  await b.close(); srv.close(); console.log("og-wish: " + jobs.length + " share images");
+})().catch(e => { console.error("og-wish failed:", e.message); srv.close(); process.exit(1); });

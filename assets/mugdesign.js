@@ -136,7 +136,9 @@
     florals:   { label: "Flowers" },
     hearts:    { label: "Hearts" },
     laurel:    { label: "Golden wreath" },
-    stars:     { label: "Stars" }
+    stars:     { label: "Stars" },
+    pattern:   { label: "Line pattern", pattern: true },
+    patternlabel: { label: "Pattern + title", pattern: true, label2: true }
   };
   function occ(d) { var o = (window.NV_WISH && window.NV_WISH.occ) || {}; return o[d.occ] || o.christmas || { title: "", ink: "#b3202a", accent: "#1c603a", gold: "#c9a24a", def: "Merry Christmas, Dearest Mom" }; }
   var artCache = {};
@@ -244,9 +246,111 @@
     }
     ctx.restore();
   }
+  // ---------- line-art patterns for the design side (one doodle set per occasion) ----------
+  function P(ctx) { return ctx; }
+  var ICON = {
+    paw: function (c) { c.beginPath(); c.moveTo(-24, 30); c.bezierCurveTo(-34, 6, -12, -8, 0, -8); c.bezierCurveTo(12, -8, 34, 6, 24, 30); c.bezierCurveTo(14, 40, -14, 40, -24, 30); c.stroke();
+      [[-30, -22, 9, 12, -0.4], [-11, -38, 9, 12, -0.1], [11, -38, 9, 12, 0.1], [30, -22, 9, 12, 0.4]].forEach(function (t) { c.beginPath(); c.ellipse(t[0], t[1], t[2], t[3], t[4], 0, 7); c.stroke(); }); },
+    bone: function (c) { [[-32, -10], [-32, 10], [32, -10], [32, 10]].forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], 10, 0, 7); c.stroke(); }); c.save(); c.fillStyle = "#fff"; c.fillRect(-33, -8, 66, 16); c.restore(); c.beginPath(); c.moveTo(-30, -8); c.lineTo(30, -8); c.moveTo(-30, 8); c.lineTo(30, 8); c.stroke(); },
+    heart: function (c) { heart(c, 0, -26, 34); c.stroke(); },
+    star: function (c) { star(c, 0, 0, 40, 5, 0.45); c.stroke(); },
+    sparkle: function (c) { c.beginPath(); c.moveTo(0, -38); c.quadraticCurveTo(4, -4, 38, 0); c.quadraticCurveTo(4, 4, 0, 38); c.quadraticCurveTo(-4, 4, -38, 0); c.quadraticCurveTo(-4, -4, 0, -38); c.stroke(); },
+    snowflake: function (c) { for (var i = 0; i < 3; i++) { c.save(); c.rotate(i * Math.PI / 3); c.beginPath(); c.moveTo(0, -40); c.lineTo(0, 40);
+      [-1, 1].forEach(function (s) { c.moveTo(0, s * 24); c.lineTo(-10, s * 34); c.moveTo(0, s * 24); c.lineTo(10, s * 34); }); c.stroke(); c.restore(); } },
+    tree: function (c) { c.beginPath(); c.moveTo(0, -44); c.lineTo(-20, -14); c.lineTo(-10, -14); c.lineTo(-28, 12); c.lineTo(-14, 12); c.lineTo(-34, 36); c.lineTo(34, 36); c.lineTo(14, 12); c.lineTo(28, 12); c.lineTo(10, -14); c.lineTo(20, -14); c.closePath(); c.stroke();
+      c.beginPath(); c.moveTo(-6, 36); c.lineTo(-6, 48); c.lineTo(6, 48); c.lineTo(6, 36); c.stroke(); },
+    bauble: function (c) { c.beginPath(); c.arc(0, 8, 32, 0, 7); c.stroke(); c.strokeRect(-9, -34, 18, 10); c.beginPath(); c.arc(0, -40, 6, Math.PI, 0); c.stroke();
+      c.beginPath(); c.moveTo(-30, 0); c.quadraticCurveTo(0, 16, 30, 0); c.moveTo(-28, 20); c.quadraticCurveTo(0, 34, 28, 20); c.stroke(); },
+    gift: function (c) { c.strokeRect(-30, -10, 60, 46); c.strokeRect(-36, -22, 72, 12); c.beginPath(); c.moveTo(0, -22); c.lineTo(0, 36); c.stroke();
+      c.beginPath(); c.ellipse(-12, -32, 12, 7, 0.4, 0, 7); c.ellipse(12, -32, 12, 7, -0.4, 0, 7); c.stroke(); },
+    candycane: function (c) { c.beginPath(); c.moveTo(8, 44); c.lineTo(8, -20); c.arc(-8, -20, 16, 0, Math.PI, true); c.lineTo(-24, -10); c.stroke();
+      [-6, 8, 22, 36].forEach(function (y) { c.beginPath(); c.moveTo(1, y); c.lineTo(15, y - 10); c.stroke(); }); },
+    holly: function (c) { [-0.7, 0.7].forEach(function (a) { c.save(); c.rotate(a); c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(16, -20, 0, -44); c.quadraticCurveTo(-16, -20, 0, 0); c.moveTo(0, -4); c.lineTo(0, -38); c.stroke(); c.restore(); }); [[-7, 6], [7, 6], [0, 16]].forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], 7, 0, 7); c.stroke(); }); },
+    bell: function (c) { c.beginPath(); c.moveTo(-30, 26); c.quadraticCurveTo(-24, 20, -22, -6); c.quadraticCurveTo(-20, -34, 0, -34); c.quadraticCurveTo(20, -34, 22, -6); c.quadraticCurveTo(24, 20, 30, 26); c.closePath(); c.stroke();
+      c.beginPath(); c.arc(0, 34, 7, 0, 7); c.moveTo(0, -34); c.lineTo(0, -42); c.stroke(); },
+    balloon: function (c) { c.beginPath(); c.ellipse(0, -14, 26, 32, 0, 0, 7); c.stroke(); c.beginPath(); c.moveTo(-5, 22); c.lineTo(5, 22); c.lineTo(0, 17); c.closePath(); c.stroke();
+      c.beginPath(); c.moveTo(0, 22); c.bezierCurveTo(-10, 32, 10, 38, 0, 50); c.stroke(); },
+    cake: function (c) { c.strokeRect(-34, 4, 68, 32); c.strokeRect(-24, -16, 48, 20); c.beginPath(); c.moveTo(-34, 16); c.quadraticCurveTo(-25, 24, -17, 16); c.quadraticCurveTo(-8, 24, 0, 16); c.quadraticCurveTo(8, 24, 17, 16); c.quadraticCurveTo(25, 24, 34, 16); c.stroke();
+      [-12, 0, 12].forEach(function (x) { c.beginPath(); c.moveTo(x, -16); c.lineTo(x, -30); c.moveTo(x, -34); c.quadraticCurveTo(x + 5, -40, x, -46); c.quadraticCurveTo(x - 5, -40, x, -34); c.stroke(); }); },
+    partyhat: function (c) { c.beginPath(); c.moveTo(-26, 36); c.lineTo(0, -32); c.lineTo(26, 36); c.closePath(); c.stroke(); c.beginPath(); c.arc(0, -38, 7, 0, 7); c.stroke();
+      c.beginPath(); c.moveTo(-16, 10); c.lineTo(10, -8); c.moveTo(-20, 26); c.lineTo(18, 2); c.stroke(); },
+    confetti: function (c) { c.beginPath(); c.moveTo(-34, 24); c.bezierCurveTo(-20, -10, 0, 30, 10, 0); c.bezierCurveTo(16, -18, 30, -10, 34, -26); c.stroke(); c.strokeRect(-26, -30, 10, 10); c.beginPath(); c.arc(24, 22, 5, 0, 7); c.stroke(); c.beginPath(); c.moveTo(-4, -26); c.lineTo(6, -16); c.stroke(); },
+    ring: function (c) { c.beginPath(); c.arc(0, 12, 26, 0, 7); c.stroke(); c.beginPath(); c.moveTo(-12, -16); c.lineTo(0, -30); c.lineTo(12, -16); c.lineTo(0, -10); c.closePath(); c.stroke(); },
+    flower: function (c) { for (var i = 0; i < 5; i++) { var a = i * Math.PI * 2 / 5; c.beginPath(); c.ellipse(Math.cos(a) * 18, Math.sin(a) * 18, 14, 9, a, 0, 7); c.stroke(); } c.beginPath(); c.arc(0, 0, 7, 0, 7); c.stroke(); },
+    tulip: function (c) { c.beginPath(); c.moveTo(-18, -30); c.lineTo(-9, -18); c.lineTo(0, -32); c.lineTo(9, -18); c.lineTo(18, -30); c.quadraticCurveTo(22, -4, 0, 0); c.quadraticCurveTo(-22, -4, -18, -30); c.stroke();
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 44); c.moveTo(0, 30); c.quadraticCurveTo(-20, 22, -22, 6); c.quadraticCurveTo(-6, 14, 0, 30); c.stroke(); },
+    leaf: function (c) { c.beginPath(); c.moveTo(-30, 30); c.quadraticCurveTo(-30, -24, 30, -30); c.quadraticCurveTo(24, 30, -30, 30); c.moveTo(-30, 30); c.lineTo(14, -14); c.stroke(); },
+    cup: function (c) { c.beginPath(); c.moveTo(-26, -8); c.lineTo(-22, 34); c.lineTo(18, 34); c.lineTo(22, -8); c.closePath(); c.stroke(); c.beginPath(); c.arc(26, 10, 10, -1.4, 1.6); c.stroke();
+      [-10, 6].forEach(function (x) { c.beginPath(); c.moveTo(x, -16); c.bezierCurveTo(x - 8, -24, x + 8, -30, x, -40); c.stroke(); }); },
+    tie: function (c) { c.beginPath(); c.moveTo(-10, -40); c.lineTo(10, -40); c.lineTo(6, -30); c.lineTo(-6, -30); c.closePath(); c.moveTo(-6, -30); c.lineTo(-14, 26); c.lineTo(0, 42); c.lineTo(14, 26); c.lineTo(6, -30); c.stroke(); },
+    moustache: function (c) { c.beginPath(); c.moveTo(0, -4); c.bezierCurveTo(-10, -16, -30, -14, -36, 4); c.bezierCurveTo(-40, 14, -46, 4, -44, -2); c.bezierCurveTo(-38, 22, -10, 14, 0, 4); c.bezierCurveTo(10, 14, 38, 22, 44, -2); c.bezierCurveTo(46, 4, 40, 14, 36, 4); c.bezierCurveTo(30, -14, 10, -16, 0, -4); c.stroke(); },
+    glasses: function (c) { c.beginPath(); c.arc(-20, 0, 15, 0, 7); c.stroke(); c.beginPath(); c.arc(20, 0, 15, 0, 7); c.stroke(); c.beginPath(); c.moveTo(-5, -2); c.quadraticCurveTo(0, -8, 5, -2); c.moveTo(-35, -2); c.lineTo(-44, -10); c.moveTo(35, -2); c.lineTo(44, -10); c.stroke(); },
+    smiley: function (c) { c.beginPath(); c.arc(0, 0, 34, 0, 7); c.stroke(); c.beginPath(); c.arc(-12, -8, 3, 0, 7); c.arc(12, -8, 3, 0, 7); c.stroke(); c.beginPath(); c.arc(0, 2, 18, 0.3, Math.PI - 0.3); c.stroke(); },
+    trophy: function (c) { c.beginPath(); c.moveTo(-22, -34); c.lineTo(22, -34); c.quadraticCurveTo(22, 6, 0, 10); c.quadraticCurveTo(-22, 6, -22, -34); c.stroke();
+      c.beginPath(); c.arc(-24, -20, 10, 1.6, 4.6); c.moveTo(24, -30); c.arc(24, -20, 10, -1.6, 1.6); c.moveTo(0, 10); c.lineTo(0, 24); c.stroke(); c.strokeRect(-16, 24, 32, 12); },
+    gradcap: function (c) { c.beginPath(); c.moveTo(-42, -10); c.lineTo(0, -28); c.lineTo(42, -10); c.lineTo(0, 8); c.closePath(); c.stroke(); c.beginPath(); c.moveTo(-24, 0); c.lineTo(-24, 22); c.quadraticCurveTo(0, 34, 24, 22); c.lineTo(24, 0); c.moveTo(42, -10); c.lineTo(42, 22); c.stroke(); },
+    firework: function (c) { for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6; c.beginPath(); c.moveTo(Math.cos(a) * 12, Math.sin(a) * 12); c.lineTo(Math.cos(a) * (i % 2 ? 30 : 42), Math.sin(a) * (i % 2 ? 30 : 42)); c.stroke(); } },
+    champagne: function (c) { c.beginPath(); c.moveTo(-16, -40); c.lineTo(16, -40); c.quadraticCurveTo(18, -6, 0, 0); c.quadraticCurveTo(-18, -6, -16, -40); c.moveTo(0, 0); c.lineTo(0, 32); c.moveTo(-14, 36); c.lineTo(14, 36); c.stroke(); c.beginPath(); c.arc(-4, -22, 3, 0, 7); c.arc(6, -30, 3, 0, 7); c.stroke(); },
+    clock: function (c) { c.beginPath(); c.arc(0, 0, 34, 0, 7); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -22); c.moveTo(0, 0); c.lineTo(14, 8); c.stroke(); },
+    fish: function (c) { c.beginPath(); c.moveTo(-30, 0); c.quadraticCurveTo(0, -26, 20, 0); c.quadraticCurveTo(0, 26, -30, 0); c.moveTo(20, 0); c.lineTo(38, -16); c.lineTo(38, 16); c.closePath(); c.stroke(); c.beginPath(); c.arc(-14, -4, 3, 0, 7); c.stroke(); },
+    ball: function (c) { c.beginPath(); c.arc(0, 0, 32, 0, 7); c.stroke(); c.beginPath(); c.moveTo(-28, -14); c.quadraticCurveTo(0, 4, 28, -14); c.moveTo(-28, 14); c.quadraticCurveTo(0, -4, 28, 14); c.stroke(); },
+    envelope: function (c) { c.strokeRect(-36, -24, 72, 48); c.beginPath(); c.moveTo(-36, -24); c.lineTo(0, 6); c.lineTo(36, -24); c.stroke(); }
+  };
+  var PATTERN_SETS = {
+    christmas: ["tree", "snowflake", "bauble", "gift", "candycane", "holly", "star", "bell"],
+    newyear: ["firework", "star", "champagne", "clock", "sparkle", "confetti"],
+    birthday: ["balloon", "cake", "gift", "partyhat", "star", "confetti"],
+    anniversary: ["heart", "ring", "flower", "sparkle", "envelope"],
+    love: ["heart", "ring", "envelope", "flower", "sparkle"],
+    mom: ["flower", "tulip", "heart", "leaf", "cup"],
+    dad: ["cup", "tie", "glasses", "moustache", "star"],
+    friend: ["smiley", "star", "heart", "sparkle", "cup"],
+    thanks: ["flower", "heart", "leaf", "sparkle", "star"],
+    congrats: ["trophy", "gradcap", "star", "confetti", "sparkle", "firework"],
+    pets: ["paw", "bone", "heart", "ball", "fish", "paw"]
+  };
+  // fills x0..x0+w, y0..y0+h with an evenly scattered doodle pattern of the occasion's line icons
+  function drawPattern(ctx, occKey, o, x0, y0, w, h, cell) {
+    var set = PATTERN_SETS[occKey] || PATTERN_SETS.christmas, R = rng(11 + occKey.length * 7), cols = [o.ink, o.accent, o.gold];
+    var nx = Math.max(2, Math.round(w / cell)), ny = Math.max(2, Math.round(h / cell)), cw = w / nx, ch = h / ny, k = 0;
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
+      var x = x0 + (i + 0.5 + (j % 2 ? 0.25 : -0.25)) * cw + (R() - 0.5) * cw * 0.2, y = y0 + (j + 0.5) * ch + (R() - 0.5) * ch * 0.2;
+      var s = Math.min(cw, ch) / 100 * (0.72 + R() * 0.12), icon = set[(i + j * 2 + k) % set.length];
+      ctx.save(); ctx.translate(x, y); ctx.rotate((R() - 0.5) * 0.6); ctx.scale(s, s);
+      ctx.strokeStyle = cols[(i + j) % 3]; ctx.lineWidth = 4.6; ICON[icon](ctx); ctx.restore();
+      if (R() < 0.5) { ctx.fillStyle = cols[(i + j + 1) % 3]; ctx.beginPath(); ctx.arc(x + cw * 0.45, y + ch * 0.42, Math.min(cw, ch) * 0.025, 0, 7); ctx.fill(); }
+    }
+    ctx.restore();
+  }
+  // a calm white label with the occasion title, on top of the pattern
+  function patternLabel(ctx, o, cx, cy, w) {
+    if (!o.title) return;
+    var h = w * 0.42; ctx.save(); ctx.fillStyle = "#fff"; ctx.strokeStyle = o.gold; ctx.lineWidth = Math.max(2, w * 0.008);
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cx - w / 2, cy - h / 2, w, h, h * 0.22) : ctx.rect(cx - w / 2, cy - h / 2, w, h); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cx - w / 2 + w * 0.03, cy - h / 2 + w * 0.03, w * 0.94, h - w * 0.06, h * 0.18) : 0; ctx.lineWidth = Math.max(1, w * 0.003); ctx.stroke();
+    ctx.fillStyle = o.ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var words = o.title.split(" "), ls = o.title.length > 12 && words.length > 1 ? [words.slice(0, Math.ceil(words.length / 2)).join(" "), words.slice(Math.ceil(words.length / 2)).join(" ")] : [o.title];
+    var sz = h * (ls.length > 1 ? 0.36 : 0.52); ctx.font = "700 " + sz + "px NVDancing, cursive";
+    ls.forEach(function (l) { while (ctx.measureText(l).width > w * 0.84 && sz > 10) { sz -= 2; ctx.font = "700 " + sz + "px NVDancing, cursive"; } });
+    ls.forEach(function (l, i) { ctx.fillStyle = i ? o.accent : o.ink; ctx.fillText(l, cx, cy + (i - (ls.length - 1) / 2) * sz * 1.02); });
+    ctx.restore();
+  }
   // the artwork side, also used for the small design cards
-  function drawArtSide(ctx, d, cx, cy, bw, bh) {
+  function drawArtSide(ctx, d, cx, cy, bw, bh, full) {
     var o = occ(d), key = WISH_ART[d.art] ? d.art : (o.arts || ["reindeer"])[0];
+    if (WISH_ART[key].pattern) {
+      var ok = window.NV_WISH && window.NV_WISH.occ[d.occ] ? d.occ : "christmas";
+      if (full) {   // print: the pattern covers the whole back half of the mug, fading out before the wish side
+        drawPattern(ctx, ok, o, 0, 40, 1330, 990, 205);
+        var g = ctx.createLinearGradient(1130, 0, 1330, 0); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(1, "#fff"); ctx.fillStyle = g; ctx.fillRect(1130, 0, 210, 1040);
+        if (WISH_ART[key].label2) patternLabel(ctx, o, cx, cy, 660);
+      } else {
+        drawPattern(ctx, ok, o, cx - bw / 2, cy - bh / 2, bw, bh, bw / 3.6);
+        if (WISH_ART[key].label2) patternLabel(ctx, o, cx, cy, bw * 0.78);
+      }
+      return Promise.resolve();
+    }
     if (WISH_ART[key].img) return wishArt(key).then(function (im) { if (!im) return; var r = Math.min(bw / im.width, bh / im.height), w = im.width * r, h = im.height * r; ctx.drawImage(im, cx - w / 2, cy - h / 2, w, h); });
     if (WISH_ART[key].type) { drawType(ctx, key, cx, cy, bw, bh, o); return Promise.resolve(); }
     var mh = bh * 0.7; drawMotif(ctx, key, cx, cy - bh * 0.12, bw, mh, o);
@@ -265,7 +369,7 @@
     fitFont(ctx, "By: " + (by || "Your name"), "NVScript, cursive", 400, 64, 40, 560); ctx.fillText("By: " + (by || "Your name"), FRONT, 900);
     ctx.fillStyle = o.gold; ctx.fillRect(0, 1048, PW, 5); ctx.fillRect(0, 1064, PW, 2);
     // artwork side, kept inside the face-on zone
-    return drawArtSide(ctx, d, BACK, 540, 640, 860);
+    return drawArtSide(ctx, d, BACK, 540, 640, 860, true);
   }
   // small preview of a design for the picker
   function artThumb(canvas, d) {

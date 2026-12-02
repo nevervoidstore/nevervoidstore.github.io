@@ -6,9 +6,10 @@
   "accent": "#2a6f97",
   "gold": "#d4a537",
   "arts": [
+   "patternlabel",
+   "pattern",
    "script",
-   "bold",
-   "badge"
+   "bold"
   ],
   "def": "Happy Birthday, my favourite person",
   "wishes": [
@@ -31,9 +32,10 @@
   "accent": "#7a5c3e",
   "gold": "#c9a24a",
   "arts": [
+   "patternlabel",
+   "pattern",
    "script",
-   "bold",
-   "badge"
+   "bold"
   ],
   "def": "Happy Anniversary, my love",
   "wishes": [
@@ -56,9 +58,10 @@
   "accent": "#8a2f4a",
   "gold": "#d4a537",
   "arts": [
+   "patternlabel",
+   "pattern",
    "script",
-   "bold",
-   "badge"
+   "bold"
   ],
   "def": "You are my favourite hello",
   "wishes": [
@@ -81,9 +84,10 @@
   "accent": "#5f7f5a",
   "gold": "#c9a24a",
   "arts": [
+   "patternlabel",
+   "pattern",
    "script",
-   "bold",
-   "badge"
+   "bold"
   ],
   "def": "To the best Amma in the world",
   "wishes": [
@@ -106,9 +110,10 @@
   "accent": "#a4772e",
   "gold": "#c9a24a",
   "arts": [
+   "patternlabel",
+   "pattern",
    "script",
-   "bold",
-   "badge"
+   "bold"
   ],
   "def": "To the best Appa in the world",
   "wishes": [
@@ -131,9 +136,10 @@
   "accent": "#d0567a",
   "gold": "#d4a537",
   "arts": [
+   "patternlabel",
+   "pattern",
    "script",
-   "bold",
-   "badge"
+   "bold"
   ],
   "def": "To my partner in crime",
   "wishes": [
@@ -156,9 +162,10 @@
   "accent": "#b8742a",
   "gold": "#c9a24a",
   "arts": [
+   "patternlabel",
+   "pattern",
    "script",
-   "bold",
-   "badge"
+   "bold"
   ],
   "def": "Thank you for everything you do",
   "wishes": [
@@ -181,9 +188,10 @@
   "accent": "#c0392b",
   "gold": "#d4a537",
   "arts": [
+   "patternlabel",
+   "pattern",
    "script",
-   "bold",
-   "badge"
+   "bold"
   ],
   "def": "So proud of you. Congratulations!",
   "wishes": [
@@ -206,10 +214,10 @@
   "accent": "#1c603a",
   "gold": "#c9a24a",
   "arts": [
-   "reindeer",
-   "snowglobe",
-   "santa",
-   "gnomes"
+   "patternlabel",
+   "pattern",
+   "script",
+   "bold"
   ],
   "def": "Merry Christmas, Dearest Mom",
   "wishes": [
@@ -232,10 +240,10 @@
   "accent": "#b8742a",
   "gold": "#d4a537",
   "arts": [
+   "patternlabel",
+   "pattern",
    "script",
-   "bold",
-   "badge",
-   "snowglobe"
+   "bold"
   ],
   "def": "Happy New Year, my favourite person",
   "wishes": [
@@ -249,6 +257,32 @@
    "h1": "New Year wish mug",
    "title": "Personalised New Year Mug with Your Own Wish",
    "desc": "A New Year mug with your own words and name. Pick a design, see it live, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi."
+  }
+ },
+ "pets": {
+  "label": "Pet lovers",
+  "title": "Pawsome Love",
+  "ink": "#7a4a2a",
+  "accent": "#2a6f97",
+  "gold": "#d4a537",
+  "arts": [
+   "patternlabel",
+   "pattern",
+   "script",
+   "bold"
+  ],
+  "def": "To the best dog mom ever",
+  "wishes": [
+   "To the best dog mom ever",
+   "Proud cat parent",
+   "Life is better with paws",
+   "Bruno's favourite human"
+  ],
+  "seo": {
+   "slug": "pet-lovers",
+   "h1": "Pet lover wish mug",
+   "title": "Personalised Pet Lover Mug with Your Own Message",
+   "desc": "A mug for every dog or cat lover with your own words, your name and a paw-print pattern. Made to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi."
   }
  }
 }

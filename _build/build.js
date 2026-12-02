@@ -611,7 +611,7 @@ function wishPage(start) {
   const jsonld = [{"@context":"https://schema.org","@type":"Product","name": o ? o.seo.title : "Send a Wish Custom Mug","description":desc,"image":`${BASE}/images/send-a-wish.jpg`,"brand":{"@type":"Brand","name":"NevervoidStore"},
     "offers":{"@type":"Offer","priceCurrency":"INR","price":String(price),"availability":"https://schema.org/MadeToOrder","url":url}}];
   const first = start || WISH_DEFAULT;
-  return `${head({title, desc, url, image:`${BASE}/images/send-a-wish.jpg`, root:rel, jsonld})}
+  return `${head({title, desc, url, image:`${BASE}/images/og-wish${o ? "-" + o.seo.slug : ""}.jpg`, root:rel, jsonld})}
 <body>
 ${header(rel,"shop")}
 <main class="wrap cm sw">

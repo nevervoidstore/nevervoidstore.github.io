@@ -9,6 +9,7 @@ python3 src/corp.py
 node src/prices.js
 node src/apply_admin.js
 node src/images.js
+node src/og_wish.js
 node src/google_feed.js
 node src/llms_txt.js
 (cd site && python3 ../src/catalog_feed.py)
