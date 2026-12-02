@@ -46,6 +46,11 @@ jobs:
           npm install playwright@1 > /dev/null
           npx playwright install --with-deps chromium
 
+      - name: Tools for customer review photos and videos
+        run: |
+          pip install --quiet pillow || pip install --quiet --break-system-packages pillow
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
       - name: Build
         working-directory: ${{ runner.temp }}/work
         run: ./build.sh

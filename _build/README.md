@@ -6,7 +6,8 @@
 3. **Mug artwork stays exactly as uploaded to Printrove.** Prefer Printrove's own mock-ups for the product photos, cropped (never resized) to the same framing as every other mug, or the handle/inside colour options won't line up. `add_mug.py` does this. After adding a mug, check it with a coloured handle (e.g. Red).
 4. **Never mention AI, the supplier, or where/how products are made.** No fake reviews.
 5. **Always pull the repo and copy `_build` first** (other sessions may have changed it), then build with `build.sh` and copy only changed files.
-6. **Don't change prices, descriptions, checkout or Razorpay** without the owner's approval.
+6. **Real photos only.** "Real photos" sections (`realphotos/`) show only genuine photos/videos of delivered products. Customer photos/videos appear only after the owner sets Show = yes; `review_media.py` fetches just those.
+7. **Don't change prices, descriptions, checkout or Razorpay** without the owner's approval.
 
 ## Adding a new mug
 `python3 _build/add_mug.py <slug> <print.png> <printrove-front.png> <printrove-back.png>`, add the product to `realmugs.js`, then run `build.sh`.

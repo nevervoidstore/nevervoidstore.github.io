@@ -1366,13 +1366,21 @@ function galleryHtml(p) {
 function petGal(p, html) { const h = petHost(p); return h ? html.replace(/<\/div>$/, h + "</div>") : html; }
 
 // ---------- reviews (approved in the Sheet) ----------
+// real photos and videos of delivered products (src/realphotos/realphotos.json), shown on the product page and the homepage
+const REALPH = (() => { try { return JSON.parse(fs.readFileSync(path.join(SRC, "realphotos", "realphotos.json"), "utf8")); } catch (e) { return {}; } })();
+function realBlock(p, root, withLink) {
+  const r = REALPH[p.slug]; if (!r) return "";
+  const P = `${root}images/real-photos/`;
+  return `<section class="real" aria-label="${esc(r.title)}"><div class="real-tx"><span class="real-badge">📸 Real photos</span><h2>${withLink ? "Real mugs, real photos" : esc(r.title)}</h2><p>${esc(r.caption)}</p>${withLink ? `<a class="hp-btn" href="${root}products/${p.slug}.html">See this mug</a>` : ""}</div>
+  <div class="real-media">${r.video ? `<video class="real-v" src="${P}${r.video}" poster="${P}${r.poster}" muted loop playsinline autoplay preload="metadata" aria-label="Video of the real ${esc(p.name)}"></video>` : ""}${(r.photos || []).slice(0, withLink ? 3 : 4).map(f => `<img src="${P}${f}" alt="${esc(r.alt || p.name)}" width="900" height="1200" loading="lazy">`).join("")}</div></section>`;
+}
 function reviewsFor(p) {
   const n = p.name.toLowerCase(), sl = p.slug;
   return ADMIN.REVIEWS.filter(r => { const t = r.product.toLowerCase(); return t && (t.includes(sl) || t.includes(n) || n.includes(t)); });
 }
 function stars(n) { return `<span class="rv-stars" aria-label="${n} out of 5 stars">${"★".repeat(n)}<span>${"★".repeat(5 - n)}</span></span>`; }
 function reviewCards(list) {
-  return list.map(r => `<figure class="rv"><div>${stars(r.rating)}</div><blockquote>${esc(r.text)}</blockquote><figcaption>${esc(r.name)}${r.city ? ", " + esc(r.city) : ""}</figcaption></figure>`).join("");
+  return list.map(r => `<figure class="rv">${r.video ? `<video class="rv-m" src="/images/reviews/${r.video}" poster="/images/reviews/${r.poster}" controls muted playsinline preload="none"></video>` : r.photo ? `<img class="rv-m" src="/images/reviews/${r.photo}" alt="Customer photo from ${esc(r.name)}" loading="lazy">` : ""}<div>${stars(r.rating)}</div><blockquote>${esc(r.text)}</blockquote><figcaption>${esc(r.name)}${r.city ? ", " + esc(r.city) : ""}</figcaption></figure>`).join("");
 }
 function reviewsBlock(list, title) {
   if (!list.length) return "";
@@ -1436,6 +1444,8 @@ ${header("../","")}
       ${reviewsBlock(reviewsFor(p), "What customers say")}
     </div>
   </section>
+  ${realBlock(p, "../", false)}
+  <p class="rv-ask">📷 Bought this? <a href="${POL.CONTACT.reviewForm || ("https://wa.me/" + POL.CONTACT.whatsapp + "?text=" + encodeURIComponent("Hi! Here's a photo of my " + p.name + " for your reviews:"))}" rel="noopener">Share a photo or video of yours</a>. We add it here once approved.</p>
   <section class="related">
     <h2>You might also like</h2>
     <div class="grid">${related.map(r => card(r, "../")).join("\n")}</div>
@@ -1500,6 +1510,7 @@ ${(() => {
       <div class="hp-h"><h2 id="hp-feat">Featured</h2><a href="#shop">View all →</a></div>
       <div class="hp-fp">${FEATURED.map(p => pcard(p, kindOf(p))).join("")}</div>
     </section>
+    ${(() => { const rp = PRODUCTS.find(p => REALPH[p.slug]); return rp ? `<div class="hp-sec hp-tight">${realBlock(rp, "", true)}</div>` : ""; })()}
 
     <section class="hp-sec hp-tight hp-rail" aria-labelledby="hp-cases">
       <div class="hp-h"><h2 id="hp-cases">Phone cases</h2><a href="cases/">See all ${CASES.length} designs →</a></div>
@@ -1731,6 +1742,12 @@ fs.writeFileSync(path.join(OUT,"404.html"), `${head({title:"Page not found | Nev
 </script>${footer("/")}`);
 // image manifest for the renderer
 fs.writeFileSync(path.join(SRC,"images.json"), JSON.stringify(PRODUCTS.map(p=>({slug:p.slug, cat:p.cat, art:p.art, photo: p.photoSrc || null, name:p.name, type:typeLabel(p), price:p.price, sale: SALE.on ? salePrice(p) : null, pct: SALE.pct})), null, 0));
+// approved customer review photos/videos (downloaded by review_media.py)
+fs.mkdirSync(path.join(OUT,"images","reviews"),{recursive:true});
+if (fs.existsSync(path.join(SRC,".reviewmedia"))) for (const f of fs.readdirSync(path.join(SRC,".reviewmedia"))) fs.copyFileSync(path.join(SRC,".reviewmedia",f), path.join(OUT,"images","reviews",f));
+// copy real photos/videos of delivered products
+fs.mkdirSync(path.join(OUT,"images","real-photos"),{recursive:true});
+for (const f of fs.readdirSync(path.join(SRC,"realphotos"))) if (!/\.json$/.test(f)) fs.copyFileSync(path.join(SRC,"realphotos",f), path.join(OUT,"images","real-photos",f));
 // copy mug photos
 fs.mkdirSync(path.join(OUT,"images","mugs"),{recursive:true});
 for (const f of fs.readdirSync(path.join(SRC,"realmugs"))) if (!/-print\.png$/.test(f)) fs.copyFileSync(path.join(SRC,"realmugs",f), path.join(OUT,"images","mugs",f));

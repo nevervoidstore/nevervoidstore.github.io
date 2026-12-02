@@ -3,6 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 node src/sheet.js
+python3 src/review_media.py || echo "review media skipped"
 NV_DUMP=src/.products.json node src/build.js
 python3 src/corp.py
 node src/prices.js

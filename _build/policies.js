@@ -1,6 +1,7 @@
 // Trust & policy pages. Fill CONTACT, then rebuild. Empty values are left out of the pages.
 const CONTACT = {
-  adminSheet: "",   // link to the admin Google Sheet (shared "Anyone with the link: Viewer")
+  adminSheet: "",
+  reviewForm: "",   // link to the Google Form where customers leave a review with an optional photo or video; empty = WhatsApp   // link to the admin Google Sheet (shared "Anyone with the link: Viewer")
   businessName: "NevervoidStore",
   legalName: "Nevervoid Photography",
   founder: "Antony Pratap",

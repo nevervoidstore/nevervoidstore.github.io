@@ -51,7 +51,8 @@ const PRICES = {};
 const REVIEWS = (data.reviews || []).filter(r => yes(r.show) && String(r.review || "").trim()).map(r => ({
   name: String(r.name || "").trim().split(/\s+/)[0].slice(0, 20) || "Customer", city: String(r.city || "").trim().slice(0, 24),
   product: String(r.product || "").trim(), rating: Math.max(1, Math.min(5, parseInt(r.rating, 10) || 5)),
-  text: String(r.review).trim().slice(0, 400), date: String(r.date || "").trim().slice(0, 10)
+  text: String(r.review).trim().slice(0, 400), date: String(r.date || "").trim().slice(0, 10),
+  photo: r.photo_local || "", video: r.video_local || "", poster: r.poster_local || ""
 }));
 
 module.exports = { data, cities: C, cutLong, cutShort, SALE, PRICES, REVIEWS, replaceText };

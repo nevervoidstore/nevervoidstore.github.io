@@ -32,10 +32,14 @@ async function tab(name) {
     const out = { fetched: new Date().toISOString() };
     const s = await tab("Settings"); out.settings = Object.fromEntries(s.filter(r => r.setting).map(r => [key(r.setting), r.value]));
     out.prices = await tab("Prices");
-    // reviews: either a "Reviews" tab or the Google Form's "Form responses 1" tab, with a Show column added
-    out.reviews = await tab("Reviews").catch(() => tab("Form responses 1")).catch(() => []);
-    out.reviews = out.reviews.map(r => ({ date: r.timestamp || r.date || "", name: r.your_name || r.name || "", city: r.your_city || r.city || "", product: r.what_did_you_buy || r.product || "",
-      rating: r.rating || r.stars || "", review: r.your_review || r.review || "", show: r.show || "" }));
+    // reviews: the "Reviews" tab plus the Google Form's "Form responses 1" tab (both need a Show column set to yes to appear)
+    const pick = (r, re) => { const k = Object.keys(r).find(k => re.test(k)); return k ? r[k] : ""; };
+    const rv = [...await tab("Reviews").catch(() => []), ...await tab("Form responses 1").catch(() => [])];
+    const seen = new Set();
+    out.reviews = rv.map(r => ({ date: r.timestamp || r.date || "", name: r.your_name || r.name || "", city: r.your_city || r.city || "", product: r.what_did_you_buy || r.product || "",
+      rating: r.rating || r.stars || "", review: r.your_review || r.review || "", show: r.show || "",
+      photo: pick(r, /photo|picture|image/), video: pick(r, /video/) }))
+      .filter(r => r.review && !seen.has(r.name + r.review) && seen.add(r.name + r.review));
     fs.writeFileSync(FILE, JSON.stringify(out, null, 1));
     console.log(`sheet: settings ${Object.keys(out.settings).length}, prices ${out.prices.length}, reviews ${out.reviews.length}`);
   } catch (e) { console.log("sheet: could not read (" + e.message + "), using saved settings"); }
