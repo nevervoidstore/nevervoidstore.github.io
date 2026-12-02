@@ -7,7 +7,8 @@
 4. **Never mention AI, the supplier, or where/how products are made.** No fake reviews.
 5. **Always pull the repo and copy `_build` first** (other sessions may have changed it), then build with `build.sh` and copy only changed files.
 6. **Real photos only.** "Real photos" sections (`realphotos/`) show only genuine photos/videos of delivered products. Customer photos/videos appear only after the owner sets Show = yes; `review_media.py` fetches just those.
-7. **Don't change prices, descriptions, checkout or Razorpay** without the owner's approval.
+7. **Check every screen before publishing layout changes.** Run `check_devices.js` (10 phone/tablet/desktop sizes, portrait and landscape): no cropped product images, no sideways scrolling.
+8. **Don't change prices, descriptions, checkout or Razorpay** without the owner's approval.
 
 ## Adding a new mug
 `python3 _build/add_mug.py <slug> <print.png> <printrove-front.png> <printrove-back.png>`, add the product to `realmugs.js`, then run `build.sh`.
