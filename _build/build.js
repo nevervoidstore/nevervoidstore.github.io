@@ -1623,7 +1623,23 @@ fs.writeFileSync(path.join(OUT,"robots.txt"), `User-agent: *\nAllow: /\n\nSitema
 const urls = [BASE+"/", BASE+"/custom-mug/", BASE+"/"+FAMILY_PATH+"/", BASE+"/"+WISH_PATH+"/", ...Object.values(WISH_OCC).map(x => `${BASE}/${WISH_PATH}/${x.seo.slug}/`), BASE+"/team/", BASE+"/cases/", BASE+"/initials/", ...INITIALS().map(p => `${BASE}/initials/${p.letter.toLowerCase()}/`), BASE+"/corporate.html", BASE+"/blog/index.html", ...PAGES.map(pg=>`${BASE}/policies/${pg.slug}.html`), ...POSTS.map(p=>`${BASE}/blog/${p.slug}.html`), ...PRODUCTS.map(p=>`${BASE}/products/${p.slug}.html`)];
 fs.writeFileSync(path.join(OUT,"sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT,"404.html"), `${head({title:"Page not found | Nevervoid Store", desc:"This page doesn't exist. Browse our Christmas mugs, pet mugs and phone cases.", url:BASE+"/404.html", image:BASE+"/images/og-home.jpg", root:"/"})}
-<body>${header("/","")}<main class="wrap" style="text-align:center;padding:80px 20px"><h1 style="font-family:Fraunces,serif;font-size:40px">This page wandered off</h1><p style="color:var(--muted);margin:10px 0 24px">Let's get you back to the mugs.</p><a class="buy" style="display:inline-block;padding:12px 22px" href="/index.html">Browse all products</a></main>${footer("/")}`);
+<body>${header("/","")}<main class="wrap" style="text-align:center;padding:80px 20px"><h1 style="font-family:Fraunces,serif;font-size:40px">This page wandered off</h1><p style="color:var(--muted);margin:10px 0 24px">Let's get you back to the mugs.</p><a class="buy" style="display:inline-block;padding:12px 22px" href="/index.html">Browse all products</a></main><script>
+// Old links (from the earlier Shopify store, Google, ads or shares) go to the closest page instead of a dead end
+(function () {
+  var p = location.pathname.toLowerCase().replace(/\\/+$/, ""), go = null;
+  var MAP = [[/^\\/policies\\/(contact|contact-information)/, "/policies/contact.html"], [/^\\/policies\\/(refund|return)/, "/policies/returns.html"],
+    [/^\\/policies\\/shipping/, "/policies/shipping.html"], [/^\\/policies\\/privacy/, "/policies/privacy.html"], [/^\\/policies\\/terms/, "/policies/terms.html"],
+    [/^\\/pages\\/(about|our-story)/, "/policies/about.html"], [/^\\/pages\\/contact/, "/policies/contact.html"], [/^\\/(blogs?)(\\/|$)/, "/blog/"],
+    [/^\\/(cart|checkout|account|search)/, "/index.html#shop"], [/^\\/collections\\/[^/]*case/, "/cases/"], [/^\\/collections(\\/|$)/, "/index.html#shop"]];
+  if (!/\\/products\\//.test(p)) for (var i = 0; i < MAP.length && !go; i++) if (MAP[i][0].test(p)) go = MAP[i][1];
+  if (!go && /^\\/(collections\\/[^/]+\\/)?products\\//.test(p)) {   // an old product link: pick the product with the most words in common
+    var want = p.split("/").pop().replace(/\\.html$/, "").split(/[-_]+/).filter(function (w) { return w.length > 2 && !/^(christmas|mug|mugs|glass|phone|case|cases|iphone|the|for|and|with|custom|gift)$/.test(w); }), best = null, top = 0;
+    ${JSON.stringify(PRODUCTS.map(p => p.slug))}.forEach(function (s) { var n = 0, ws = s.split("-"); want.forEach(function (w) { if (ws.indexOf(w) >= 0) n++; }); if (/dachshund|sausage/.test(p) && s.indexOf("sausage") >= 0) n += 2; if (n > top) { top = n; best = s; } });
+    go = best && top >= 1 ? "/products/" + best + ".html" : (/case|iphone/.test(p) ? "/cases/" : "/index.html#shop");
+  }
+  if (go) location.replace(go + location.search);
+})();
+</script>${footer("/")}`);
 // image manifest for the renderer
 fs.writeFileSync(path.join(SRC,"images.json"), JSON.stringify(PRODUCTS.map(p=>({slug:p.slug, cat:p.cat, art:p.art, photo: p.photoSrc || null, name:p.name, type:typeLabel(p), price:p.price, sale: SALE.on ? salePrice(p) : null, pct: SALE.pct})), null, 0));
 // copy mug photos
