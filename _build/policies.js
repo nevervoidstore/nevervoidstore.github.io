@@ -49,7 +49,7 @@ const PAGES = [
 <p>For now we deliver to <strong>Bengaluru, Chennai, Mumbai, Hyderabad and Kochi</strong>. More cities are coming soon. <a href="https://wa.me/${CONTACT.whatsapp}?text=Hi%20Antony!%20Please%20let%20me%20know%20when%20you%20deliver%20to%20my%20city.">Ask us to let you know</a>.</p>
 <h2>How long it takes</h2>
 <table><thead><tr><th>Stage</th><th>Time</th></tr></thead><tbody>
-<tr><td>Delivery to our cities</td><td>Usually 5–9 days from your order</td></tr>
+<tr><td>Delivery to our cities</td><td>Usually 4–9 days from your order</td></tr>
 <tr><td>Custom pet portraits</td><td>Printing starts after you approve your preview</td></tr>
 </tbody></table>
 <p>For delivery before Christmas, order by <strong>14 December</strong>.</p>

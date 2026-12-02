@@ -25,7 +25,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4d36'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-weight='700' font-size='18' fill='%23fbf6ec'%3EN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/store.css?v=0b1c59bd">
+<link rel="stylesheet" href="assets/store.css?v=12f9c537">
 <link rel="stylesheet" href="assets/festive.css?v=48c35cd2">
 <script defer src="assets/festive.js?v=97035389"></script>
 <script defer src="assets/chat.js?v=3714bfa3"></script>
@@ -35,17 +35,18 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-29306NLS2P"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-29306NLS2P');</script>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','185720795222527');fbq('track','PageView');window.nvTrack=function(e,p){p=p||{};try{fbq('track',e,p)}catch(x){}try{var m={ViewContent:'view_item',Lead:'generate_lead',InitiateCheckout:'begin_checkout',Purchase:'purchase'}[e]||e,g={currency:p.currency||'INR',value:+p.value||0};if(p.content_name||p.content_ids)g.items=[{item_id:String((p.content_ids||[])[0]||p.content_name),item_name:p.content_name||''}];if(m==='purchase')g.transaction_id=new URLSearchParams(location.search).get('razorpay_payment_id')||('nv'+Date.now());gtag('event',m,g)}catch(x){}};</script>
 </head>
-<body>
+<body class="home">
 <header>
   <div class="wrap">
     <a class="logo" href="index.html">NevervoidStore</a>
+    <nav class="hnav" aria-label="Main"><a class="navlink on" href="index.html#shop">Shop</a><a class="navlink" href="index.html#personalise">Personalised</a><a class="navlink" href="index.html#occasions">Gifts</a><a class="navlink" href="cases/">Phone cases</a><a class="navlink" href="corporate.html">Corporate</a></nav>
     <div class="nav">
-      <a class="navlink hide-sm on" href="index.html">Shop</a>
-      <a class="navlink" href="blog/index.html">Blog</a>
-      <a class="ig corp" href="corporate.html">Corporate gifting</a>
-      <a class="ig-icon" href="https://instagram.com/nevervoidstore" rel="noopener" aria-label="NevervoidStore on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+      <button class="hbtn" type="button" data-search aria-label="Search products"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      <a class="ig-icon hide-sm" href="https://instagram.com/nevervoidstore" rel="noopener" aria-label="NevervoidStore on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+      <button class="hbtn hmenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hdrawer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
+  <nav class="hdrawer" id="hdrawer" aria-label="Menu" hidden><a href="index.html#shop">Shop</a><a href="index.html#personalise">Personalised</a><a href="index.html#occasions">Gifts</a><a href="cases/">Phone cases</a><a href="corporate.html">Corporate</a><a href="blog/index.html">Blog</a><a href="https://instagram.com/nevervoidstore" rel="noopener">Instagram</a></nav>
 </header>
 <div class="trustbar" role="note"><div class="wrap tb-in">
   <span>A brand by <a href="https://nevervoid.com" rel="noopener">Nevervoid Photography</a></span>
@@ -56,25 +57,79 @@
   <span class="tb-mob">📍 We deliver to <b>Bengaluru · Chennai · Mumbai · Hyderabad · Kochi</b></span>
 </div></div>
 <main id="top">
+
   <div class="wrap">
-    <section class="hero hero2">
-      <span class="eyebrow">🎄 Christmas 2026 · order by 14 Dec</span>
-      <h1>Mugs &amp; phone cases, <em>made personal</em></h1>
-      <p>Add a name, a family nickname or your pet's photo. See it before you buy.</p>
-      <div class="pz" role="list">
-        <a class="pz-t" role="listitem" href="custom-mug/"><img src="/images/custom-name-mug.jpg" alt="" width="620" height="620"><span>✏️ Their name</span></a>
-        <a class="pz-t" role="listitem" href="family-mug/"><img src="/images/family-mug.jpg" alt="" width="620" height="620"><span>👵 Ajji, Amma…</span></a>
-        <a class="pz-t" role="listitem" href="products/custom-pet-portrait-mug.html"><img src="/images/pet-mug.jpg" alt="" width="620" height="620"><span>🐾 Your pet</span></a>
-        <a class="pz-t" role="listitem" href="send-a-wish-custom-mug/"><img src="/images/send-a-wish.jpg" alt="" width="620" height="620"><span>💌 Your wish</span></a>
+    <section class="hp-hero">
+      <div>
+        <div class="hp-kick">Personalised gifts · made to order</div>
+        <h1>Make everyday things <em>personal</em></h1>
+        <p>Thoughtful mugs, personalised gifts and phone cases made just for you.</p>
+        <div class="hp-ctas"><a class="hp-btn" href="#shop">Explore the collection</a><a class="hp-lnk" href="#personalise">Shop personalised gifts</a></div>
+        <div class="hp-meta"><b>Delivered in 4–9 days</b> to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi</div>
       </div>
-      <a class="pz-more" href="#filters">Or shop ready-made designs ↓</a>
+      <div class="hp-hg">
+        <a href="custom-mug/"><img src="/images/custom-name-mug.jpg" alt="Personalised name mug" width="620" height="620"><span>Their name</span></a>
+        <a href="products/custom-pet-portrait-mug.html"><img src="/images/pet-mug.jpg" alt="Custom pet portrait mug" width="620" height="620"><span>Your pet</span></a>
+        <a href="cases/"><img src="/images/products/nordic-ornaments-glass-phone-case.jpg" alt="Glass phone case" width="1000" height="1000"><span>Phone cases</span></a>
+        <a href="send-a-wish-custom-mug/"><img src="/images/send-a-wish.jpg" alt="Mug with your own wish" width="620" height="620"><span>Your wish</span></a>
+      </div>
     </section>
-    <ul class="trust2" aria-label="Why shop with us">
-      <li>📍 Bengaluru · Chennai · Mumbai · Hyderabad · Kochi</li>
-      <li>📦 Delivered in 3–9 days</li>
-      <li>🔒 Safe UPI &amp; card payment</li>
-      <li><a href="policies/returns.html">🔄 Free replacement if damaged</a></li>
-    </ul>
+
+    <section class="hp-sec hp-first" aria-labelledby="hp-cat">
+      <div class="hp-h"><h2 id="hp-cat">Shop by category</h2></div>
+      <div class="hp-cats">
+        <a class="hp-cat" href="#personalise"><div class="hp-ph"><img src="/images/family-mug.jpg" alt="Personalised family mug" width="620" height="620" loading="lazy"></div><h3>Personalised Mugs</h3><p>Add a name, message or personal touch.</p><span class="hp-go">Shop →</span></a>
+        <a class="hp-cat" href="index.html#pets"><div class="hp-ph"><img src="/images/products/life-is-better-with-dogs-mug.jpg" alt="Life Is Better With Dogs mug" width="1000" height="1000" loading="lazy"></div><h3>Pet Gifts</h3><p>Celebrate the companions who make life special.</p><span class="hp-go">Shop →</span></a>
+        <a class="hp-cat" href="cases/"><div class="hp-ph hp-trio"><img src="/images/cases/designs/nordic-ornaments-sm.webp" alt="" width="480" height="640" loading="lazy"><img src="/images/cases/designs/christmas-elf-village-sm.webp" alt="" width="480" height="640" loading="lazy"><img src="/images/cases/designs/golden-reindeer-sm.webp" alt="" width="480" height="640" loading="lazy"><b class="hp-cnt">55 designs</b></div><h3>Phone Cases</h3><p>Find a design that suits your phone.</p><span class="hp-go">Shop →</span></a>
+        <a class="hp-cat" href="index.html#christmas"><div class="hp-ph"><img src="/images/products/dear-santa-i-can-explain-mug.jpg" alt="Dear Santa, I Can Explain mug" width="1000" height="1000" loading="lazy"></div><h3>Ready-made Gifts</h3><p>Thoughtful designs, ready to gift.</p><span class="hp-go">Shop →</span></a>
+      </div>
+    </section>
+
+    <section class="hp-sec hp-tight" aria-labelledby="hp-feat">
+      <div class="hp-h"><h2 id="hp-feat">Featured</h2><a href="#shop">View all →</a></div>
+      <div class="hp-fp"><a class="hp-pc" href="products/sausage-dog-christmas-mug.html"><div class="hp-ph"><img src="/images/products/sausage-dog-christmas-mug.jpg" alt="Sausage Dog Christmas Mug" width="1000" height="1000" loading="lazy"></div><div class="hp-t">Mug · 11oz</div><h3>Sausage Dog Christmas Mug</h3><div class="hp-pr">₹359<s>₹449</s><i>−20%</i></div></a><a class="hp-pc" href="products/christmas-elf-village-glass-phone-case.html"><div class="hp-ph"><img src="/images/products/christmas-elf-village-glass-phone-case.jpg" alt="Christmas Elf Village Glass Case" width="1000" height="1000" loading="lazy"></div><div class="hp-t">Glass phone case</div><h3>Christmas Elf Village Glass Case</h3><div class="hp-pr">₹559<s>₹699</s><i>−20%</i></div></a><a class="hp-pc" href="products/i-regret-nothing-christmas-cat-mug.html"><div class="hp-ph"><img src="/images/products/i-regret-nothing-christmas-cat-mug.jpg" alt="I Regret Nothing Christmas Cat Mug" width="1000" height="1000" loading="lazy"></div><div class="hp-t">Mug · 11oz</div><h3>I Regret Nothing Christmas Cat Mug</h3><div class="hp-pr">₹359<s>₹449</s><i>−20%</i></div></a><a class="hp-pc" href="products/baubles-and-gold-reindeer-glass-phone-case.html"><div class="hp-ph"><img src="/images/products/baubles-and-gold-reindeer-glass-phone-case.jpg" alt="Baubles &amp; Gold Reindeer Glass Case" width="1000" height="1000" loading="lazy"></div><div class="hp-t">Glass phone case</div><h3>Baubles &amp; Gold Reindeer Glass Case</h3><div class="hp-pr">₹559<s>₹699</s><i>−20%</i></div></a><a class="hp-pc" href="products/dear-santa-i-can-explain-mug.html"><div class="hp-ph"><img src="/images/products/dear-santa-i-can-explain-mug.jpg" alt="Dear Santa, I Can Explain Mug" width="1000" height="1000" loading="lazy"></div><div class="hp-t">Mug · 11oz</div><h3>Dear Santa, I Can Explain Mug</h3><div class="hp-pr">₹359<s>₹449</s><i>−20%</i></div></a><a class="hp-pc" href="products/knitted-christmas-puppies-glass-phone-case.html"><div class="hp-ph"><img src="/images/products/knitted-christmas-puppies-glass-phone-case.jpg" alt="Knitted Christmas Puppies Glass Case" width="1000" height="1000" loading="lazy"></div><div class="hp-t">Glass phone case</div><h3>Knitted Christmas Puppies Glass Case</h3><div class="hp-pr">₹559<s>₹699</s><i>−20%</i></div></a></div>
+    </section>
+
+    <section class="hp-sec hp-tight hp-rail" aria-labelledby="hp-cases">
+      <div class="hp-h"><h2 id="hp-cases">Phone cases</h2><a href="cases/">See all 55 designs →</a></div>
+      <p class="hp-note">📱 For iPhone 11–17, Galaxy S22–S25 and OnePlus 11 &amp; 12 · pick your phone on the next page</p>
+      <div class="hp-fp hp-fp8"><a class="hp-pc" href="products/snowy-gnome-glass-phone-case.html"><div class="hp-ph"><img src="/images/products/snowy-gnome-glass-phone-case.jpg" alt="Snowy Gnome" width="1000" height="1000" loading="lazy"></div><h3>Snowy Gnome</h3><div class="hp-pr">₹559<s>₹699</s><i>−20%</i></div></a><a class="hp-pc" href="products/pink-christmas-trees-glass-phone-case.html"><div class="hp-ph"><img src="/images/products/pink-christmas-trees-glass-phone-case.jpg" alt="Pink Christmas Trees" width="1000" height="1000" loading="lazy"></div><h3>Pink Christmas Trees</h3><div class="hp-pr">₹559<s>₹699</s><i>−20%</i></div></a><a class="hp-pc" href="products/candy-cane-pattern-glass-phone-case.html"><div class="hp-ph"><img src="/images/products/candy-cane-pattern-glass-phone-case.jpg" alt="Candy Cane Pattern" width="1000" height="1000" loading="lazy"></div><h3>Candy Cane Pattern</h3><div class="hp-pr">₹559<s>₹699</s><i>−20%</i></div></a><a class="hp-pc" href="products/three-gnomes-glass-phone-case.html"><div class="hp-ph"><img src="/images/products/three-gnomes-glass-phone-case.jpg" alt="Three Gnomes" width="1000" height="1000" loading="lazy"></div><h3>Three Gnomes</h3><div class="hp-pr">₹559<s>₹699</s><i>−20%</i></div></a><a class="hp-pc" href="products/midnight-baubles-glass-phone-case.html"><div class="hp-ph"><img src="/images/products/midnight-baubles-glass-phone-case.jpg" alt="Midnight Baubles" width="1000" height="1000" loading="lazy"></div><h3>Midnight Baubles</h3><div class="hp-pr">₹559<s>₹699</s><i>−20%</i></div></a><a class="hp-pc" href="products/santa-by-the-tree-glass-phone-case.html"><div class="hp-ph"><img src="/images/products/santa-by-the-tree-glass-phone-case.jpg" alt="Santa by the Tree" width="1000" height="1000" loading="lazy"></div><h3>Santa by the Tree</h3><div class="hp-pr">₹559<s>₹699</s><i>−20%</i></div></a><a class="hp-pc" href="products/ice-blue-wonderland-glass-phone-case.html"><div class="hp-ph"><img src="/images/products/ice-blue-wonderland-glass-phone-case.jpg" alt="Ice Blue Wonderland" width="1000" height="1000" loading="lazy"></div><h3>Ice Blue Wonderland</h3><div class="hp-pr">₹559<s>₹699</s><i>−20%</i></div></a><a class="hp-pc" href="products/festive-puppies-glass-phone-case.html"><div class="hp-ph"><img src="/images/products/festive-puppies-glass-phone-case.jpg" alt="Festive Puppies" width="1000" height="1000" loading="lazy"></div><h3>Festive Puppies</h3><div class="hp-pr">₹559<s>₹699</s><i>−20%</i></div></a></div>
+    </section>
+  </div>
+
+  <section class="hp-sec hp-ps" id="personalise" aria-labelledby="hp-ps"><div class="wrap hp-psg">
+    <div><div class="hp-kick">Personalise</div><h2 id="hp-ps">Made for someone special</h2><p>Turn a favourite photograph, name or memory into something you can use and cherish. See it before you buy.</p><a class="hp-btn" href="custom-mug/">Explore personalised gifts</a></div>
+    <div class="hp-mk">
+      <a href="custom-mug/"><img src="/images/custom-name-mug.jpg" alt="" width="620" height="620" loading="lazy">Name</a>
+      <a href="family-mug/"><img src="/images/family-mug.jpg" alt="" width="620" height="620" loading="lazy">Ajji · Amma</a>
+      <a href="products/custom-pet-portrait-mug.html"><img src="/images/pet-mug.jpg" alt="" width="620" height="620" loading="lazy">Pet photo</a>
+      <a href="send-a-wish-custom-mug/"><img src="/images/send-a-wish.jpg" alt="" width="620" height="620" loading="lazy">Your wish</a>
+      <a href="initials/"><img src="/images/mugs/christmas-initial-a-mug-b.webp" alt="" width="620" height="620" loading="lazy">Initial A–Z</a>
+    </div>
+  </div></section>
+
+  <div class="wrap">
+    <section class="hp-sec" aria-labelledby="hp-xm"><div class="hp-xm">
+      <div class="hp-xtx"><div class="hp-kick">Christmas 2026</div><h2 id="hp-xm">The Christmas collection</h2><p>Festive mugs and glass cases for everyone on your list. Order by 14 December for Christmas delivery.</p><a class="hp-btn" href="index.html#christmas">Shop Christmas collection</a></div>
+      <div class="hp-xim"><img src="/images/products/not-guilty-just-festive-mug.jpg" alt="Not Guilty, Just Festive mug" width="1000" height="1000" loading="lazy"><img src="/images/products/golden-reindeer-glass-phone-case.jpg" alt="Golden Reindeer glass phone case" width="1000" height="1000" loading="lazy"></div>
+    </div></section>
+
+    <section class="hp-sec hp-tight" id="occasions" aria-labelledby="hp-oc">
+      <div class="hp-h"><h2 id="hp-oc">Shop by occasion</h2></div>
+      <div class="hp-oc"><a href="index.html#christmas">🎄 Christmas</a><a href="send-a-wish-custom-mug/birthday/">🎂 Birthday</a><a href="send-a-wish-custom-mug/mom/">💐 For Mom</a><a href="send-a-wish-custom-mug/dad/">👔 For Dad</a><a href="send-a-wish-custom-mug/anniversary/">💞 Anniversary</a><a href="index.html#pets">🐾 Pet lovers</a><a href="family-mug/">👵 Family</a><a href="send-a-wish-custom-mug/thank-you/">🙏 Thank you</a><a href="corporate.html">🏢 Office &amp; team</a></div>
+    </section>
+
+    <section class="hp-sec hp-tight" aria-label="Why NevervoidStore">
+      <div class="hp-wy">
+        <div><b>Made to order</b><span>Printed fresh for you, not pulled from a shelf.</span></div>
+        <div><b>See it first</b><span>Live preview of your name, wish or pet before you pay.</span></div>
+        <div><b>Safe payment</b><span>UPI, cards and netbanking through Razorpay.</span></div>
+        <div><b>Free replacement</b><span>If it arrives damaged or wrong. <a href="policies/returns.html">Details</a></span></div>
+      </div>
+    </section>
+  </div>
+  <div class="wrap" id="shop">
+    <div class="hp-h hp-all"><h2>All products</h2></div>
     <div class="filters" id="filters">
       <button class="on" data-f="all">All</button>
       <button data-f="christmas">🎄 Christmas</button>
@@ -288,9 +343,11 @@
   <div class="faq">
     <h2>Questions</h2>
     <details><summary>Can I personalise a mug or case?</summary><p>Yes. Add a name on the <a href="custom-mug/">name mug</a>, a family nickname like Ajji or Amma on the <a href="family-mug/">family mug</a>, your own message on <a href="send-a-wish-custom-mug/">Send a Wish</a>, or upload your pet's photo for a <a href="products/custom-pet-portrait-mug.html">pet mug</a> or <a href="products/custom-pet-iphone-case.html">pet case</a>. You see the design before you buy.</p></details>
-    <details><summary>When will my order arrive?</summary><p>Usually within 3–9 days, often sooner in big cities. You'll get tracking on WhatsApp once it ships.</p></details>
+    <details><summary>When will my order arrive?</summary><p>Usually within 4–9 days, often sooner in big cities. You'll get tracking on WhatsApp once it ships.</p></details>
     <details><summary>Do you do bulk or corporate orders?</summary><p>Yes. See our <a href="corporate.html">corporate gifting page</a> for logo mugs, team pet mugs and bulk pricing from ₹319 a piece.</p></details>
     <details><summary>What if it arrives damaged?</summary><p>Send us a photo or unboxing video within 48 hours of delivery and we'll ship a free replacement.</p></details>
+    <details><summary>How can I pay?</summary><p>Securely online through Razorpay with UPI, debit or credit card, or netbanking. You get a receipt by email straight away.</p></details>
+    <details><summary>Can I return or exchange an order?</summary><p>Every piece is made to order for you, so we can't take back items for a change of mind. If anything arrives damaged, defective or wrong, we replace it free. See our <a href="policies/returns.html">returns policy</a>.</p></details>
   </div>
   <p class="intro-seo">Nevervoid Store makes Christmas mugs, pet mugs, custom pet portrait mugs and glass phone cases to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi. Each piece is printed fresh for you.</p>
 </main>
@@ -322,8 +379,9 @@
   <p>Made-to-order mugs &amp; phone cases · Delivering to Bengaluru, Chennai, Mumbai, Hyderabad &amp; Kochi · <a href="https://instagram.com/nevervoidstore" rel="noopener">@nevervoidstore</a></p>
 </footer>
 <div class="toast" id="toast"></div>
-<script src="assets/store.js?v=c424b8e9"></script>
+<script src="assets/store.js?v=54b10fab"></script>
 <script defer src="assets/report.js?v=2ea610f2"></script>
+<script defer src="assets/search.js?v=bd7cda21"></script>
 <script defer src="assets/guide.js?v=d18aea28"></script>
 </body>
 </html>

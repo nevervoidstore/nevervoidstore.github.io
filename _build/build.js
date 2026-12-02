@@ -129,16 +129,20 @@ ${metaHead()}
 }
 
 function header(root, active) {
+  const I = {search:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+    menu:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'};
+  const links = [["Shop", `${root}index.html#shop`, "shop"], ["Personalised", `${root}index.html#personalise`, ""], ["Gifts", `${root}index.html#occasions`, ""], ["Phone cases", `${root}cases/`, "cases"], ["Corporate", `${root}corporate.html`, "corp"]];
   return `<header>
   <div class="wrap">
     <a class="logo" href="${root}index.html">NevervoidStore</a>
+    <nav class="hnav" aria-label="Main">${links.map(([t, h, k]) => `<a class="navlink${active===k&&k?" on":""}" href="${h}">${t}</a>`).join("")}</nav>
     <div class="nav">
-      <a class="navlink hide-sm${active==="shop"?" on":""}" href="${root}index.html">Shop</a>
-      <a class="navlink${active==="blog"?" on":""}" href="${root}blog/index.html">Blog</a>
-      <a class="ig corp" href="${root}corporate.html">Corporate gifting</a>
-      <a class="ig-icon" href="https://instagram.com/nevervoidstore" rel="noopener" aria-label="NevervoidStore on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+      <button class="hbtn" type="button" data-search aria-label="Search products">${I.search}</button>
+      <a class="ig-icon hide-sm" href="https://instagram.com/nevervoidstore" rel="noopener" aria-label="NevervoidStore on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+      <button class="hbtn hmenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hdrawer">${I.menu}</button>
     </div>
   </div>
+  <nav class="hdrawer" id="hdrawer" aria-label="Menu" hidden>${links.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}<a href="${root}blog/index.html">Blog</a><a href="https://instagram.com/nevervoidstore" rel="noopener">Instagram</a></nav>
 </header>
 <div class="trustbar" role="note"><div class="wrap tb-in">
   <span>A brand by <a href="${POL.CONTACT.photographySite}" rel="noopener">Nevervoid Photography</a></span>
@@ -181,6 +185,7 @@ function footer(root) {
 <div class="toast" id="toast"></div>
 <script src="${root}assets/store.js"></script>
 <script defer src="${root}assets/report.js"></script>
+<script defer src="${root}assets/search.js"></script>
 <script defer src="${root}assets/guide.js"></script>
 </body>
 </html>`;
@@ -378,7 +383,7 @@ ${header("","shop")}
     <ol class="ty-steps">
       <li><b>Today:</b> we check your design and details. If anything needs confirming, we'll WhatsApp you.</li>
       <li><b>Next few days:</b> your item is made and checked.</li>
-      <li><b>5–9 days:</b> delivered to your door. We share tracking on WhatsApp.</li>
+      <li><b>4–9 days:</b> delivered to your door. We share tracking on WhatsApp.</li>
     </ol>
     <a class="buy ty-wa" id="ty-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener">Message us on WhatsApp</a>
     <a class="ty-back" href="/">Continue shopping</a>
@@ -588,7 +593,7 @@ ${header("../","shop")}
         <div class="pin-msg" hidden></div>
         <button class="buy" type="button" data-order data-nobar data-rzp="custom_pet_mug" data-id="mug-name" data-name="Family Nickname Mug" data-price="${price}">Order now · ${rupee(price)}</button>
         <img id="pimg" alt="" hidden>
-        <p class="pnote">We print exactly what you see. 11oz white ceramic mug, made to order, delivered in 5–9 days.</p>
+        <p class="pnote">We print exactly what you see. 11oz white ceramic mug, made to order, delivered in 4–9 days.</p>
       </div>
     </div>
   </section>
@@ -642,7 +647,7 @@ ${header(rel,"shop")}
         <img id="pimg" alt="" hidden>
       </div>
       <p class="sw-tag">Made personal. Made to be remembered.</p>
-      <ul class="checks"><li>We print exactly the wish you see, no edits</li><li>Made to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi in 5–9 days</li><li>Arrived broken? <a href="${rel}policies/returns.html">Free replacement or refund</a></li></ul>
+      <ul class="checks"><li>We print exactly the wish you see, no edits</li><li>Made to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi in 4–9 days</li><li>Arrived broken? <a href="${rel}policies/returns.html">Free replacement or refund</a></li></ul>
       <div id="w-admin" hidden><button id="w-dl" type="button" class="ask">Download print file (2550 × 1140)</button></div>
     </div>
   </div>
@@ -689,7 +694,16 @@ function nameMugCard(root) {
 // ---------- CSS ----------
 const extraCss = `
 .nav{display:flex;gap:8px;align-items:center}
-.navlink{font-size:14px;font-weight:500;text-decoration:none;color:var(--muted);padding:0 6px}
+.navlink{font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);padding:0 4px}
+.hnav{display:flex;gap:22px;align-items:center}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:50%}
+.hbtn:hover{background:rgba(0,0,0,.04)}
+.hmenu{display:none}
+.hdrawer{border-top:1px solid var(--line);background:var(--cream);padding:6px 20px 14px}
+.hdrawer a{display:block;padding:12px 0;font-size:17px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+.hdrawer a:last-child{border-bottom:0}
+@media (max-width:860px){.hnav{display:none}.hmenu{display:inline-flex}}
+@media (min-width:861px){.hdrawer{display:none!important}}
 .navlink.on{color:var(--ink)}
 .ig-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .ig-icon:hover{color:var(--green)}
@@ -1111,7 +1125,7 @@ const CONFIG = {
       '<button class="co-x" type="button" data-close aria-label="Close">×</button>' +
       '<h2 id="co-t">Checkout</h2>' +
       '<div class="co-sum">' + (pic ? '<img src="' + esc2(pic) + '" alt="">' : "") + '<div><b>' + esc2(name.split(" | ")[0]) + '</b>' + (name.split(" | ").length > 1 ? '<span class="co-chips">' + name.split(" | ").slice(1).map(x => '<i>' + esc2(x) + '</i>').join("") + '</span>' : "") + (model ? '<span>' + esc2(model) + '</span>' : "") +
-      '<div class="co-price">' + (was ? '<s>' + esc2(was) + '</s> ' : "") + '<b>' + rupee(price) + '</b></div><span class="co-free">Made to order · delivered in 5–9 days</span></div></div>' +
+      '<div class="co-price">' + (was ? '<s>' + esc2(was) + '</s> ' : "") + '<b>' + rupee(price) + '</b></div><span class="co-free">Made to order · delivered in 4–9 days</span></div></div>' +
       '<form class="co-form" novalidate>' +
       '<label>Full name<input name="n" autocomplete="name" required value="' + esc2(saved.n || "") + '"></label>' +
       '<label>Mobile number<input name="p" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile" required value="' + esc2(saved.p || "") + '"></label>' +
@@ -1128,7 +1142,7 @@ const CONFIG = {
         '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="13.5" r="1.5"/></svg>Wallets</span>' +
       '</div>' +
       '<div class="co-trust"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Secured by Razorpay</span>' +
-        '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>Delivered in 5–9 days</span>' +
+        '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>Delivered in 4–9 days</span>' +
         '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Free replacement if damaged</span></div>' +
       '<p class="co-note">' + (CONFIG.api ? "The secure payment window opens right here." : "Next, Razorpay’s secure page opens with your details filled in. Tap Pay there.") + ' <a href="#report" data-report>Trouble paying?</a></p>' +
       '</form></div>';
@@ -1333,7 +1347,8 @@ const CONFIG = {
       document.querySelectorAll("#grid .card").forEach(c => { c.style.display = (f==="all" || c.dataset.cat.split(" ").includes(f) || c.dataset.type===f) ? "" : "none"; });
     };
     filters.addEventListener("click", e => { const b = e.target.closest("button"); if (b){ apply(b.dataset.f); history.replaceState(null,"", b.dataset.f==="all" ? location.pathname : "#" + b.dataset.f); }});
-    const h = location.hash.slice(1); if (["christmas","pets","mug","case"].includes(h)) apply(h);
+    const go = () => { const h = location.hash.slice(1); if (["christmas","pets","mug","case"].includes(h)) { apply(h); filters.scrollIntoView({block:"start"}); } };
+    go(); window.addEventListener("hashchange", go);
   }
 })();
 `;
@@ -1388,10 +1403,10 @@ function productPage(p) {
       "aggregateRating":{"@type":"AggregateRating","ratingValue":(rv.reduce((a, r) => a + r.rating, 0) / rv.length).toFixed(1),"reviewCount":String(rv.length)},
       "review":rv.slice(0, 5).map(r => ({"@type":"Review","reviewRating":{"@type":"Rating","ratingValue":String(r.rating)},"author":{"@type":"Person","name":r.name},"reviewBody":r.text})) }); }
   const specs = p.type === "case"
-    ? [["Type","Glass phone case"],["Models",`${p.models.length} models: iPhone 11 to iPhone 17 Pro Max, Galaxy S22 Ultra to S25, OnePlus 11 to 12R`],["Print","Full-colour design, printed to order"],["Delivery","5–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]]
+    ? [["Type","Glass phone case"],["Models",`${p.models.length} models: iPhone 11 to iPhone 17 Pro Max, Galaxy S22 Ultra to S25, OnePlus 11 to 12R`],["Print","Full-colour design, printed to order"],["Delivery","4–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]]
     : p.type === "mug"
-    ? [["Type","11oz ceramic mug"],["Print","Full-colour design, printed to order"],["Theme",catLabel(p)],["Delivery","5–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]]
-    : [["Type","Printed iPhone case"],["Models","iPhone 13 to iPhone 17 Pro Max, and iPhone Air"],["Print","Full-colour design, printed to order"],["Delivery","5–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]];
+    ? [["Type","11oz ceramic mug"],["Print","Full-colour design, printed to order"],["Theme",catLabel(p)],["Delivery","4–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]]
+    : [["Type","Printed iPhone case"],["Models","iPhone 13 to iPhone 17 Pro Max, and iPhone Air"],["Print","Full-colour design, printed to order"],["Delivery","4–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]];
   return `${head({title, desc, url, image: img, type:"product", root:"../", jsonld})}
 <body>
 ${header("../","")}
@@ -1416,7 +1431,7 @@ ${header("../","")}
       <div class="buybox">
       ${orderBlock(p)}
       </div>
-      ${p.steps ? `<div class="pdp-steps"><h2>How it works</h2><ol><li>Upload a clear, well-lit photo of your pet.</li><li>Pick a style, move and zoom the photo, and add their name if you like.</li><li>Order, and send us your design in the same step.</li><li>We print exactly what you see and deliver in 5–9 days.</li></ol></div>` : ""}
+      ${p.steps ? `<div class="pdp-steps"><h2>How it works</h2><ol><li>Upload a clear, well-lit photo of your pet.</li><li>Pick a style, move and zoom the photo, and add their name if you like.</li><li>Order, and send us your design in the same step.</li><li>We print exactly what you see and deliver in 4–9 days.</li></ol></div>` : ""}
       <div class="specs"><h2>Details</h2><dl>${specs.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>
       ${reviewsBlock(reviewsFor(p), "What customers say")}
     </div>
@@ -1438,28 +1453,94 @@ function indexPage() {
     {"@context":"https://schema.org","@type":"ItemList","itemListElement":PRODUCTS.map((p,i)=>({"@type":"ListItem","position":i+1,"url":`${BASE}/products/${p.slug}.html`,"name":p.name}))}
   ];
   return `${head({title, desc, url: BASE+"/", image: BASE+"/images/og-home.jpg", root:"", jsonld})}
-<body>
+<body class="home">
 ${header("","shop")}
 <main id="top">
+${(() => {
+  // ---- homepage building blocks (prices always come from product data) ----
+  const bySlug = sl => PRODUCTS.find(p => p.slug === sl);
+  const price = p => `<div class="hp-pr">${rupee(salePrice(p))}${SALE.on ? `<s>${rupee(p.price)}</s><i>−${SALE.pct}%</i>` : ""}</div>`;
+  const pcard = (p, kind) => `<a class="hp-pc" href="products/${p.slug}.html"><div class="hp-ph"><img src="/images/products/${p.slug}.jpg" alt="${esc(p.name)}" width="1000" height="1000" loading="lazy"></div>${kind ? `<div class="hp-t">${kind}</div>` : ""}<h3>${esc(p.name)}</h3>${price(p)}</a>`;
+  const kindOf = p => p.type === "case" ? "Glass phone case" : "Mug · 11oz";
+  const FEATURED = ["sausage-dog-christmas-mug", "christmas-elf-village-glass-phone-case", "i-regret-nothing-christmas-cat-mug", "baubles-and-gold-reindeer-glass-phone-case", "dear-santa-i-can-explain-mug", "knitted-christmas-puppies-glass-phone-case"].map(bySlug).filter(Boolean);
+  const CASES = PRODUCTS.filter(p => p.collection === "cases");
+  const RAIL = ["snowy-gnome", "pink-christmas-trees", "candy-cane-pattern", "three-gnomes", "midnight-baubles", "santa-by-the-tree", "ice-blue-wonderland", "festive-puppies"].map(c => bySlug(c + "-glass-phone-case")).filter(Boolean);
+  const TRIO = ["nordic-ornaments", "christmas-elf-village", "golden-reindeer"];
+  const OCC = [["🎄 Christmas", "index.html#christmas"], ["🎂 Birthday", WISH_PATH + "/birthday/"], ["💐 For Mom", WISH_PATH + "/mom/"], ["👔 For Dad", WISH_PATH + "/dad/"], ["💞 Anniversary", WISH_PATH + "/anniversary/"], ["🐾 Pet lovers", "index.html#pets"], ["👵 Family", FAMILY_PATH + "/"], ["🙏 Thank you", WISH_PATH + "/thank-you/"], ["🏢 Office & team", "corporate.html"]];
+  const SHOW_XMAS = true;   // set false after Christmas to remove the Christmas panel
+  return `
   <div class="wrap">
-    <section class="hero hero2">
-      <span class="eyebrow">🎄 Christmas 2026 · order by 14 Dec</span>
-      <h1>Mugs &amp; phone cases, <em>made personal</em></h1>
-      <p>Add a name, a family nickname or your pet's photo. See it before you buy.</p>
-      <div class="pz" role="list">
-        <a class="pz-t" role="listitem" href="custom-mug/"><img src="/images/custom-name-mug.jpg" alt="" width="620" height="620"><span>✏️ Their name</span></a>
-        <a class="pz-t" role="listitem" href="family-mug/"><img src="/images/family-mug.jpg" alt="" width="620" height="620"><span>👵 Ajji, Amma…</span></a>
-        <a class="pz-t" role="listitem" href="products/custom-pet-portrait-mug.html"><img src="/images/pet-mug.jpg" alt="" width="620" height="620"><span>🐾 Your pet</span></a>
-        <a class="pz-t" role="listitem" href="send-a-wish-custom-mug/"><img src="/images/send-a-wish.jpg" alt="" width="620" height="620"><span>💌 Your wish</span></a>
+    <section class="hp-hero">
+      <div>
+        <div class="hp-kick">Personalised gifts · made to order</div>
+        <h1>Make everyday things <em>personal</em></h1>
+        <p>Thoughtful mugs, personalised gifts and phone cases made just for you.</p>
+        <div class="hp-ctas"><a class="hp-btn" href="#shop">Explore the collection</a><a class="hp-lnk" href="#personalise">Shop personalised gifts</a></div>
+        <div class="hp-meta"><b>Delivered in 4–9 days</b> to ${ADMIN.cities.and}</div>
       </div>
-      <a class="pz-more" href="#filters">Or shop ready-made designs ↓</a>
+      <div class="hp-hg">
+        <a href="custom-mug/"><img src="/images/custom-name-mug.jpg" alt="Personalised name mug" width="620" height="620"><span>Their name</span></a>
+        <a href="products/custom-pet-portrait-mug.html"><img src="/images/pet-mug.jpg" alt="Custom pet portrait mug" width="620" height="620"><span>Your pet</span></a>
+        <a href="cases/"><img src="/images/products/nordic-ornaments-glass-phone-case.jpg" alt="Glass phone case" width="1000" height="1000"><span>Phone cases</span></a>
+        <a href="${WISH_PATH}/"><img src="/images/send-a-wish.jpg" alt="Mug with your own wish" width="620" height="620"><span>Your wish</span></a>
+      </div>
     </section>
-    <ul class="trust2" aria-label="Why shop with us">
-      <li>📍 Bengaluru · Chennai · Mumbai · Hyderabad · Kochi</li>
-      <li>📦 Delivered in 3–9 days</li>
-      <li>🔒 Safe UPI &amp; card payment</li>
-      <li><a href="policies/returns.html">🔄 Free replacement if damaged</a></li>
-    </ul>
+
+    <section class="hp-sec hp-first" aria-labelledby="hp-cat">
+      <div class="hp-h"><h2 id="hp-cat">Shop by category</h2></div>
+      <div class="hp-cats">
+        <a class="hp-cat" href="#personalise"><div class="hp-ph"><img src="/images/family-mug.jpg" alt="Personalised family mug" width="620" height="620" loading="lazy"></div><h3>Personalised Mugs</h3><p>Add a name, message or personal touch.</p><span class="hp-go">Shop →</span></a>
+        <a class="hp-cat" href="index.html#pets"><div class="hp-ph"><img src="/images/products/life-is-better-with-dogs-mug.jpg" alt="Life Is Better With Dogs mug" width="1000" height="1000" loading="lazy"></div><h3>Pet Gifts</h3><p>Celebrate the companions who make life special.</p><span class="hp-go">Shop →</span></a>
+        <a class="hp-cat" href="cases/"><div class="hp-ph hp-trio">${TRIO.map(t => `<img src="/images/cases/designs/${t}-sm.webp" alt="" width="480" height="640" loading="lazy">`).join("")}<b class="hp-cnt">${CASES.length} designs</b></div><h3>Phone Cases</h3><p>Find a design that suits your phone.</p><span class="hp-go">Shop →</span></a>
+        <a class="hp-cat" href="index.html#christmas"><div class="hp-ph"><img src="/images/products/dear-santa-i-can-explain-mug.jpg" alt="Dear Santa, I Can Explain mug" width="1000" height="1000" loading="lazy"></div><h3>Ready-made Gifts</h3><p>Thoughtful designs, ready to gift.</p><span class="hp-go">Shop →</span></a>
+      </div>
+    </section>
+
+    <section class="hp-sec hp-tight" aria-labelledby="hp-feat">
+      <div class="hp-h"><h2 id="hp-feat">Featured</h2><a href="#shop">View all →</a></div>
+      <div class="hp-fp">${FEATURED.map(p => pcard(p, kindOf(p))).join("")}</div>
+    </section>
+
+    <section class="hp-sec hp-tight hp-rail" aria-labelledby="hp-cases">
+      <div class="hp-h"><h2 id="hp-cases">Phone cases</h2><a href="cases/">See all ${CASES.length} designs →</a></div>
+      <p class="hp-note">📱 For iPhone 11–17, Galaxy S22–S25 and OnePlus 11 &amp; 12 · pick your phone on the next page</p>
+      <div class="hp-fp hp-fp8">${RAIL.map(p => pcard(Object.assign({}, p, {name: p.name.replace(/ Glass Case$/, "")}), "")).join("")}</div>
+    </section>
+  </div>
+
+  <section class="hp-sec hp-ps" id="personalise" aria-labelledby="hp-ps"><div class="wrap hp-psg">
+    <div><div class="hp-kick">Personalise</div><h2 id="hp-ps">Made for someone special</h2><p>Turn a favourite photograph, name or memory into something you can use and cherish. See it before you buy.</p><a class="hp-btn" href="custom-mug/">Explore personalised gifts</a></div>
+    <div class="hp-mk">
+      <a href="custom-mug/"><img src="/images/custom-name-mug.jpg" alt="" width="620" height="620" loading="lazy">Name</a>
+      <a href="${FAMILY_PATH}/"><img src="/images/family-mug.jpg" alt="" width="620" height="620" loading="lazy">Ajji · Amma</a>
+      <a href="products/custom-pet-portrait-mug.html"><img src="/images/pet-mug.jpg" alt="" width="620" height="620" loading="lazy">Pet photo</a>
+      <a href="${WISH_PATH}/"><img src="/images/send-a-wish.jpg" alt="" width="620" height="620" loading="lazy">Your wish</a>
+      <a href="initials/"><img src="/images/mugs/christmas-initial-a-mug-b.webp" alt="" width="620" height="620" loading="lazy">Initial A–Z</a>
+    </div>
+  </div></section>
+
+  <div class="wrap">
+    ${SHOW_XMAS ? `<section class="hp-sec" aria-labelledby="hp-xm"><div class="hp-xm">
+      <div class="hp-xtx"><div class="hp-kick">Christmas 2026</div><h2 id="hp-xm">The Christmas collection</h2><p>Festive mugs and glass cases for everyone on your list. Order by ${ADMIN.cutLong} for Christmas delivery.</p><a class="hp-btn" href="index.html#christmas">Shop Christmas collection</a></div>
+      <div class="hp-xim"><img src="/images/products/not-guilty-just-festive-mug.jpg" alt="Not Guilty, Just Festive mug" width="1000" height="1000" loading="lazy"><img src="/images/products/golden-reindeer-glass-phone-case.jpg" alt="Golden Reindeer glass phone case" width="1000" height="1000" loading="lazy"></div>
+    </div></section>` : ""}
+
+    <section class="hp-sec hp-tight" id="occasions" aria-labelledby="hp-oc">
+      <div class="hp-h"><h2 id="hp-oc">Shop by occasion</h2></div>
+      <div class="hp-oc">${OCC.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join("")}</div>
+    </section>
+
+    <section class="hp-sec hp-tight" aria-label="Why NevervoidStore">
+      <div class="hp-wy">
+        <div><b>Made to order</b><span>Printed fresh for you, not pulled from a shelf.</span></div>
+        <div><b>See it first</b><span>Live preview of your name, wish or pet before you pay.</span></div>
+        <div><b>Safe payment</b><span>UPI, cards and netbanking through Razorpay.</span></div>
+        <div><b>Free replacement</b><span>If it arrives damaged or wrong. <a href="policies/returns.html">Details</a></span></div>
+      </div>
+    </section>
+  </div>`; })()}
+  <div class="wrap" id="shop">
+    <div class="hp-h hp-all"><h2>All products</h2></div>
     <div class="filters" id="filters">
       <button class="on" data-f="all">All</button>
       <button data-f="christmas">🎄 Christmas</button>
@@ -1486,9 +1567,11 @@ ${(() => { const list = PRODUCTS.filter(p => !p.collection).map(p => card(p, "")
   <div class="faq">
     <h2>Questions</h2>
     <details><summary>Can I personalise a mug or case?</summary><p>Yes. Add a name on the <a href="custom-mug/">name mug</a>, a family nickname like Ajji or Amma on the <a href="family-mug/">family mug</a>, your own message on <a href="send-a-wish-custom-mug/">Send a Wish</a>, or upload your pet's photo for a <a href="products/custom-pet-portrait-mug.html">pet mug</a> or <a href="products/custom-pet-iphone-case.html">pet case</a>. You see the design before you buy.</p></details>
-    <details><summary>When will my order arrive?</summary><p>Usually within 3–9 days, often sooner in big cities. You'll get tracking on WhatsApp once it ships.</p></details>
+    <details><summary>When will my order arrive?</summary><p>Usually within 4–9 days, often sooner in big cities. You'll get tracking on WhatsApp once it ships.</p></details>
     <details><summary>Do you do bulk or corporate orders?</summary><p>Yes. See our <a href="corporate.html">corporate gifting page</a> for logo mugs, team pet mugs and bulk pricing from ₹319 a piece.</p></details>
     <details><summary>What if it arrives damaged?</summary><p>Send us a photo or unboxing video within 48 hours of delivery and we'll ship a free replacement.</p></details>
+    <details><summary>How can I pay?</summary><p>Securely online through Razorpay with UPI, debit or credit card, or netbanking. You get a receipt by email straight away.</p></details>
+    <details><summary>Can I return or exchange an order?</summary><p>Every piece is made to order for you, so we can't take back items for a change of mind. If anything arrives damaged, defective or wrong, we replace it free. See our <a href="policies/returns.html">returns policy</a>.</p></details>
   </div>
   <p class="intro-seo">Nevervoid Store makes Christmas mugs, pet mugs, custom pet portrait mugs and glass phone cases to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi. Each piece is printed fresh for you.</p>
 </main>
@@ -1579,6 +1662,12 @@ fs.writeFileSync(path.join(OUT,"assets","store.js"), storeJs.replace("__WA__", P
 fs.writeFileSync(path.join(OUT,"assets","festive.css"), fs.readFileSync(path.join(SRC,"festive.css"),"utf8"));
 fs.copyFileSync(path.join(SRC,"mug3d.js"), path.join(OUT,"assets","mug3d.js"));
 fs.copyFileSync(path.join(SRC,"guide.js"), path.join(OUT,"assets","guide.js"));
+fs.copyFileSync(path.join(SRC,"search.js"), path.join(OUT,"assets","search.js"));
+// search index: every product and maker page, read by assets/search.js when the search box first opens
+fs.writeFileSync(path.join(OUT,"search.json"), JSON.stringify([
+  ...[["Your Name Mug","custom-mug/","/images/custom-name-mug.jpg","Personalised mug name custom"],["Ajji, Paati, Nani, Amma Mug",FAMILY_PATH+"/","/images/family-mug.jpg","Personalised family grandma mom mug"],["Send a Wish Mug",WISH_PATH+"/","/images/send-a-wish.jpg","Personalised message wish birthday anniversary mom dad love mug"],["Christmas Initial Mugs A–Z","initials/","/images/mugs/christmas-initial-a-mug-b.webp","Letter initial alphabet personalised Christmas mug"],["All phone cases","cases/","/images/cases/designs/jolly-santa-sm.webp","Glass phone case iPhone Galaxy OnePlus Christmas cases"]].map(([n,u,i,k]) => ({n, u, i, k, p:""})),
+  ...PRODUCTS.map(p => ({n:p.name, u:`products/${p.slug}.html`, i:`/images/products/${p.slug}.jpg`, k:[p.desc, (p.cats||[p.cat]).join(" "), p.type === "case" ? "phone case iphone galaxy oneplus glass" : "mug ceramic coffee"].join(" "), p:rupee(salePrice(p)), w: SALE.on ? rupee(p.price) : ""}))
+]));
 fs.writeFileSync(path.join(OUT,"assets","report.js"), fs.readFileSync(path.join(SRC,"report.js"),"utf8").replace("__WA__", POL.CONTACT.whatsapp));
 fs.writeFileSync(path.join(OUT,"assets","chat.js"), fs.readFileSync(path.join(SRC,"chat.js"),"utf8").replace("__WA__", require(path.join(SRC,"policies.js")).CONTACT.whatsapp));
 fs.writeFileSync(path.join(OUT,"assets","festive.js"), fs.readFileSync(path.join(SRC,"festive.js"),"utf8").replace("__SALE__", JSON.stringify(SALE)));
