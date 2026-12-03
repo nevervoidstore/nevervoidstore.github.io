@@ -2,7 +2,7 @@ const {chromium}=require('playwright');const fs=require('fs');const ADMIN=requir
 const items=JSON.parse(fs.readFileSync('src/images.json','utf8'));
 const by=s=>{const i=items.find(i=>i.slug===s);return i?i.art:'';};
 const uri=f=>`<img src="data:image/webp;base64,${fs.readFileSync(f).toString('base64')}" style="width:100%;display:block">`;
-const fonts=`<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">`;
+const fonts = require('./ogfonts.js');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1000,height:1000}});
 for(const it of items){
   if(it.photo){ const b64=fs.readFileSync(it.photo).toString('base64'); it.art=`<img src="data:image/webp;base64,${b64}" style="height:820px">`; }

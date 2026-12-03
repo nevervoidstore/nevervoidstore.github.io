@@ -5,7 +5,7 @@ const SITE = path.join(__dirname, '..', 'site'), OCC = JSON.parse(fs.readFileSyn
 const TYPES = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.json':'application/json','.svg':'image/svg+xml'};
 const srv = http.createServer((q, r) => { let f = path.join(SITE, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
   fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, {'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream'}); r.end(d); } }); });
-const fonts = `<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">`;
+const fonts = require('./ogfonts.js');
 const SAMPLE = {christmas:["Merry Christmas, Dearest Mom","Priya"], newyear:["Here's to a happy new year","Arjun"], birthday:["Happy birthday, Appa!","Meera"], anniversary:["Happy anniversary, my love","Rahul"],
   love:["You make every day brighter","Kiran"], mom:["Best Amma in the world","Ananya"], dad:["To the best dad ever","Rohan"], friend:["To my partner in crime","Divya"],
   thanks:["Thank you for everything","Sneha"], congrats:["So proud of you!","Vikram"], pets:["To the best dog mom ever","Bruno"]};
