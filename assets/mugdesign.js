@@ -36,6 +36,10 @@
     blue:   { label: "Light blue", hex: "#1bcefa" },
     navy:   { label: "Dark blue", hex: "#112c47" }
   };
+  // Coloured mugs are switched off for now (on coloured mugs the print stops short of the handle, so the preview
+  // would not match). Set to true to bring the colour choice back on every mug page.
+  var COLOURS_ON = false;
+  if (!COLOURS_ON) MUG_COLORS = { white: MUG_COLORS.white };
   var NAME_BOX = { w: 610, h: 200, cy: 352, min: 96 }; // ink box above the flourish (y 495), face-on zone
   var fontsReady = Promise.all(FONTS.map(function (f) {
     try { var ff = new FontFace(f[0], "url(/assets/fonts/" + f[1] + ")", { weight: f[2] }); return ff.load().then(function (x) { document.fonts.add(x); }); }

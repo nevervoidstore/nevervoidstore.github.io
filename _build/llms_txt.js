@@ -21,7 +21,7 @@ const out = `# NevervoidStore
 > NevervoidStore (nevervoidstore.com) sells personalised and ready-designed ceramic mugs and glass phone cases, made to order in India. Delivery to ${C.and}, usually in 4–9 days. Secure payment by Razorpay; free replacement or refund if an item arrives damaged, defective or wrong. A brand by Nevervoid Photography.
 
 Key facts:
-- Products: 11oz ceramic mugs (white, or with a coloured handle and inside) and glossy glass phone cases for iPhone models listed on each product page.
+- Products: 11oz white ceramic mugs and glossy glass phone cases for iPhone models listed on each product page.
 - Personalisation: names, family names (Ajji, Paati, Nani, Amma…), your own message, Christmas initials A–Z, and pet portraits made from a customer's photo, with a live preview before ordering.
 - Delivery: ${C.and} only. Christmas orders should be placed by ${ADMIN.cutLong}.
 - Prices are in Indian rupees and may change.${sale.on ? ` Current offer: ${sale.label}, ${sale.pct}% off until ${sale.ends}.` : ""}

@@ -4,6 +4,7 @@ const fs = require("fs"), path = require("path");
 const SRC = __dirname, OUT = path.join(SRC, "..", "site");
 const BASE = "https://nevervoidstore.com";
 const ADMIN = require("./admin.js");
+const MUG_COLOURS_ON = false;   // coloured handle/inside mugs: off for now (print stops short of the handle on them). Also COLOURS_ON in custommug/mugdesign.js
 const TODAY = "2026-11-03";
 
 // ---- load drawing code + products from the original catalogue ----
@@ -203,7 +204,7 @@ function orderBlock(p) {
       <button class="buy" type="button" data-order data-rzp="${p.rzpItem}" data-id="${p.id}" data-name="${esc(p.orderName || p.name)}" data-price="${salePrice(p)}">Order now · ${rupee(salePrice(p))}</button>`;
   }
   return `${p.type==="case" ? `<label class="field">📱 Your iPhone
-        <select class="model" aria-label="iPhone model"><option value="">Tap to choose your iPhone</option>${IPHONES.map(m=>`<option>${m}</option>`).join("")}</select></label>` : ""}${p.rzpItem === "ceramic_mug" ? `
+        <select class="model" aria-label="iPhone model"><option value="">Tap to choose your iPhone</option>${IPHONES.map(m=>`<option>${m}</option>`).join("")}</select></label>` : ""}${p.rzpItem === "ceramic_mug" && MUG_COLOURS_ON ? `
       <div class="mc-row" data-mugcolors><span class="mc-head">Mug colour <span class="mc-name">White</span></span><div class="mc-list cm-colors" role="radiogroup" aria-label="Mug colour"></div><span class="cm-note">The handle and the inside take the colour; the design is printed on white.</span></div>
       <script defer src="/assets/mugcolor.js"></script>` : ""}
       <label class="field">📍 Delivery pincode
@@ -438,7 +439,7 @@ ${header(join ? "../../" : "../","shop")}
       <div class="cm-step" id="cm-pane-traits"><b>Pick 4 things that describe ${join ? "you" : "them"}</b> <span id="cm-count" class="muted">0 of 4 chosen</span>
         <div class="cm-own"><input id="cm-own" maxlength="18" autocomplete="off" placeholder="Or type your own (1–2 words), e.g. Yoga" aria-label="Type your own"><button id="cm-own-add" type="button">Add</button></div><div id="cm-traits" class="cm-chips" role="group" aria-label="Things that describe them"></div></div>
       <div class="cm-step"${join ? " hidden" : ""}><b>3. Style</b><div class="cm-themes">${themes.map((t,i)=>`<label class="cm-theme"><input type="radio" name="cm-theme" value="${t[0]}"${i?"":" checked"}><span><i style="background:${t[2]}"></i><i style="background:${t[3]}"></i>${t[1]}</span></label>`).join("")}</div></div>
-      <div class="cm-step"${join ? " hidden" : ""}><b>Mug colour</b> <span id="cm-color-name" class="muted">White</span><div id="cm-colors" class="cm-colors" role="radiogroup" aria-label="Mug colour"></div><span class="cm-note">The handle and the inside take the colour; the printed area stays white.</span></div>
+      <div class="cm-step"${join || !MUG_COLOURS_ON ? " hidden" : ""}><b>Mug colour</b> <span id="cm-color-name" class="muted">White</span><div id="cm-colors" class="cm-colors" role="radiogroup" aria-label="Mug colour"></div><span class="cm-note">The handle and the inside take the colour; the printed area stays white.</span></div>
       <p id="cm-hint" class="cm-hint" aria-live="polite">Type a name to start.</p>
       <div class="cm-actions"><button id="cm-approve" type="button" class="buy" disabled>Approve design</button><button id="cm-reset" type="button" class="ask">Reset</button></div>
       ${join ? `<div id="cm-joined" class="cm-ok tm-joined" hidden><span id="cm-joined-msg"></span> <button id="cm-again" type="button" class="linkbtn">Change my design</button></div>` : ""}
@@ -494,7 +495,7 @@ ${header("../","shop")}
     <div class="tm-col">
       <div class="cm-step"><b>1. Style for the whole team</b><div class="cm-themes">${themes.map((t,i)=>`<label class="cm-theme"><input type="radio" name="tm-theme" value="${t[0]}"${i?"":" checked"}><span><i style="background:${t[2]}"></i><i style="background:${t[3]}"></i>${t[1]}</span></label>`).join("")}</div></div>
       <div class="cm-step"><b>Name style</b><div id="tm-fonts" class="cm-fonts" role="radiogroup" aria-label="Name style"></div></div>
-      <div class="cm-step"><b>Mug colour</b> <span id="tm-color-name" class="muted">White</span><div id="tm-colors" class="cm-colors" role="radiogroup" aria-label="Mug colour"></div><span class="cm-note">The handle and the inside take the colour; the printed area stays white.</span></div>
+      <div class="cm-step"${MUG_COLOURS_ON ? "" : " hidden"}><b>Mug colour</b> <span id="tm-color-name" class="muted">White</span><div id="tm-colors" class="cm-colors" role="radiogroup" aria-label="Mug colour"></div><span class="cm-note">The handle and the inside take the colour; the printed area stays white.</span></div>
       <div class="cm-step"><b>2. Under every name</b>
         <div class="cm-modes" role="tablist"><button type="button" class="cm-mode tm-mode on" data-m="traits" role="tab" aria-selected="true">4 things</button><button type="button" class="cm-mode tm-mode" data-m="msg" role="tab" aria-selected="false">A message</button></div>
         <p class="muted cm-small">This goes on everyone's mug. Anyone can have their own instead (see the list).</p></div>
@@ -637,7 +638,7 @@ ${header(rel,"shop")}
         <span id="w-by-warn" class="cm-warn" aria-live="polite" hidden></span></label>
       <div class="cm-step"><b>3. Choose a design</b> <span class="muted">for the other side</span>
         <div class="sw-arts" id="w-arts" role="radiogroup" aria-label="Design"></div></div>
-      <div class="cm-step"><b>Mug colour</b> <span id="w-color-name" class="muted">White</span><div id="w-colors" class="cm-colors" role="radiogroup" aria-label="Mug colour"></div><span class="cm-note">The handle and the inside take the colour; the design is printed on white.</span></div>
+      <div class="cm-step"${MUG_COLOURS_ON ? "" : " hidden"}><b>Mug colour</b> <span id="w-color-name" class="muted">White</span><div id="w-colors" class="cm-colors" role="radiogroup" aria-label="Mug colour"></div><span class="cm-note">The handle and the inside take the colour; the design is printed on white.</span></div>
       <p id="w-hint" class="cm-hint" aria-live="polite"></p>
       <div class="buybox sw-buy" id="w-order">
         <label class="field">📍 Delivery pincode
@@ -1413,7 +1414,7 @@ function productPage(p) {
   const specs = p.type === "case"
     ? [["Type","Glass phone case"],["Models",`${p.models.length} models: iPhone 11 to iPhone 17 Pro Max, Galaxy S22 Ultra to S25, OnePlus 11 to 12R`],["Print","Full-colour design, printed to order"],["Delivery","4–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]]
     : p.type === "mug"
-    ? [["Type","11oz ceramic mug"],["Print","Full-colour design, printed to order"],["Theme",catLabel(p)],["Delivery","4–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]]
+    ? [["Type","11oz white ceramic mug"],["Print","Full-colour design, printed to order"],["Theme",catLabel(p)],["Delivery","4–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]]
     : [["Type","Printed iPhone case"],["Models","iPhone 13 to iPhone 17 Pro Max, and iPhone Air"],["Print","Full-colour design, printed to order"],["Delivery","4–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]];
   return `${head({title, desc, url, image: img, type:"product", root:"../", jsonld})}
 <body>
