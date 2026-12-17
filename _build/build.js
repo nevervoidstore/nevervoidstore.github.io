@@ -65,14 +65,45 @@ for (let i = PRODUCTS.length - 1; i >= 0; i--) if (HIDDEN.has(PRODUCTS[i].id)) P
   const cc = PRODUCTS.find(p => p.id === "case-custom");
   Object.assign(cc, { photoSrc: path.join(SRC, "custom", "custom-pet-case.webp"),
     art: `<img class="photo" src="/images/cases/custom-pet-case.webp" alt="Custom Pet Glass Case" width="600" height="800" loading="lazy">` }); }
+// ---- website admin (cms.js): new products, edited text, prices, photos ----
+const CMS = require("./cms.js");
+const escA = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+CMS.C.newProducts.filter(n => n && n.slug && n.name && (n.photos || []).length).forEach(n => {
+  const cats = n.cats && n.cats.length ? n.cats : ["gifts"];
+  PRODUCTS.push({ id: n.id || ("x-" + n.slug), slug: n.slug, type: ["mug","case"].includes(n.type) ? n.type : "other", kind: n.kind || "", cat: cats[0], cats,
+    name: n.name, price: +n.price || 0, desc: n.desc || "", long: n.long || n.desc || "", isNew: !!n.isNew, cmsNew: n });
+});
+PRODUCTS.forEach(p => {
+  const n = p.cmsNew, o = n || CMS.C.products[p.id] || {};
+  p.cmsOrig = { name: p.name, desc: p.desc, long: p.long, kind: p.kind || "", cats: (p.cats || [p.cat]).slice(), isNew: !!p.isNew, img: (/src="([^"]+)"/.exec(p.art || "") || [])[1] || "" };
+  if (!n) { for (const k of ["name","desc","long"]) if (o[k]) p[k] = o[k];
+    if (o.cats && o.cats.length) { p.cats = o.cats; p.cat = o.cats[0]; }
+    if (o.isNew !== undefined) p.isNew = !!o.isNew;
+    if (o.kind) p.kind = o.kind; }
+  const photos = (o.photos || []).filter(Boolean), main = n ? photos[0] : o.main;
+  p.cmsExtra = n ? photos.slice(1) : photos;
+  if (main) { p.cmsMain = main; p.photoMug = false; p.code = null; p.photoSrc = CMS.src(main); p.galleryArt = null;
+    p.art = `<img class="photo" src="${CMS.img(main)}" alt="${escA(p.name)}" width="900" height="1200" loading="lazy">`; }
+  if (o.show === false && p.id !== "mug-custom" && p.id !== "case-custom") p.cmsHidden = true;
+});
+// pages made in the admin: nevervoidstore.com/<slug>/ (names already used by the site are not allowed)
+const CMS_RESERVED = new Set(["admin","assets","blog","cases","custom-mug","family-mug","images","initials","policies","products","send-a-wish","send-a-wish-custom-mug","team","wall-art","corporate","thank-you","index","404","p"]);
+const CMS_PAGES = CMS.C.pages.filter(x => x && /^[a-z0-9][a-z0-9-]*$/.test(x.slug || "") && !CMS_RESERVED.has(x.slug) && x.title && x.show !== false);
 const MASTER_MODELS = REAL[0].models;
 PRODUCTS.forEach(p => { if (p.type === "case" && !p.models) { p.models = MASTER_MODELS; p.imgFor = null; } });
 // Razorpay Payment Page item field for each product (field label lowercased, spaces -> underscores)
 // prices and hidden products from the Sheet (the pet makers can't be hidden: other pages link to them)
 PRODUCTS.forEach(p => { const o = ADMIN.PRICES[p.id] || ADMIN.PRICES[p.slug]; if (o && o.price) p.price = o.price; });
 for (let i = PRODUCTS.length - 1; i >= 0; i--) { const q = PRODUCTS[i], o = ADMIN.PRICES[q.id] || ADMIN.PRICES[q.slug]; if (o && !o.show && q.id !== "mug-custom" && q.id !== "case-custom") PRODUCTS.splice(i, 1); }
-if (process.env.NV_DUMP) require("fs").writeFileSync(process.env.NV_DUMP, JSON.stringify(PRODUCTS.map(p => [p.slug, p.name, p.price])));   // used to make the admin Sheet template
-PRODUCTS.forEach(p => { p.rzpItem = p.type === "mug" ? (p.id === "mug-custom" ? "custom_pet_mug" : "ceramic_mug") : (p.id === "case-custom" ? "custom_phone_case" : "glass_phone_case"); });
+PRODUCTS.forEach(p => { p.cmsOrig.price = p.price; const o = p.cmsNew ? null : CMS.C.products[p.id]; if (o && +o.price > 0) p.price = +o.price; });
+// everything the admin can edit, hidden products included (written to site/admin/catalog.json)
+// (values from before the admin's own edits, so the admin can tell what it changed)
+const CMS_ALL = PRODUCTS.map(p => ({ id: p.id, slug: p.slug, type: p.type, kind: p.cmsOrig.kind, name: p.cmsOrig.name, price: p.cmsOrig.price, desc: p.cmsOrig.desc, long: p.cmsOrig.long, cats: p.cmsOrig.cats, isNew: p.cmsOrig.isNew,
+  img: p.cmsOrig.img, hidden: !!p.cmsHidden, isNewProduct: !!p.cmsNew, maker: p.id === "mug-custom" || p.id === "case-custom" }));
+const CMS_GONE = PRODUCTS.filter(p => p.cmsHidden).map(p => p.slug);
+for (let i = PRODUCTS.length - 1; i >= 0; i--) if (PRODUCTS[i].cmsHidden) PRODUCTS.splice(i, 1);
+if (process.env.NV_DUMP) require("fs").writeFileSync(process.env.NV_DUMP, JSON.stringify(PRODUCTS.map(p => [p.slug, p.name, p.price, p.id, (p.cats||[p.cat]).join(","), p.type])));   // used to make the admin Sheet template
+PRODUCTS.forEach(p => { p.rzpItem = p.type === "other" ? "" : p.type === "mug" ? (p.id === "mug-custom" ? "custom_pet_mug" : "ceramic_mug") : (p.id === "case-custom" ? "custom_phone_case" : "glass_phone_case"); });
 
 const IPHONES = ["iPhone 17 Pro Max","iPhone 17 Pro","iPhone 17","iPhone Air","iPhone 16 Pro Max","iPhone 16 Pro","iPhone 16","iPhone 15 Pro Max","iPhone 15 Pro","iPhone 15","iPhone 14 Pro","iPhone 14","iPhone 13"];
 const rupee = n => "₹" + n.toLocaleString("en-IN");
@@ -84,8 +115,9 @@ const priceHtml = (p, cls="price") => SALE.on
   ? `<div class="${cls}"><span class="was">${rupee(p.price)}</span> <span class="now">${rupee(salePrice(p))}</span></div>`
   : `<div class="${cls}">${rupee(p.price)}</div>`;
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const typeLabel = p => p.type === "mug" ? "Mug" : "Glass phone case";
-const catLabel = p => p.cat === "christmas" ? "Christmas" : "Pet";
+const typeLabel = p => p.kind || (p.type === "mug" ? "Mug" : p.type === "case" ? "Glass phone case" : "Gift");
+const CAT_NAMES = { christmas: "Christmas", pets: "Pet", gifts: "Gift", wallart: "Wall art", personalised: "Personalised", birthday: "Birthday", love: "Love" };
+const catLabel = p => CAT_NAMES[p.cat] || (p.cat ? p.cat[0].toUpperCase() + p.cat.slice(1).replace(/-/g, " ") : "Gift");
 
 const POL = require(path.join(SRC, "policies.js"));
 const TEAM_API = process.env.TEAM_API || POL.CONTACT.teamApi || "";
@@ -162,8 +194,10 @@ function footer(root) {
     <a href="${root}index.html#christmas">Christmas mugs &amp; cases</a>
     <a href="${root}index.html#pets">Pet gifts</a>
     <a href="${root}products/custom-pet-portrait-mug.html">Custom pet portrait mug</a>
+    <a href="${root}wall-art/">Wall art</a>
     <a href="${root}corporate.html">Corporate gifting</a>
-    <a href="${root}blog/index.html">Blog</a>
+    <a href="${root}blog/index.html">Gift ideas &amp; blog</a>${CMS_PAGES.filter(x => x.footer).map(x => `
+    <a href="${root}${x.slug}/">${esc(x.title)}</a>`).join("")}
   </div>
   <div class="foot-links foot-policy">
     <a href="${root}policies/about.html">About us</a>
@@ -193,6 +227,8 @@ function footer(root) {
 }
 
 function orderBlock(p) {
+  if (!p.rzpItem) return `<a class="buy" href="https://wa.me/${POL.CONTACT.whatsapp}?text=${encodeURIComponent("Hi! I'd like to order the " + p.name + " (" + rupee(salePrice(p)) + "). ")}" rel="noopener">Order on WhatsApp · ${rupee(salePrice(p))}</a>
+      <p class="model-note">Tell us your city and pincode on WhatsApp. We deliver to ${ADMIN.cities.and}.</p>`;
   if (p.models) {
     const brands = [...new Set(p.models.map(m => m.brand))];
     return `<label class="field">📱 Your phone
@@ -216,9 +252,9 @@ function orderBlock(p) {
 function card(p, root) {
   const href = `${root}products/${p.slug}.html`;
   return `<article class="card" data-cat="${(p.cats||[p.cat]).join(" ")}" data-type="${p.type}">
-    <a class="stage ${p.cat}${p.photoMug ? " ph" : ""}" href="${href}" aria-label="${esc(p.name)}">${SALE.on ? `<span class="fx-badge">−${SALE.pct}%</span>` : ""}${p.art}</a>
+    <a class="stage ${p.cat}${p.photoMug || p.cmsMain ? " ph" : ""}" href="${href}" aria-label="${esc(p.name)}">${SALE.on ? `<span class="fx-badge">−${SALE.pct}%</span>` : ""}${p.art}</a>
     <div class="info">
-      <div class="tags"><span class="tag">${p.type === "case" ? "Phone case" : typeLabel(p)}</span></div>
+      <div class="tags"><span class="tag">${p.type === "case" && !p.kind ? "Phone case" : typeLabel(p)}</span></div>
       <h3><a href="${href}">${esc(p.name)}</a></h3>
       <p>${esc(p.desc)}</p>
       ${priceHtml(p)}
@@ -366,8 +402,10 @@ ${footer(root)}
 // Meta Pixel: loads only when an ID is configured; window.nvTrack is always defined so pages can call it safely
 function metaHead() {
   const id = String(POL.CONTACT.metaPixel || "").replace(/\D/g, ""), dv = POL.CONTACT.metaDomainVerify || "", ga = POL.CONTACT.ga4 || "";
+  const cl = String(POL.CONTACT.clarity || "").replace(/[^a-z0-9]/gi, "");
+  const clarity = cl ? `<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${cl}");</script>` : "";
   const gtag = ga ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}');</script>\n` : "<script>function gtag(){}</script>\n";
-  return (dv ? `<meta name="facebook-domain-verification" content="${esc(dv)}">\n` : "") + gtag + (id ? `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${id}');fbq('track','PageView');window.nvTrack=function(e,p){p=p||{};try{fbq('track',e,p)}catch(x){}try{var m={ViewContent:'view_item',Lead:'generate_lead',InitiateCheckout:'begin_checkout',Purchase:'purchase'}[e]||e,g={currency:p.currency||'INR',value:+p.value||0};if(p.content_name||p.content_ids)g.items=[{item_id:String((p.content_ids||[])[0]||p.content_name),item_name:p.content_name||''}];if(m==='purchase')g.transaction_id=new URLSearchParams(location.search).get('razorpay_payment_id')||('nv'+Date.now());gtag('event',m,g)}catch(x){}};</script>` : `<script>window.nvTrack=function(){};</script>`);
+  return (dv ? `<meta name="facebook-domain-verification" content="${esc(dv)}">\n` : "") + gtag + clarity + (id ? `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${id}');fbq('track','PageView');window.nvTrack=function(e,p){p=p||{};try{fbq('track',e,p)}catch(x){}try{var m={ViewContent:'view_item',Lead:'generate_lead',InitiateCheckout:'begin_checkout',Purchase:'purchase'}[e]||e,g={currency:p.currency||'INR',value:+p.value||0};if(p.content_name||p.content_ids)g.items=[{item_id:String((p.content_ids||[])[0]||p.content_name),item_name:p.content_name||''}];if(m==='purchase')g.transaction_id=new URLSearchParams(location.search).get('razorpay_payment_id')||('nv'+Date.now());gtag('event',m,g)}catch(x){}};</script>` : `<script>window.nvTrack=function(){};</script>`);
 }
 function thankYouPage() {
   const wa = POL.CONTACT.whatsapp;
@@ -1362,6 +1400,17 @@ function petHost(p) {
   return `<div class="pm-host" data-petmaker="${p.type}" data-wa="${POL.CONTACT.whatsapp}" data-api="${TEAM_API}"></div>${p.type === "mug" ? `<script defer src="/assets/mugdesign.js"></script>` : ""}<script defer src="/assets/petmaker.js"></script>`;
 }
 function galleryHtml(p) {
+  const view = (f, label) => `<button type="button" class="view" data-src="${f}"><img src="${f}" alt="" loading="lazy"><span>${label}</span></button>`;
+  const extra = (p.cmsExtra || []).map((f, i, a) => view(CMS.img(f), p.cmsMain ? "Photo " + (i + 2) : a.length > 1 ? "Photo " + (i + 1) : "Photo")).join("");
+  if (p.cmsMain) { const m = CMS.img(p.cmsMain);
+    return petGal(p, `<div class="gal-col"><div class="gallery ${p.cat} ph" role="img" aria-label="${esc(p.name)}">${SALE.on ? `<span class="fx-badge big">−${SALE.pct}%</span>` : ""}<img id="pimg" class="photo" src="${m}" alt="${esc(p.name)}" width="900" height="1200"></div>${extra ? `<div class="views cms-views" role="group" aria-label="Photos">${view(m, "Photo 1").replace('class="view"', 'class="view on"')}${extra}</div>` : ""}</div>`); }
+  const g = galleryHtmlBase(p);
+  if (!extra) return g;
+  if (p.photoMug) return g.replace('<button type="button" class="view v360"', extra + '<button type="button" class="view v360"').replace(/(<div class="views" role="group" aria-label="Mug views">[\s\S]*?)(<\/div>)(?![\s\S]*aria-label="Mug views")/, (m0, a, b) => a.includes(extra) ? m0 : a + extra + b);
+  const first = (/id="pimg"[^>]*src="([^"]+)"/.exec(g) || /src="([^"]+)"/.exec(p.art || "") || [])[1] || "";
+  return g.replace(/<\/div>$/, `<div class="views cms-views" role="group" aria-label="Photos">${first ? view(first, "Photo 1").replace('class="view"', 'class="view on"') : ""}${extra}</div></div>`);
+}
+function galleryHtmlBase(p) {
   return petGal(p, `<div class="gal-col"><div class="gallery ${p.cat}${p.photoMug ? " ph" : ""}" role="img" aria-label="${esc(p.name)} mock-up">${SALE.on ? `<span class="fx-badge big">−${SALE.pct}%</span>` : ""}${p.photoMug ? `<img id="pimg" class="photo" src="/images/mugs/${p.slug}-${p.view}.webp" alt="${esc(p.name)}" width="620" height="620"><div id="m3d" class="m3d" hidden data-wrap="/images/mugs/${p.slug}-wrap.webp" data-start="${p.view === "a" ? "3.1416" : "0"}"><span class="m3d-side" aria-live="polite"></span><span class="m3d-note">Illustration only · sides shown for a right-hand hold</span></div>` : p.real ? `<img id="pimg" class="photo" data-base="/images/cases/${p.folder}/" src="${p.imgFor(p.defaultModel)}" alt="${esc(p.name)}" width="600" height="800">` : (p.galleryArt || p.art)}${p.code ? `<canvas id="pcanvas" class="photo" width="1200" height="1600" hidden data-art="/images/cases/designs/${p.slug.replace(/-glass-phone-case$/, "")}-art.webp?v=8"></canvas>` : ""}</div>${p.shownOn ? `<p class="shown-on" id="shown-on">Shown on an ${p.shownOn}. Made to fit the phone you choose.</p>` : ""}${p.photoMug ? `<div class="views" role="group" aria-label="Mug views"><button type="button" class="view on" data-src="/images/mugs/${p.slug}-${p.view}.webp"><img src="/images/mugs/${p.slug}-${p.view}.webp" alt="" loading="lazy"><span>${p.view === "a" ? "Handle left" : "Handle right"}</span></button><button type="button" class="view" data-src="/images/mugs/${p.slug}-${p.alt}.webp"><img src="/images/mugs/${p.slug}-${p.alt}.webp" alt="" loading="lazy"><span>${p.alt === "a" ? "Handle left" : "Handle right"}</span></button>${p.noExtras ? "" : `<button type="button" class="view v360" data-spin="1" aria-label="3D preview of the design"><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="26" rx="19" ry="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 17l7 3-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="DM Sans,sans-serif">3D</text></svg><span>3D preview</span></button>`}</div>${p.noExtras ? "" : `<figure class="flat-wrap"><img src="/images/mugs/${p.slug}-flat.webp" alt="Full wrap design for the ${esc(p.name)}" loading="lazy"><figcaption>The full design, as it wraps around the mug. The NevervoidStore watermark is only on this online preview, not on your mug.</figcaption></figure>`}` : ""}</div>`);
 }
 function petGal(p, html) { const h = petHost(p); return h ? html.replace(/<\/div>$/, h + "</div>") : html; }
@@ -1414,8 +1463,8 @@ function productPage(p) {
   const specs = p.type === "case"
     ? [["Type","Glass phone case"],["Models",`${p.models.length} models: iPhone 11 to iPhone 17 Pro Max, Galaxy S22 Ultra to S25, OnePlus 11 to 12R`],["Print","Full-colour design, printed to order"],["Delivery","4–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]]
     : p.type === "mug"
-    ? [["Type","11oz white ceramic mug"],["Print","Full-colour design, printed to order"],["Theme",catLabel(p)],["Delivery","4–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]]
-    : [["Type","Printed iPhone case"],["Models","iPhone 13 to iPhone 17 Pro Max, and iPhone Air"],["Print","Full-colour design, printed to order"],["Delivery","4–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]];
+    ? [["Type", p.kind || "11oz white ceramic mug"],["Print","Full-colour design, printed to order"],["Theme",catLabel(p)],["Delivery","4–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]]
+    : [["Type", typeLabel(p)],["Made","To order, for you"],["Delivery","4–9 days"],["Delivers to","Bengaluru, Chennai, Mumbai, Hyderabad, Kochi"]];
   return `${head({title, desc, url, image: img, type:"product", root:"../", jsonld})}
 <body>
 ${header("../","")}
@@ -1591,17 +1640,36 @@ ${footer("")}`;
 }
 
 // ---------- blog ----------
-const POSTS = require(path.join(SRC, "posts.js"));
+const POSTS_CODE = require(path.join(SRC, "posts.js")).concat(require(path.join(SRC, "posts_more.js")));
+const POSTS_ALL = POSTS_CODE
+  .map(p => Object.assign({}, p, CMS.C.posts[p.slug] || {}))
+  .concat(CMS.C.newPosts.filter(p => p && p.slug && p.title).map(p => Object.assign({ desc: "", excerpt: "", body: "" }, p, { isNewPost: true })))
+  .map(p => Object.assign(p, { date: /^\d{4}-\d{2}-\d{2}$/.test(p.date || "") ? p.date : TODAY, excerpt: p.excerpt || p.desc || "", desc: p.desc || p.excerpt || "" }));
+const POSTS_GONE = POSTS_ALL.filter(p => p.deleted).map(p => p.slug);
+const POSTS = POSTS_ALL.filter(p => !p.deleted).sort((a, b) => b.date.localeCompare(a.date));
 const byId = id => PRODUCTS.find(p => p.id === id);
 const fmtDate = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric", timeZone:"UTC"});
 const readMins = html => Math.max(2, Math.round(html.replace(/<[^>]+>/g," ").split(/\s+/).length / 200));
+function makerCard(k) {
+  const [key, occ] = k.split(":");
+  if (key === "wish" && occ) { const o = Object.values(WISH_OCC).find(x => x.seo.slug === occ); if (o) return { u: `${WISH_PATH}/${occ}/`, i: "/images/send-a-wish.jpg", n: o.seo.h1, d: "Write your own words, add your name and see the mug before you order.", cta: "Write your wish" }; }
+  return ({ name: { u: "custom-mug/", i: "/images/custom-name-mug.jpg", n: "Your Name Mug", d: "A name, a short line and a style you choose, with a live preview.", cta: "Personalise it" },
+    family: { u: FAMILY_PATH + "/", i: "/images/family-mug.jpg", n: "Ajji, Paati, Nani, Amma Mug", d: "What you call them, plus the line they're famous for in the family.", cta: "Make theirs" },
+    wish: { u: WISH_PATH + "/", i: "/images/send-a-wish.jpg", n: "Send a Wish Mug", d: "Your own message for any occasion, with a matching line-art pattern.", cta: "Write your wish" },
+    pet: { u: "products/custom-pet-portrait-mug.html", i: "/images/pet-mug.jpg", n: "Custom Pet Portrait Mug", d: "Upload a photo of their pet and see it on the mug.", cta: "Add your pet" },
+    initials: { u: "initials/", i: "/images/mugs/christmas-initial-a-mug-b.webp", n: "Initial Mugs A–Z", d: "A big, beautiful initial for their morning cup.", cta: "Pick a letter" },
+    cases: { u: "cases/", i: "/images/cases/designs/jolly-santa-sm.webp", n: "Glass Phone Cases", d: "Dozens of designs for iPhone, Galaxy and OnePlus. Pick their exact model.", cta: "Browse cases" },
+    wallart: { u: "wall-art/", i: "/images/og-home.jpg", n: "Wall art & framed photos", d: "Your own photo or our art, printed and framed for your walls.", cta: "See wall art" } })[key];
+}
 function renderBody(html){
-  return html.replace(/\{\{product:([a-z-]+)\}\}/g, (_, id) => { const p = byId(id);
+  return html.replace(/\{\{product:([a-z0-9-]+)\}\}/g, (_, id) => { const p = byId(id) || PRODUCTS.find(x => x.slug === id); if (!p) return "";
     return `<a class="inline-prod" href="../products/${p.slug}.html"><div class="thumb">${p.art}</div><div><b>${esc(p.name)}</b><span>${esc(p.desc)}</span><br><em>${SALE.on ? `<s>${rupee(p.price)}</s> ${rupee(salePrice(p))}` : rupee(p.price)} · View &amp; order →</em></div></a>`; })
+  .replace(/\{\{maker:([a-z:-]+)\}\}/g, (_, k) => { const m = makerCard(k); return m ? `<a class="inline-prod" href="../${m.u}"><div class="thumb" style="background:#fff"><img src="${m.i}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain"></div><div><b>${esc(m.n)}</b><span>${esc(m.d)}</span><br><em>${m.cta} →</em></div></a>` : ""; })
   .replace(/\{\{cta:corporate\}\}/g, `<div class="cta-box"><b>Gifting for a whole team?</b>Logo mugs and team pet mugs from ₹319 a piece, with a sample before you commit.<br><a href="../corporate.html">See corporate pricing</a></div>`);
 }
 function postPage(post){
-  const url = `${BASE}/blog/${post.slug}.html`, cover = byId(post.cover), img = `${BASE}/images/products/${cover.slug}.jpg`;
+  if (!post.coverImg && !byId(post.cover)) post.coverImg = "/images/og-home.jpg";
+  const url = `${BASE}/blog/${post.slug}.html`, cover = post.coverImg ? null : byId(post.cover), img = post.coverImg ? BASE + post.coverImg : `${BASE}/images/products/${cover.slug}.jpg`;
   const jsonld = [
     {"@context":"https://schema.org","@type":"BlogPosting","headline":post.title,"description":post.desc,"image":[img],"datePublished":post.date,"dateModified":post.date,
      "author":{"@type":"Organization","name":"Nevervoid Store","url":BASE+"/"},"publisher":{"@type":"Organization","name":"Nevervoid Store","logo":{"@type":"ImageObject","url":BASE+"/images/og-home.jpg"}},"mainEntityOfPage":url},
@@ -1618,7 +1686,7 @@ ${header("../","blog")}
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Shop</a> › <a href="index.html">Blog</a></nav>
     <h1>${esc(post.title)}</h1>
     <div class="meta">${fmtDate(post.date)} · ${readMins(post.body)} min read</div>
-    <div class="cover stage ${cover.cat}">${cover.art}</div>
+    ${cover ? `<div class="cover stage ${cover.cat}">${cover.art}</div>` : `<div class="cover"><img src="${post.coverImg}" alt="" style="width:100%;height:auto;display:block;border-radius:14px"></div>`}
     <div class="body">${renderBody(post.body)}</div>
   </article>
   <section class="wrap related">
@@ -1629,22 +1697,58 @@ ${header("../","blog")}
 ${footer("../")}`;
 }
 function postCard(post){
-  const c = byId(post.cover);
-  return `<a class="pcard" href="${post.slug}.html"><div class="stage ${c.cat}">${c.art}</div><div class="pb"><div class="meta">${fmtDate(post.date)} · ${readMins(post.body)} min read</div><h2>${esc(post.title)}</h2><p>${esc(post.excerpt)}</p></div></a>`;
+  if (!post.coverImg && !byId(post.cover)) post.coverImg = "/images/og-home.jpg";
+  const c = post.coverImg ? null : byId(post.cover);
+  return `<a class="pcard" href="${post.slug}.html">${c ? `<div class="stage ${c.cat}">${c.art}</div>` : `<div class="stage" style="background:#f3ecdf"><img src="${post.coverImg}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain"></div>`}<div class="pb"><div class="meta">${fmtDate(post.date)} · ${readMins(post.body)} min read</div><h2>${esc(post.title)}</h2><p>${esc(post.excerpt)}</p></div></a>`;
+}
+// Wall art gallery: pieces listed in src/wallart/wallart.json ({title, story, img, sizes}), images in src/wallart/. Enquiries go to WhatsApp.
+function wallArtPage(){
+  const url = BASE + "/wall-art/", items = JSON.parse(fs.readFileSync(path.join(SRC, "wallart", "wallart.json"), "utf8"));
+  const wa = t => "https://wa.me/" + POL.CONTACT.whatsapp + "?text=" + encodeURIComponent(t);
+  const grid = items.length ? `<div class="wa-grid">${items.map(w => `<figure class="wa-item"><img src="/images/wall-art/${esc(w.img)}" alt="${esc(w.title)}" loading="lazy"><figcaption><b>${esc(w.title)}</b>${w.story ? `<p>${esc(w.story)}</p>` : ""}${w.sizes ? `<span>${esc(w.sizes)}</span>` : ""}<a class="hp-lnk" href="${wa("Hi! I'd like the wall art piece “" + w.title + "”. Sizes and price, please?")}" rel="noopener">Ask about this piece</a></figcaption></figure>`).join("")}</div>`
+    : `<div class="wa-empty"><p>Our first pieces are being framed and photographed right now. They'll appear here soon, with the stories behind them.</p></div>`;
+  return `${head({title:"Wall Art & Framed Photos | Nevervoid Store", desc:"Wall art and framed photos for your home: our pieces, or your own photo printed and framed. Ask on WhatsApp for sizes and prices.", url, image: BASE+"/images/og-home.jpg", root:"../", jsonld:[]})}
+<body>
+${header("../","")}
+<main class="wrap">
+  <section class="blog-hero"><span class="eyebrow">Wall art</span><h1>Art for the walls you live with</h1><p>Pieces made to be lived with, and your own photos, printed properly and framed. Every piece starts with a conversation, so tell us about your wall.</p>
+  <p style="margin-top:18px"><a class="hp-btn" href="${wa("Hi! I'd like wall art / a framed photo for my home. Can you help?")}" rel="noopener">Ask on WhatsApp</a></p></section>
+  ${grid}
+  <section class="hp-sec hp-tight"><div class="hp-h"><h2>Choosing art for your home?</h2></div><p style="max-width:640px;color:var(--muted)">Read our simple guide to <a href="../blog/how-to-choose-wall-art-indian-home.html">sizes, frames and where to hang</a>, or ideas for <a href="../blog/housewarming-gifts-not-another-plant.html">housewarming gifts</a>.</p></section>
+</main>
+${footer("../")}`;
 }
 function blogIndex(){
   const url = BASE + "/blog/index.html";
   const jsonld = [{"@context":"https://schema.org","@type":"Blog","name":"Nevervoid Store Blog","url":url,
     "blogPost":POSTS.map(p=>({"@type":"BlogPosting","headline":p.title,"url":`${BASE}/blog/${p.slug}.html`,"datePublished":p.date}))}];
-  return `${head({title:"Gift Ideas & Guides | Nevervoid Store Blog", desc:"Gift ideas, corporate gifting guides and pet portrait tips from Nevervoid Store, makers of custom mugs and phone cases in Bengaluru.", url, image: BASE+"/images/og-home.jpg", root:"../", jsonld})}
+  return `${head({title:"Gift Ideas & Guides | Nevervoid Store Blog", desc:"Gift ideas for birthdays, anniversaries, best friends, parents, pet lovers and more, from Nevervoid Store: personalised mugs, phone cases and wall art.", url, image: BASE+"/images/og-home.jpg", root:"../", jsonld})}
 <body>
 ${header("../","blog")}
 <main class="wrap">
-  <section class="blog-hero"><span class="eyebrow">The Nevervoid blog</span><h1>Gift ideas &amp; guides</h1><p>Practical ideas for Christmas gifts, team gifting and custom pet portraits.</p></section>
+  <section class="blog-hero"><span class="eyebrow">The Nevervoid blog</span><h1>Gift ideas &amp; guides</h1><p>Gift ideas for the people you love: birthdays, anniversaries, besties, parents, pet parents and everyone in between.</p></section>
   <div class="posts">${POSTS.map(postCard).join("")}</div>
 </main>
 ${footer("../")}`;
 }
+
+// ---------- pages made in the website admin ----------
+function cmsPage(pg){
+  const url = `${BASE}/${pg.slug}/`, img = pg.image ? BASE + CMS.img(pg.image) : BASE + "/images/og-home.jpg";
+  return `${head({title: pg.title + " | NevervoidStore", desc: pg.desc || pg.title, url, image: img, root:"../", jsonld:[{"@context":"https://schema.org","@type":"WebPage","name":pg.title,"url":url,"publisher":{"@id":BASE+"/#org"}}]})}
+<body>
+${header("../","")}
+<main>
+  <article class="post">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Shop</a> › <span>${esc(pg.title)}</span></nav>
+    <h1>${esc(pg.title)}</h1>
+    ${pg.image ? `<div class="cover"><img src="${CMS.img(pg.image)}" alt="" style="width:100%;height:auto;display:block;border-radius:14px"></div>` : ""}
+    <div class="body">${renderBody(pg.body || "")}</div>
+  </article>
+</main>
+${footer("../")}`;
+}
+const stub = to => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="${BASE}${to}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace("${to}");</script></head><body><a href="${to}">Continue</a></body></html>`;
 
 // ---------- policies ----------
 const { CONTACT, PAGES } = POL;
@@ -1719,9 +1823,22 @@ fs.mkdirSync(path.join(OUT,"policies"), {recursive:true});
 PAGES.forEach(pg => fs.writeFileSync(path.join(OUT,"policies",pg.slug+".html"), policyPage(pg)));
 fs.mkdirSync(path.join(OUT,"blog"), {recursive:true});
 fs.writeFileSync(path.join(OUT,"blog","index.html"), blogIndex());
+fs.mkdirSync(path.join(OUT,"wall-art"),{recursive:true}); fs.writeFileSync(path.join(OUT,"wall-art","index.html"), wallArtPage());
+{ const d = path.join(SRC,"wallart"); fs.mkdirSync(path.join(OUT,"images","wall-art"),{recursive:true}); for (const f of fs.readdirSync(d)) if (!/\.json$/.test(f)) fs.copyFileSync(path.join(d,f), path.join(OUT,"images","wall-art",f)); }
 POSTS.forEach(p => fs.writeFileSync(path.join(OUT,"blog",p.slug+".html"), postPage(p)));
-fs.writeFileSync(path.join(OUT,"robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
-const urls = [BASE+"/", BASE+"/custom-mug/", BASE+"/"+FAMILY_PATH+"/", BASE+"/"+WISH_PATH+"/", ...Object.values(WISH_OCC).map(x => `${BASE}/${WISH_PATH}/${x.seo.slug}/`), BASE+"/team/", BASE+"/cases/", BASE+"/initials/", ...INITIALS().map(p => `${BASE}/initials/${p.letter.toLowerCase()}/`), BASE+"/corporate.html", BASE+"/blog/index.html", ...PAGES.map(pg=>`${BASE}/policies/${pg.slug}.html`), ...POSTS.map(p=>`${BASE}/blog/${p.slug}.html`), ...PRODUCTS.map(p=>`${BASE}/products/${p.slug}.html`)];
+// website admin: pages, removed products/posts (old links go somewhere sensible), uploaded pictures, the admin itself
+CMS_PAGES.forEach(pg => { fs.mkdirSync(path.join(OUT, pg.slug), {recursive:true}); fs.writeFileSync(path.join(OUT, pg.slug, "index.html"), cmsPage(pg)); });
+CMS_GONE.forEach(sl => fs.writeFileSync(path.join(OUT,"products",sl+".html"), stub("/index.html#shop")));
+POSTS_GONE.forEach(sl => fs.writeFileSync(path.join(OUT,"blog",sl+".html"), stub("/blog/index.html")));
+{ const d = path.join(SRC,"cms","img"), o = path.join(OUT,"images","cms"); fs.mkdirSync(o,{recursive:true}); if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) fs.copyFileSync(path.join(d,f), path.join(o,f)); }
+fs.mkdirSync(path.join(OUT,"admin"),{recursive:true});
+fs.copyFileSync(path.join(SRC,"cms","admin.html"), path.join(OUT,"admin","index.html"));
+fs.writeFileSync(path.join(OUT,"admin","catalog.json"), JSON.stringify({ contentSha: (() => { try { const b = fs.readFileSync(CMS.FILE); return require("crypto").createHash("sha1").update(Buffer.concat([Buffer.from("blob " + b.length + "\0"), b])).digest("hex"); } catch (e) { return ""; } })(), products: CMS_ALL,
+  posts: POSTS_CODE.map(p => ({ slug: p.slug, title: p.title, desc: p.desc || "", excerpt: p.excerpt || "", date: p.date, body: p.body, coverImg: p.coverImg || "", deleted: POSTS_GONE.includes(p.slug) })),
+  pages: CMS.C.pages, reserved: [...CMS_RESERVED], cats: CAT_NAMES,
+  settings: { sale_on: SALE.on, sale_percent: SALE.pct, sale_name: SALE.label, sale_ends: SALE.ends, christmas_cutoff: ADMIN.cutLong, delivery_cities: ADMIN.cities.list.map(c => c[0] + " " + c[1]).join(", ") } }));
+fs.writeFileSync(path.join(OUT,"robots.txt"), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${BASE}/sitemap.xml\n`);
+const urls = [BASE+"/", BASE+"/custom-mug/", BASE+"/"+FAMILY_PATH+"/", BASE+"/"+WISH_PATH+"/", ...Object.values(WISH_OCC).map(x => `${BASE}/${WISH_PATH}/${x.seo.slug}/`), BASE+"/team/", BASE+"/cases/", BASE+"/initials/", ...INITIALS().map(p => `${BASE}/initials/${p.letter.toLowerCase()}/`), BASE+"/corporate.html", BASE+"/blog/index.html", BASE+"/wall-art/", ...PAGES.map(pg=>`${BASE}/policies/${pg.slug}.html`), ...POSTS.map(p=>`${BASE}/blog/${p.slug}.html`), ...PRODUCTS.map(p=>`${BASE}/products/${p.slug}.html`), ...CMS_PAGES.map(pg=>`${BASE}/${pg.slug}/`)];
 fs.writeFileSync(path.join(OUT,"sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT,"404.html"), `${head({title:"Page not found | Nevervoid Store", desc:"This page doesn't exist. Browse our Christmas mugs, pet mugs and phone cases.", url:BASE+"/404.html", image:BASE+"/images/og-home.jpg", root:"/"})}
 <body>${header("/","")}<main class="wrap" style="text-align:center;padding:80px 20px"><h1 style="font-family:Fraunces,serif;font-size:40px">This page wandered off</h1><p style="color:var(--muted);margin:10px 0 24px">Let's get you back to the mugs.</p><a class="buy" style="display:inline-block;padding:12px 22px" href="/index.html">Browse all products</a></main><script>

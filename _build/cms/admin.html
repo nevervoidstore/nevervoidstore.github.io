@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · NevervoidStore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c2420;--muted:#5d6862;--cream:#fbf6ec;--green:#1f4d36;--red:#b3262e;--gold:#d9a441;--line:#e6dfd0;--soft:#f3ecdf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45;font-size:16px;min-height:100vh;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.15}
+a{color:var(--green)}
+.top{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:19px}
+.logo small{font-family:"DM Sans";font-weight:500;font-size:12px;color:var(--muted);margin-left:6px;letter-spacing:.04em;text-transform:uppercase}
+.top .sp{flex:1}
+.pill{font-size:13px;border-radius:999px;padding:4px 10px;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.pill.live{background:#e5f1e9;border-color:#bcd9c6;color:var(--green)}
+.pill.busy{background:#fff6e0;border-color:#f0dca8}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.card+.card{margin-top:14px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--green);background:var(--green);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--green)}
+.btn.red{background:#fff;color:var(--red);border-color:#e7c3c5}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{display:block;margin:14px 0 0}
+.field>span{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field>em{display:block;font-style:normal;color:var(--muted);font-size:13px;margin-top:5px}
+input[type=text],input[type=number],input[type=date],input[type=password],input[type=search],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #d9d1c0;border-radius:12px;background:#fff;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus,[contenteditable]:focus{outline:2px solid var(--green);outline-offset:1px}
+.tog{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:500;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--green)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{flex:1;border:0;background:none;padding:9px 2px 10px;font-size:12px;font-weight:500;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.nav button svg{width:22px;height:22px}
+.nav button.on{color:var(--green);font-weight:700}
+.pub{position:fixed;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:31;background:var(--ink);color:#fff;border-radius:16px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-width:836px;margin:0 auto}
+.pub b{flex:1;font-weight:500}
+.pub .btn{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.pub .btn.ghost{background:transparent;color:#fff;border-color:#55605a}
+@media(min-width:900px){.nav{top:57px;bottom:auto;left:auto;right:auto;position:sticky;max-width:860px;margin:0 auto;border:0;background:transparent;justify-content:flex-start;gap:6px;padding:10px 16px 0}
+ .nav button{flex:none;flex-direction:row;font-size:15px;padding:8px 14px;border-radius:999px;gap:8px}.nav button.on{background:#fff;border:1px solid var(--line)}
+ .nav button svg{width:18px;height:18px}.pub{bottom:20px}body{padding-bottom:120px}}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;text-align:left;width:100%}
+.item img,.item .ph{width:58px;height:58px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid #f0eadf;flex:none}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .t span{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:6px;padding:2px 6px;margin-left:4px;background:var(--soft);color:var(--muted);vertical-align:middle}
+.tag.h{background:#f6e3e4;color:var(--red)}.tag.n{background:#e5f1e9;color:var(--green)}.tag.e{background:#fff1cc;color:#7a5a00}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid #d9d1c0;background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.hd h2{flex:1;font-size:24px}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(28,36,32,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet .in{background:var(--cream);width:100%;max-width:760px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:0 16px calc(20px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+@media(min-width:760px){.sheet{align-items:center}.sheet .in{border-radius:20px;max-height:90vh}}
+.sheet .sh{position:sticky;top:0;background:var(--cream);display:flex;align-items:center;gap:8px;padding:14px 0 10px;z-index:2;border-bottom:1px solid var(--line)}
+.sheet .sh h3{flex:1;font-size:20px}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;flex:none}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:8px}
+.photo{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;aspect-ratio:1;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:contain}
+.photo .pb{position:absolute;left:4px;right:4px;bottom:4px;display:flex;gap:4px;justify-content:center}
+.photo .pb button{width:30px;height:30px;border-radius:8px;border:0;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.2);cursor:pointer;font-size:14px}
+.photo .lab{position:absolute;top:5px;left:5px;font-size:11px;font-weight:700;background:var(--green);color:#fff;border-radius:6px;padding:2px 6px}
+.add{border:2px dashed #cfc5b0;border-radius:12px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);background:#fffdf8;cursor:pointer;font-size:14px;text-align:center;padding:6px}
+.add b{font-size:28px;line-height:1;color:var(--green)}
+.ed-bar{display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:#fff;border:1px solid #d9d1c0;border-bottom:0;border-radius:12px 12px 0 0;position:sticky;top:64px;z-index:1}
+.ed-bar button{min-width:38px;height:36px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:14px;padding:0 8px}
+.ed{min-height:260px;padding:14px;background:#fff;border:1px solid #d9d1c0;border-radius:0 0 12px 12px;line-height:1.6;overflow-wrap:anywhere}
+.ed h2{font-size:22px;margin:16px 0 6px}.ed h3{font-size:18px;margin:14px 0 6px}.ed p{margin:0 0 10px}.ed ul,.ed ol{margin:0 0 10px 22px}
+.ed img{max-width:100%;height:auto;border-radius:10px}.ed blockquote{border-left:3px solid var(--gold);padding-left:12px;color:var(--muted)}
+textarea.code{font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height:320px}
+.frame-wrap{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;margin-top:12px}
+#site{width:100%;height:70vh;border:0;display:block;background:#fff}
+.tip{background:#fff6e0;border:1px solid #f0dca8;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.ok{background:#e5f1e9;border:1px solid #bcd9c6;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.err{background:#f6e3e4;border:1px solid #e7c3c5;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom));z-index:60;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.editbar{position:fixed;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:40;background:#fff;border:2px solid var(--green);border-radius:16px;padding:10px;display:flex;gap:8px;align-items:center;max-width:760px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.editbar b{flex:1;font-size:14px}
+.steps{margin:10px 0 0 20px}.steps li{margin:6px 0}
+.chg{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.chg span{flex:1;overflow-wrap:anywhere}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">NevervoidStore<small>Admin</small></div><div class="sp"></div><span class="pill" id="state">Loading…</span></header>
+
+<!-- sign in -->
+<section class="wrap hide" id="signin">
+  <div class="card">
+    <h1 style="font-size:28px">Sign in to your store admin</h1>
+    <p class="muted" style="margin-top:8px">You need a GitHub key once on each phone or computer. It stays only on this device.</p>
+    <label class="field"><span>Your GitHub key</span><input type="password" id="tok" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
+    <div class="row" style="margin-top:14px"><button class="btn" id="go">Sign in</button></div>
+    <div id="signerr"></div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:19px">How to get your key (2 minutes, once)</h3>
+    <ol class="steps">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> in your browser, signed in as <b>nevervoidstore</b>.</li>
+      <li><b>Token name:</b> Store admin. <b>Expiration:</b> the longest it offers (you'll make a new one when it ends).</li>
+      <li><b>Repository access:</b> Only select repositories → <b>nevervoidstore.github.io</b>.</li>
+      <li><b>Permissions</b> → Repository permissions → <b>Contents</b> → Read and write.</li>
+      <li>Press <b>Generate token</b>, copy it and paste it above.</li>
+    </ol>
+    <p class="muted small" style="margin-top:10px">Never send this key to anyone, including in chat. If a device is lost, delete the key on the same GitHub page.</p>
+  </div>
+</section>
+
+<nav class="nav hide" id="nav">
+  <button data-tab="products" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16l-1.5 12.5a1.5 1.5 0 0 1-1.5 1.5H7a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M8.5 7a3.5 3.5 0 0 1 7 0"/></svg>Products</button>
+  <button data-tab="blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Blog</button>
+  <button data-tab="pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>Pages</button>
+  <button data-tab="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Edit site</button>
+  <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button>
+</nav>
+
+<main id="app" class="hide">
+  <section class="wrap" data-pane="products">
+    <div class="hd"><h2>Products</h2><button class="btn sm" id="p-new">+ Add product</button></div>
+    <input type="search" id="p-q" placeholder="Search products">
+    <div class="chips" style="margin-top:10px" id="p-f"></div>
+    <div class="list" id="p-list"></div>
+  </section>
+  <section class="wrap hide" data-pane="blog">
+    <div class="hd"><h2>Blog</h2><button class="btn sm" id="b-new">+ New article</button></div>
+    <input type="search" id="b-q" placeholder="Search articles">
+    <div class="list" id="b-list"></div>
+  </section>
+  <section class="wrap hide" data-pane="pages">
+    <div class="hd"><h2>Pages</h2><button class="btn sm" id="g-new">+ New page</button></div>
+    <p class="muted small">New pages of your own, like a framing service or your story. To change words or pictures on any existing page (homepage, About, Shipping…), use <a href="#" data-goto="site">Edit site</a>.</p>
+    <div class="list" id="g-list"></div>
+  </section>
+  <section class="wrap hide" data-pane="site">
+    <div class="hd"><h2>Edit site</h2></div>
+    <p class="muted small">Pick a page, then tap any words to change them, or tap a picture to replace it.</p>
+    <label class="field"><span>Page</span><select id="s-page"></select></label>
+    <div class="frame-wrap"><iframe id="site" title="Page preview"></iframe></div>
+    <div id="s-changes"></div>
+  </section>
+  <section class="wrap hide" data-pane="settings">
+    <div class="hd"><h2>Settings</h2></div>
+    <div class="card">
+      <h3 style="font-size:19px">Sale</h3>
+      <label class="tog"><input type="checkbox" id="st-sale_on"> Sale is on</label>
+      <label class="field"><span>Discount (%)</span><input type="number" min="0" max="90" inputmode="numeric" id="st-sale_percent"></label>
+      <label class="field"><span>Sale name</span><input type="text" id="st-sale_name" placeholder="Christmas Sale"></label>
+      <label class="field"><span>Sale ends</span><input type="date" id="st-sale_ends"></label>
+    </div>
+    <div class="card">
+      <h3 style="font-size:19px">Delivery</h3>
+      <label class="field"><span>Delivery cities</span><textarea id="st-delivery_cities" style="min-height:70px"></textarea><em>City and the first 3 digits of its pincodes, e.g. "Bengaluru 560, Chennai 600".</em></label>
+      <label class="field"><span>Christmas order cut-off</span><input type="text" id="st-christmas_cutoff" placeholder="14 December"></label>
+    </div>
+    <div class="card">
+      <h3 style="font-size:19px">This device</h3>
+      <p class="muted small" style="margin-top:6px">Signed in with your GitHub key.</p>
+      <div class="row" style="margin-top:12px"><button class="btn red sm" id="signout">Sign out on this device</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="pub hide" id="pub"><b id="pub-t">1 change not published</b><button class="btn ghost sm" id="pub-undo">Discard</button><button class="btn sm" id="pub-go">Publish</button></div>
+<div class="editbar hide" id="editbar"><b id="eb-t">Editing text</b><button class="btn ghost sm" id="eb-cancel">Cancel</button><button class="btn sm" id="eb-save">Done</button></div>
+<div class="sheet" id="sheet" hidden><div class="in" id="sheet-in"></div></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+"use strict";
+var OWNER = "nevervoidstore", REPO = "nevervoidstore.github.io", BRANCH = "main", PATH = "_build/cms/content.json", IMGDIR = "_build/cms/img/";
+var API = "https://api.github.com/repos/" + OWNER + "/" + REPO;
+var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+var token = "", content = null, contentSha = null, original = "", catalog = null, pending = {}, publishing = false;
+try { token = localStorage.getItem("nv_admin_token") || ""; } catch (e) {}
+
+function toast(t, ms) { var el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove("on"); }, ms || 2600); }
+function setState(t, cls) { var el = $("#state"); el.textContent = t; el.className = "pill" + (cls ? " " + cls : ""); }
+function slugify(s) { return String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70); }
+function today() { var d = new Date(Date.now() + 330 * 60000); return d.toISOString().slice(0, 10); }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+// ---------- GitHub ----------
+function gh(method, url, body) {
+  return fetch(url.indexOf("http") === 0 ? url : API + url, { method: method, cache: "no-store", headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }, body: body ? JSON.stringify(body) : undefined })
+    .then(function (r) { if (r.status === 404 && method === "GET") return null; if (!r.ok) return r.text().then(function (t) { var e = new Error("GitHub " + r.status + ": " + t.slice(0, 200)); e.status = r.status; throw e; }); return r.status === 204 ? {} : r.json(); });
+}
+function b64ToUtf8(b) { var bin = atob(b.replace(/\s/g, "")), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new TextDecoder().decode(a); }
+function loadContent() {
+  return gh("GET", "/contents/" + PATH + "?ref=" + BRANCH).then(function (r) {
+    contentSha = r ? r.sha : null;
+    var c = {}; try { c = r ? JSON.parse(b64ToUtf8(r.content)) : {}; } catch (e) { c = {}; }
+    ["products", "posts", "settings"].forEach(function (k) { c[k] = c[k] || {}; });
+    ["newProducts", "newPosts", "pages", "edits", "images"].forEach(function (k) { c[k] = c[k] || []; });
+    content = c; original = JSON.stringify(c); pending = {};
+  });
+}
+function loadCatalog() { return fetch("/admin/catalog.json?" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { catalog = j; }); }
+
+function dirty() { return JSON.stringify(content) !== original || Object.keys(pending).length > 0; }
+function countChanges() {
+  var a = JSON.parse(original), b = content, n = 0;
+  ["products", "posts", "settings"].forEach(function (k) { var ka = a[k] || {}, kb = b[k] || {}; Object.keys(Object.assign({}, ka, kb)).forEach(function (x) { if (JSON.stringify(ka[x]) !== JSON.stringify(kb[x])) n++; }); });
+  ["newProducts", "newPosts", "pages", "edits", "images"].forEach(function (k) { var la = (a[k] || []).map(JSON.stringify), lb = (b[k] || []).map(JSON.stringify);
+    lb.forEach(function (x) { if (la.indexOf(x) < 0) n++; }); la.forEach(function (x) { if (lb.indexOf(x) < 0) n++; }); });
+  return Math.max(n, dirty() ? 1 : 0);
+}
+function changed() {
+  var d = dirty(), n = d ? countChanges() : 0;
+  $("#pub").classList.toggle("hide", !d || publishing);
+  $("#pub-t").textContent = n + (n === 1 ? " change" : " changes") + " not published yet";
+  try { if (d) localStorage.setItem("nv_admin_draft", JSON.stringify({ base: contentSha, content: content })); else localStorage.removeItem("nv_admin_draft"); } catch (e) {}
+}
+window.addEventListener("beforeunload", function (e) { if (dirty() && Object.keys(pending).length) { e.preventDefault(); e.returnValue = ""; } });
+
+function publish() {
+  if (publishing) return; publishing = true; changed();
+  var btn = $("#pub-go"); setState("Publishing…", "busy");
+  var files = [{ path: PATH, content: JSON.stringify(content, null, 1) + "\n", encoding: "utf-8" }];
+  // only pictures that are still used get uploaded
+  var used = JSON.stringify(content);
+  Object.keys(pending).forEach(function (f) { if (used.indexOf(f) >= 0) files.push({ path: IMGDIR + f, content: pending[f].b64, encoding: "base64" }); });
+  var head, baseTree;
+  gh("GET", "/contents/" + PATH + "?ref=" + BRANCH).then(function (r) {
+    if ((r ? r.sha : null) !== contentSha) throw new Error("CHANGED");
+    return gh("GET", "/git/ref/heads/" + BRANCH);
+  }).then(function (ref) { head = ref.object.sha; return gh("GET", "/git/commits/" + head); })
+  .then(function (c) { baseTree = c.tree.sha;
+    return files.reduce(function (p, f) { return p.then(function (acc) { return gh("POST", "/git/blobs", { content: f.content, encoding: f.encoding }).then(function (b) { acc.push({ path: f.path, mode: "100644", type: "blob", sha: b.sha }); return acc; }); }); }, Promise.resolve([]));
+  }).then(function (tree) { return gh("POST", "/git/trees", { base_tree: baseTree, tree: tree }); })
+  .then(function (t) { return gh("POST", "/git/commits", { message: "Website admin: " + summary(), tree: t.sha, parents: [head] }); })
+  .then(function (c) { return gh("PATCH", "/git/refs/heads/" + BRANCH, { sha: c.sha }); })
+  .then(function () {
+    publishing = false;
+    return loadContent().then(function () { changed(); render(); watchLive(contentSha); toast("Published. It goes live in about 3–5 minutes."); });
+  }).catch(function (e) {
+    publishing = false; changed();
+    if (e.message === "CHANGED") { setState("Not published", ""); alert("Someone (or another device) saved changes since you opened the admin. Your changes are kept on this device: reload the page, and they'll be offered back to you."); }
+    else if (e.status === 401 || e.status === 403) { setState("Not published", ""); alert("GitHub didn't accept your key. It may have expired or may not have Contents: Read and write. Make a new key and sign in again."); }
+    else { setState("Not published", ""); alert("Couldn't publish: " + e.message + "\n\nYour changes are still here. Check your connection and try again."); }
+  });
+}
+function summary() {
+  var a = JSON.parse(original), b = content, parts = [];
+  if (JSON.stringify(a.products) !== JSON.stringify(b.products) || JSON.stringify(a.newProducts) !== JSON.stringify(b.newProducts)) parts.push("products");
+  if (JSON.stringify(a.posts) !== JSON.stringify(b.posts) || JSON.stringify(a.newPosts) !== JSON.stringify(b.newPosts)) parts.push("blog");
+  if (JSON.stringify(a.pages) !== JSON.stringify(b.pages)) parts.push("pages");
+  if (JSON.stringify(a.edits) !== JSON.stringify(b.edits) || JSON.stringify(a.images) !== JSON.stringify(b.images)) parts.push("site text and pictures");
+  if (JSON.stringify(a.settings) !== JSON.stringify(b.settings)) parts.push("settings");
+  return parts.join(", ") || "update";
+}
+function watchLive(want) {
+  setState("Going live…", "busy");
+  var tries = 0;
+  (function poll() {
+    tries++;
+    fetch("/admin/catalog.json?" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.contentSha === want) { catalog = j; render(); setState("Live ✓", "live"); toast("Your changes are live on nevervoidstore.com", 4000); loadStatus(); }
+      else if (tries < 60) setTimeout(poll, 20000); else setState("Still building…", "busy");
+    }).catch(function () { if (tries < 60) setTimeout(poll, 20000); });
+  })();
+}
+
+// ---------- pictures: shrunk to fit 1200×1600 and watermarked here, before upload ----------
+function pickFile() { return new Promise(function (res) { var f = $("#file"); f.value = ""; f.onchange = function () { res(f.files[0] || null); }; f.click(); }); }
+function loadImg(file) {
+  return new Promise(function (res, rej) { var u = URL.createObjectURL(file), im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { rej(new Error("This picture couldn't be opened. Try a JPG or PNG.")); }; im.src = u; });
+}
+function watermark(ctx, W, H) {
+  var size = Math.max(18, Math.round(W / 34)), text = "NevervoidStore";
+  ctx.save(); ctx.font = "700 " + size + "px 'DM Sans', Arial, sans-serif";
+  var tw = ctx.measureText(text).width, sx = tw + size * 3, sy = size * 4.2;
+  ctx.translate(W / 2, H / 2); ctx.rotate(-24 * Math.PI / 180);
+  var R = Math.hypot(W, H);
+  for (var r = 0, y = -R; y < R; y += sy, r++) for (var x = -R - sx + (r % 2) * sx / 2; x < R; x += sx) {
+    ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,0.21)"; ctx.strokeText(text, x, y);
+    ctx.fillStyle = "rgba(40,40,40,0.135)"; ctx.fillText(text, x, y);
+  }
+  ctx.restore();
+}
+function processImage(file, wm, base) {
+  return loadImg(file).then(function (im) {
+    var w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, (w >= h ? 1600 : 1200) / w, (w >= h ? 1200 : 1600) / h);
+    var W = Math.round(w * k), H = Math.round(h * k), cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H); ctx.imageSmoothingQuality = "high"; ctx.drawImage(im, 0, 0, W, H);
+    if (wm) watermark(ctx, W, H);
+    return new Promise(function (res) { cv.toBlob(function (b) {
+      if (b && b.type === "image/webp") return res({ blob: b, ext: "webp" });
+      cv.toBlob(function (j) { res({ blob: j, ext: "jpg" }); }, "image/jpeg", 0.86);
+    }, "image/webp", 0.84); });
+  }).then(function (o) {
+    return new Promise(function (res) { var fr = new FileReader(); fr.onload = function () {
+      var dataURL = fr.result, name = (slugify(base) || "image").slice(0, 40) + "-" + Date.now().toString(36) + (wm ? "-wm" : "") + "." + o.ext;
+      pending[name] = { b64: dataURL.split(",")[1], url: dataURL }; res(name);
+    }; fr.readAsDataURL(o.blob); });
+  });
+}
+function imgURL(f) { return !f ? "" : pending[f] ? pending[f].url : (f.charAt(0) === "/" ? f : "/images/cms/" + f); }
+// ask for a picture: returns a file name, or null
+function askPicture(base, opts) {
+  opts = opts || {};
+  return new Promise(function (res) {
+    sheet((opts.title || "Add a picture"), '<p class="muted small" style="margin-top:12px">Pictures are made smaller (up to 1200 × 1600) before they go online. Your full-size original never leaves this device.</p>' +
+      '<label class="tog"><input type="checkbox" id="wm" ' + (opts.noWm ? "" : "checked") + '> Add the NevervoidStore watermark</label><p class="muted small" style="margin:4px 0 0 32px">Keep this on for any design or artwork. Turn it off only for real-life photos (a finished mug in someone\'s hands, your studio, people).</p>' +
+      (opts.everywhere ? '<label class="tog"><input type="checkbox" id="every"> Change this picture on every page it appears</label>' : "") +
+      '<div class="row" style="margin-top:18px"><button class="btn" id="pick">Choose picture</button></div><div id="perr"></div>', function (root) {
+        $("#pick", root).onclick = function () {
+          var wm = $("#wm", root).checked, every = opts.everywhere && $("#every", root).checked;
+          if (!wm && !confirm("No watermark: only do this for real-life photos, never for designs. Continue?")) return;
+          pickFile().then(function (f) { if (!f) return; $("#pick", root).innerHTML = '<span class="spin"></span> Preparing…';
+            return processImage(f, wm, base).then(function (name) { closeSheet(); res(opts.everywhere ? { name: name, every: every } : name); }); })
+            .catch(function (e) { $("#perr", root).innerHTML = '<div class="err">' + esc(e.message) + '</div>'; $("#pick", root).textContent = "Choose picture"; });
+        };
+      }, function () { res(null); });
+  });
+}
+
+// ---------- sheet (pop-up panel) ----------
+var onSheetClose = null;
+function sheet(title, html, init, onClose) {
+  var s = $("#sheet"), inr = $("#sheet-in");
+  inr.innerHTML = '<div class="sh"><h3>' + esc(title) + '</h3><button class="x" aria-label="Close" id="sh-x">×</button></div><div class="sb">' + html + '</div>';
+  s.hidden = false; document.body.style.overflow = "hidden"; inr.scrollTop = 0;
+  onSheetClose = onClose || null;
+  $("#sh-x").onclick = function () { closeSheet(true); };
+  if (init) init(inr);
+}
+function closeSheet(user) { $("#sheet").hidden = true; document.body.style.overflow = ""; var f = onSheetClose; onSheetClose = null; if (user && f) f(); }
+$("#sheet").addEventListener("click", function (e) { if (e.target.id === "sheet") closeSheet(true); });
+
+// ---------- rich text editor (blog and pages) ----------
+var ALLOWED = { P: [], H2: [], H3: [], UL: [], OL: [], LI: [], B: [], STRONG: [], I: [], EM: [], A: ["href"], IMG: ["src", "alt"], BLOCKQUOTE: [], BR: [] };
+function cleanHtml(root) {
+  (function walk(n) {
+    $$("*", n).reverse().forEach(function (el) {
+      var t = el.tagName;
+      if (t === "DIV" && el.parentNode) { var p = document.createElement("p"); while (el.firstChild) p.appendChild(el.firstChild); el.parentNode.replaceChild(p, el); return; }
+      if (t === "H1" || t === "H4" || t === "H5" || t === "H6") { var h = document.createElement(t === "H1" ? "h2" : "h3"); while (el.firstChild) h.appendChild(el.firstChild); el.parentNode.replaceChild(h, el); return; }
+      if (t === "SCRIPT" || t === "STYLE" || t === "IFRAME") { el.remove(); return; }
+      if (!ALLOWED[t]) { while (el.firstChild) el.parentNode.insertBefore(el.firstChild, el); el.remove(); return; }
+      if (t === "IMG" && el.dataset.f) el.setAttribute("src", "/images/cms/" + el.dataset.f);
+      Array.prototype.slice.call(el.attributes).forEach(function (a) { if (ALLOWED[t].indexOf(a.name) < 0) el.removeAttribute(a.name); });
+      if (t === "A" && /^\s*javascript:/i.test(el.getAttribute("href") || "")) el.removeAttribute("href");
+    });
+  })(root);
+  return root.innerHTML.replace(/<p>(\s|<br>)*<\/p>/g, "").replace(/\s+$/, "");
+}
+function editorHtml(id) {
+  return '<div class="ed-bar" data-for="' + id + '">' +
+    '<button type="button" data-c="h2" title="Heading">H2</button><button type="button" data-c="h3" title="Small heading">H3</button><button type="button" data-c="p" title="Normal text">¶</button>' +
+    '<button type="button" data-c="bold"><b>B</b></button><button type="button" data-c="italic"><i>I</i></button>' +
+    '<button type="button" data-c="ul">• List</button><button type="button" data-c="ol">1. List</button><button type="button" data-c="quote">“ ”</button>' +
+    '<button type="button" data-c="link">Link</button><button type="button" data-c="img">Picture</button><button type="button" data-c="prod">Product</button><button type="button" data-c="html">&lt;/&gt;</button></div>' +
+    '<div class="ed" contenteditable="true" id="' + id + '"></div><textarea class="code hide" id="' + id + '-code" spellcheck="false"></textarea>';
+}
+function showBody(html) { // published pictures show from the site, new ones from this device
+  return String(html || "").replace(/src="\/images\/cms\/([^"]+)"/g, function (m, f) { return pending[f] ? 'data-f="' + f + '" src="' + pending[f].url + '"' : m; });
+}
+function setupEditor(root, id, html, base) {
+  var ed = $("#" + id, root), code = $("#" + id + "-code", root), bar = $('[data-for="' + id + '"]', root), saved = null;
+  ed.innerHTML = showBody(html);
+  function keep() { var s = window.getSelection(); if (s.rangeCount && ed.contains(s.anchorNode)) saved = s.getRangeAt(0).cloneRange(); }
+  function back() { ed.focus(); if (saved) { var s = window.getSelection(); s.removeAllRanges(); s.addRange(saved); } }
+  ed.addEventListener("keyup", keep); ed.addEventListener("mouseup", keep); ed.addEventListener("touchend", keep); ed.addEventListener("input", keep);
+  ed.addEventListener("paste", function (e) { var t = (e.clipboardData || window.clipboardData).getData("text/html"); if (!t) return; e.preventDefault(); var d = document.createElement("div"); d.innerHTML = t; document.execCommand("insertHTML", false, cleanHtml(d)); });
+  bar.addEventListener("mousedown", function (e) { if (e.target.closest("button")) e.preventDefault(); });
+  bar.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return; var c = b.dataset.c;
+    if (c === "html") { if (code.classList.contains("hide")) { code.value = getBody(); code.classList.remove("hide"); ed.classList.add("hide"); } else { ed.innerHTML = showBody(code.value); code.classList.add("hide"); ed.classList.remove("hide"); } return; }
+    if (!code.classList.contains("hide")) return;
+    back();
+    if (c === "h2" || c === "h3" || c === "p") document.execCommand("formatBlock", false, c === "p" ? "P" : c.toUpperCase());
+    else if (c === "bold" || c === "italic") document.execCommand(c);
+    else if (c === "ul") document.execCommand("insertUnorderedList"); else if (c === "ol") document.execCommand("insertOrderedList");
+    else if (c === "quote") document.execCommand("formatBlock", false, "BLOCKQUOTE");
+    else if (c === "link") { var u = prompt("Link address (https://… or /products/…)"); if (u) { if (window.getSelection().isCollapsed) document.execCommand("insertHTML", false, '<a href="' + esc(u) + '">' + esc(u) + '</a>'); else document.execCommand("createLink", false, u); } }
+    else if (c === "img") { var r = saved; askPicture(base(), { title: "Add a picture to the text" }).then(function (f) { if (!f) return; saved = r; back(); document.execCommand("insertHTML", false, '<p><img data-f="' + f + '" src="' + pending[f].url + '" alt=""></p>'); }); }
+    else if (c === "prod") { var rr = saved; pickProduct().then(function (p) { if (!p) return; saved = rr; back(); document.execCommand("insertHTML", false, "<p>{{product:" + p.id + "}}</p>"); }); }
+  });
+  function getBody() { if (!code.classList.contains("hide")) { var d0 = document.createElement("div"); d0.innerHTML = showBody(code.value); return cleanHtml(d0); } var d = document.createElement("div"); d.innerHTML = ed.innerHTML; return cleanHtml(d); }
+  return { get: getBody };
+}
+function pickProduct() {
+  var prev = { inner: $("#sheet-in").innerHTML, close: onSheetClose };
+  return new Promise(function (res) {
+    var ov = document.createElement("div"); ov.className = "sheet"; ov.style.zIndex = 55;
+    ov.innerHTML = '<div class="in"><div class="sh"><h3>Add a product card</h3><button class="x" aria-label="Close">×</button></div><input type="search" placeholder="Search products" style="margin-top:12px"><div class="list"></div></div>';
+    document.body.appendChild(ov);
+    var list = $(".list", ov), q = $("input", ov);
+    function draw() { var t = q.value.toLowerCase(); list.innerHTML = allProducts().filter(function (p) { return !p.hidden && (!t || p.name.toLowerCase().indexOf(t) >= 0); }).slice(0, 60).map(function (p) { return '<button class="item" data-id="' + esc(p.id) + '">' + (p.img ? '<img src="' + esc(imgURL(p.img)) + '" alt="">' : '<span class="ph"></span>') + '<span class="t"><b>' + esc(p.name) + '</b><span>₹' + p.price + '</span></span></button>'; }).join(""); }
+    q.oninput = draw; draw();
+    function done(p) { ov.remove(); res(p); }
+    $(".x", ov).onclick = function () { done(null); };
+    list.onclick = function (e) { var b = e.target.closest("[data-id]"); if (b) done(allProducts().find(function (p) { return p.id === b.dataset.id; })); };
+    void prev;
+  });
+}
+
+// ---------- products ----------
+var pFilter = "all";
+function allProducts() {
+  var list = (catalog.products || []).filter(function (p) { return !p.isNewProduct; }).map(function (p) {
+    var o = content.products[p.id] || {}, r = Object.assign({}, p);
+    ["name", "desc", "long", "kind"].forEach(function (k) { if (o[k]) r[k] = o[k]; });
+    if (+o.price) r.price = +o.price; if (o.cats && o.cats.length) r.cats = o.cats; if (o.isNew !== undefined) r.isNew = !!o.isNew;
+    r.hidden = o.show === false; if (o.main) r.img = o.main; r.edited = Object.keys(o).length > 0; r.photos = o.photos || []; r.main = o.main || "";
+    return r;
+  });
+  content.newProducts.forEach(function (n) { list.unshift(Object.assign({}, n, { isNewProduct: true, id: n.id, img: (n.photos || [])[0] || "", hidden: n.show === false, edited: true })); });
+  return list;
+}
+function renderProducts() {
+  var f = [["all", "All"], ["mug", "Mugs"], ["case", "Phone cases"], ["other", "Other"], ["new", "Added here"], ["hidden", "Hidden"]];
+  $("#p-f").innerHTML = f.map(function (x) { return '<button class="chip' + (pFilter === x[0] ? " on" : "") + '" data-f="' + x[0] + '">' + x[1] + '</button>'; }).join("");
+  var q = $("#p-q").value.toLowerCase();
+  var list = allProducts().filter(function (p) {
+    if (q && (p.name + " " + p.slug).toLowerCase().indexOf(q) < 0) return false;
+    if (pFilter === "hidden") return p.hidden; if (pFilter === "new") return p.isNewProduct;
+    if (pFilter === "mug" || pFilter === "case" || pFilter === "other") return p.type === pFilter;
+    return true;
+  });
+  $("#p-list").innerHTML = list.length ? list.map(function (p) {
+    return '<button class="item" data-id="' + esc(p.id) + '">' + (p.img ? '<img src="' + esc(imgURL(p.img)) + '" alt="" loading="lazy">' : '<span class="ph"></span>') +
+      '<span class="t"><b>' + esc(p.name) + '</b><span>₹' + Number(p.price).toLocaleString("en-IN") + ' · ' + esc(p.kind || (p.type === "mug" ? "Mug" : p.type === "case" ? "Phone case" : "Gift")) + '</span>' +
+      (p.hidden ? '<span class="tag h">Hidden</span>' : "") + (p.isNewProduct ? '<span class="tag n">Added here</span>' : p.edited ? '<span class="tag e">Edited</span>' : "") + '</span></button>';
+  }).join("") : '<p class="muted" style="padding:20px 4px">No products here.</p>';
+}
+$("#p-q").addEventListener("input", renderProducts);
+$("#p-f").addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (b) { pFilter = b.dataset.f; renderProducts(); } });
+$("#p-list").addEventListener("click", function (e) { var b = e.target.closest("[data-id]"); if (b) editProduct(b.dataset.id); });
+$("#p-new").addEventListener("click", function () { editProduct(null); });
+
+function catChips(sel) {
+  var names = catalog.cats || {}, keys = Object.keys(names);
+  (sel || []).forEach(function (c) { if (keys.indexOf(c) < 0) keys.push(c); });
+  return '<div class="cats">' + keys.map(function (k) { return '<button type="button" class="chip' + ((sel || []).indexOf(k) >= 0 ? " on" : "") + '" data-cat="' + esc(k) + '">' + esc(names[k] || k) + '</button>'; }).join("") + '<button type="button" class="chip" data-cat="+">+ New</button></div><em>The first one you pick is the main one.</em>';
+}
+function wireCats(root, state) {
+  $(".cats", root).addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cat]"); if (!b) return; var c = b.dataset.cat;
+    if (c === "+") { var n = slugify(prompt("Name of the new category (e.g. Diwali)") || ""); if (!n) return; catalog.cats[n] = catalog.cats[n] || n.replace(/-/g, " ").replace(/^./, function (x) { return x.toUpperCase(); }); state.cats.push(n); }
+    else { var i = state.cats.indexOf(c); if (i >= 0) state.cats.splice(i, 1); else state.cats.push(c); }
+    var holder = $(".cats", root).parentNode; holder.innerHTML = '<span>Categories</span>' + catChips(state.cats); wireCats(root, state);
+  });
+}
+function editProduct(id, keep) {
+  var isNew = !id, base = isNew ? null : allProducts().find(function (p) { return p.id === id; });
+  if (!isNew && !base) return;
+  var nObj = isNew ? null : (base.isNewProduct ? content.newProducts.find(function (n) { return n.id === id; }) : null);
+  var st = keep ? keep : isNew ? { type: "mug", name: "", slug: "", price: 449, desc: "", long: "", kind: "", cats: ["gifts"], isNew: true, show: true, photos: [] }
+    : nObj ? clone(nObj) : { name: base.name, price: base.price, desc: base.desc, long: base.long, kind: base.kind || "", cats: (base.cats || []).slice(), isNew: base.isNew, show: !base.hidden, photos: (base.photos || []).slice(), main: base.main || "" };
+  if (!st.cats) st.cats = [];
+  var adding = isNew || !!nObj;
+  var html =
+    (adding ? '<label class="field"><span>What is it?</span><select id="pe-type"><option value="mug">Mug (paid on the mug payment page)</option><option value="case">Phone case (paid on the phone case page, customer picks their phone)</option><option value="other">Something else (customers order on WhatsApp)</option></select></label>' : "") +
+    '<label class="field"><span>Name</span><input type="text" id="pe-name" value="' + esc(st.name) + '"></label>' +
+    (adding ? '<label class="field"><span>Web address</span><input type="text" id="pe-slug" value="' + esc(st.slug) + '" autocapitalize="off"><em id="pe-url"></em></label>' : '<p class="muted small" style="margin-top:6px">nevervoidstore.com/products/' + esc(base.slug) + '.html · <a href="/products/' + esc(base.slug) + '.html" target="_blank" rel="noopener">Open</a></p>') +
+    '<label class="field"><span>Price (₹, before any sale)</span><input type="number" inputmode="numeric" min="1" id="pe-price" value="' + esc(st.price) + '"></label>' +
+    '<label class="field"><span>Short description</span><input type="text" id="pe-desc" maxlength="140" value="' + esc(st.desc) + '"><em>One line, shown on product cards.</em></label>' +
+    '<label class="field"><span>Full description</span><textarea id="pe-long">' + esc(st.long) + '</textarea></label>' +
+    '<label class="field"><span>Product type label (optional)</span><input type="text" id="pe-kind" value="' + esc(st.kind) + '" placeholder="e.g. Framed print, 11oz white ceramic mug"></label>' +
+    '<div class="field" id="pe-cats"><span>Categories</span>' + catChips(st.cats) + '</div>' +
+    '<div class="field"><span>Photos</span><div class="photos" id="pe-ph"></div><em id="pe-phnote"></em></div>' +
+    '<label class="tog"><input type="checkbox" id="pe-new"' + (st.isNew ? " checked" : "") + '> Show a “New” badge</label>' +
+    (base && base.maker ? '<p class="muted small" style="margin-top:12px">This is a personalise-it product that other pages link to, so it can\'t be hidden.</p>' : '<label class="tog"><input type="checkbox" id="pe-show"' + (st.show !== false ? " checked" : "") + '> Show on the website</label>') +
+    '<div id="pe-err"></div><div class="row" style="margin-top:20px"><button class="btn" id="pe-save">Save</button>' +
+    (adding && !isNew ? '<button class="btn red" id="pe-del">Delete product</button>' : "") +
+    (!adding && base.edited ? '<button class="btn ghost" id="pe-reset">Undo all my edits</button>' : "") + '</div>' +
+    '<p class="muted small" style="margin-top:12px">Saved changes collect at the bottom of the screen. Press Publish to put them on the website.</p>';
+  sheet(isNew ? "Add a product" : "Edit product", html, function (root) {
+    if (adding) { $("#pe-type", root).value = st.type || "mug";
+      var slugTouched = !!st.slug && !isNew;
+      var upd = function () { $("#pe-url", root).textContent = "nevervoidstore.com/products/" + ($("#pe-slug", root).value || "…") + ".html"; };
+      $("#pe-name", root).addEventListener("input", function () { if (!slugTouched && isNew) { $("#pe-slug", root).value = slugify($("#pe-name", root).value); upd(); } });
+      $("#pe-slug", root).addEventListener("input", function () { slugTouched = true; upd(); }); upd(); }
+    wireCats(root, st);
+    function drawPhotos() {
+      var list = adding ? st.photos : (st.main ? [st.main] : []).concat(st.photos), h = "";
+      if (!adding && !st.main) h += '<div class="photo"><img src="' + esc(base.img) + '" alt=""><span class="lab">Main</span><div class="pb"><button type="button" data-a="replace" title="Replace">↺</button></div></div>';
+      list.forEach(function (f, i) {
+        var isMain = adding ? i === 0 : (st.main && i === 0);
+        h += '<div class="photo"><img src="' + esc(imgURL(f)) + '" alt="">' + (isMain ? '<span class="lab">Main</span>' : "") + '<div class="pb">' +
+          (i > 0 ? '<button type="button" data-a="left" data-i="' + i + '" title="Move earlier">←</button>' : "") +
+          '<button type="button" data-a="del" data-i="' + i + '" title="Remove">🗑</button></div></div>';
+      });
+      h += '<button type="button" class="add" data-a="add"><b>+</b>Add photo</button>';
+      $("#pe-ph", root).innerHTML = h;
+      $("#pe-phnote", root).textContent = adding ? "The first photo is the main one. Add at least one." : (st.main ? "Your own main photo replaces the mock-up views on this product. Remove it to go back to the original." : "Add more photos, or replace the main picture.");
+    }
+    drawPhotos();
+    $("#pe-ph", root).addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return; var a = b.dataset.a, i = +b.dataset.i;
+      var list = adding ? st.photos : (st.main ? [st.main] : []).concat(st.photos);
+      var put = function (l) { if (adding) st.photos = l; else if (st.main) { st.main = l[0] || ""; st.photos = l.slice(1); } else st.photos = l; drawPhotos(); };
+      if (a === "del") { list.splice(i, 1); put(list); }
+      else if (a === "left") { var t = list[i - 1]; list[i - 1] = list[i]; list[i] = t; put(list); }
+      else if (a === "add" || a === "replace") {
+        stash(root);
+        askPicture(st.name || "product", { title: a === "replace" ? "Replace the main picture" : "Add a photo" }).then(function (f) {
+          if (f) { if (a === "replace") st.main = f; else st.photos.push(f); }
+          editProduct(id, st);
+        });
+      }
+    });
+    function stash(r) { st.name = $("#pe-name", r).value; st.price = $("#pe-price", r).value; st.desc = $("#pe-desc", r).value; st.long = $("#pe-long", r).value; st.kind = $("#pe-kind", r).value;
+      st.isNew = $("#pe-new", r).checked; if ($("#pe-show", r)) st.show = $("#pe-show", r).checked; if (adding) { st.type = $("#pe-type", r).value; st.slug = $("#pe-slug", r).value; } }
+    function err(t) { $("#pe-err", root).innerHTML = '<div class="err">' + esc(t) + '</div>'; }
+    $("#pe-save", root).onclick = function () {
+      stash(root);
+      st.name = st.name.trim(); st.price = Math.round(+st.price);
+      if (!st.name) return err("Add a name.");
+      if (!(st.price > 0)) return err("Add a price.");
+      if (!st.cats.length) return err("Pick at least one category.");
+      if (adding) {
+        st.slug = slugify(st.slug || st.name);
+        if (!st.slug) return err("Add a web address.");
+        var clash = allProducts().some(function (p) { return p.slug === st.slug && p.id !== (nObj && nObj.id); });
+        if (clash) return err("Another product already uses this web address. Change it a little.");
+        if (!st.photos.length) return err("Add at least one photo.");
+        var rec = { id: (nObj && nObj.id) || ("x-" + st.slug), slug: st.slug, type: st.type, name: st.name, price: st.price, desc: st.desc.trim(), long: st.long.trim(), kind: st.kind.trim(), cats: st.cats, isNew: st.isNew, show: st.show !== false, photos: st.photos };
+        if (nObj) content.newProducts[content.newProducts.indexOf(nObj)] = rec; else content.newProducts.push(rec);
+      } else {
+        var o = {};
+        if (st.name !== base0.name) o.name = st.name; if (st.price !== +base0.price) o.price = st.price;
+        if (st.desc.trim() !== (base0.desc || "")) o.desc = st.desc.trim(); if (st.long.trim() !== (base0.long || "")) o.long = st.long.trim();
+        if (st.kind.trim() !== (base0.kind || "")) o.kind = st.kind.trim();
+        if (JSON.stringify(st.cats) !== JSON.stringify(base0.cats || [])) o.cats = st.cats;
+        if (!!st.isNew !== !!base0.isNew) o.isNew = !!st.isNew;
+        if (st.show === false) o.show = false;
+        if (st.photos.length) o.photos = st.photos; if (st.main) o.main = st.main;
+        if (Object.keys(o).length) content.products[id] = o; else delete content.products[id];
+      }
+      closeSheet(); changed(); renderProducts(); toast("Saved. Press Publish when you're ready.");
+    };
+    var base0 = isNew || nObj ? null : (catalog.products || []).find(function (p) { return p.id === id; });
+    if ($("#pe-del", root)) $("#pe-del", root).onclick = function () { if (!confirm("Delete “" + st.name + "”? Its page will send people to the shop instead.")) return; content.newProducts = content.newProducts.filter(function (n) { return n !== nObj; }); closeSheet(); changed(); renderProducts(); };
+    if ($("#pe-reset", root)) $("#pe-reset", root).onclick = function () { if (!confirm("Go back to how this product was before your edits?")) return; delete content.products[id]; closeSheet(); changed(); renderProducts(); };
+  });
+}
+
+
+// ---------- blog ----------
+function allPosts() {
+  var list = (catalog.posts || []).filter(function (p) { return !p.isNewPost; }).map(function (p) { var o = content.posts[p.slug] || {}; return Object.assign({}, p, o, { edited: Object.keys(o).length > 0, deleted: !!o.deleted }); });
+  content.newPosts.forEach(function (n) { list.push(Object.assign({}, n, { isNewPost: true })); });
+  return list.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+}
+function renderBlog() {
+  var q = $("#b-q").value.toLowerCase();
+  $("#b-list").innerHTML = allPosts().filter(function (p) { return !q || p.title.toLowerCase().indexOf(q) >= 0; }).map(function (p) {
+    return '<button class="item" data-slug="' + esc(p.slug) + '">' + (p.coverImg ? '<img src="' + esc(imgURL(p.coverImg)) + '" alt="" loading="lazy">' : '<span class="ph"></span>') + '<span class="t"><b>' + esc(p.title) + '</b><span>' + esc(p.date || "") + '</span>' +
+      (p.deleted ? '<span class="tag h">Deleted</span>' : "") + (p.isNewPost ? '<span class="tag n">Added here</span>' : p.edited && !p.deleted ? '<span class="tag e">Edited</span>' : "") + '</span></button>';
+  }).join("");
+}
+$("#b-q").addEventListener("input", renderBlog);
+$("#b-list").addEventListener("click", function (e) { var b = e.target.closest("[data-slug]"); if (b) editPost(b.dataset.slug); });
+$("#b-new").addEventListener("click", function () { editPost(null); });
+function coverBox(st, key) { return '<div class="photos" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">' + (st[key] ? '<div class="photo" style="aspect-ratio:3/2"><img src="' + esc(imgURL(st[key])) + '" alt=""><div class="pb"><button type="button" data-cv="del" title="Remove">🗑</button></div></div>' : "") + '<button type="button" class="add" data-cv="add" style="aspect-ratio:3/2"><b>+</b>' + (st[key] ? "Change picture" : "Add picture") + '</button></div>'; }
+function editPost(slug) {
+  var isNew = !slug, p = isNew ? null : allPosts().find(function (x) { return x.slug === slug; });
+  var nObj = p && p.isNewPost ? content.newPosts.find(function (x) { return x.slug === slug; }) : null;
+  var st = isNew ? { title: "", slug: "", desc: "", excerpt: "", date: today(), body: "", coverImg: "" } : { title: p.title, slug: p.slug, desc: p.desc || "", excerpt: p.excerpt || "", date: p.date, body: p.body || "", coverImg: p.coverImg || "", deleted: !!p.deleted };
+  formPost(st, isNew, nObj, p);
+}
+function formPost(st, isNew, nObj, p) {
+  var adding = isNew || !!nObj, ed;
+  var html = '<label class="field"><span>Title</span><input type="text" id="bp-title" value="' + esc(st.title) + '"></label>' +
+    (adding ? '<label class="field"><span>Web address</span><input type="text" id="bp-slug" value="' + esc(st.slug) + '" autocapitalize="off"><em id="bp-url"></em></label>' : '<p class="muted small" style="margin-top:6px"><a href="/blog/' + esc(st.slug) + '.html" target="_blank" rel="noopener">Open on the website</a></p>') +
+    '<label class="field"><span>Date</span><input type="date" id="bp-date" value="' + esc(st.date) + '"></label>' +
+    '<div class="field"><span>Cover picture</span><div id="bp-cover">' + coverBox(st, "coverImg") + '</div></div>' +
+    '<label class="field"><span>Description for Google</span><textarea id="bp-desc" style="min-height:70px" maxlength="170">' + esc(st.desc) + '</textarea><em>About 150 characters. Shown in Google results.</em></label>' +
+    '<label class="field"><span>Short intro for the blog list</span><textarea id="bp-ex" style="min-height:70px">' + esc(st.excerpt) + '</textarea></label>' +
+    '<div class="field"><span>Article</span>' + editorHtml("bp-body") + '<em>“Product” adds a product card. Keep headings short.</em></div>' +
+    '<div id="bp-err"></div><div class="row" style="margin-top:20px"><button class="btn" id="bp-save">Save</button>' +
+    (!isNew ? (st.deleted ? '<button class="btn ghost" id="bp-restore">Bring back</button>' : '<button class="btn red" id="bp-del">Delete article</button>') : "") +
+    (!adding && p && p.edited && !st.deleted ? '<button class="btn ghost" id="bp-reset">Undo all my edits</button>' : "") + '</div>';
+  sheet(isNew ? "New article" : "Edit article", html, function (root) {
+    ed = setupEditor(root, "bp-body", st.body, function () { return $("#bp-title", root).value || "blog"; });
+    if (adding) { var touched = !!st.slug, upd = function () { $("#bp-url", root).textContent = "nevervoidstore.com/blog/" + ($("#bp-slug", root).value || "…") + ".html"; };
+      $("#bp-title", root).addEventListener("input", function () { if (!touched && isNew) { $("#bp-slug", root).value = slugify($("#bp-title", root).value); upd(); } });
+      $("#bp-slug", root).addEventListener("input", function () { touched = true; upd(); }); upd(); }
+    function stash() { st.title = $("#bp-title", root).value; st.date = $("#bp-date", root).value; st.desc = $("#bp-desc", root).value; st.excerpt = $("#bp-ex", root).value; st.body = ed.get(); if (adding) st.slug = $("#bp-slug", root).value; }
+    $("#bp-cover", root).addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cv]"); if (!b) return;
+      if (b.dataset.cv === "del") { st.coverImg = ""; $("#bp-cover", root).innerHTML = coverBox(st, "coverImg"); return; }
+      stash(); askPicture(st.title || "cover", { title: "Cover picture" }).then(function (f) { if (f) st.coverImg = f; formPost(st, isNew, nObj, p); });
+    });
+    var err = function (t) { $("#bp-err", root).innerHTML = '<div class="err">' + esc(t) + '</div>'; };
+    $("#bp-save", root).onclick = function () {
+      stash(); st.title = st.title.trim();
+      if (!st.title) return err("Add a title.");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(st.date)) st.date = today();
+      if (adding) {
+        st.slug = slugify(st.slug || st.title); if (!st.slug) return err("Add a web address.");
+        if (allPosts().some(function (x) { return x.slug === st.slug && x !== p && !(nObj && x.slug === nObj.slug); })) return err("Another article uses this web address.");
+        var rec = { slug: st.slug, title: st.title, date: st.date, desc: st.desc.trim(), excerpt: st.excerpt.trim(), body: st.body, coverImg: st.coverImg ? imgPath(st.coverImg) : "" };
+        if (nObj) content.newPosts[content.newPosts.indexOf(nObj)] = rec; else content.newPosts.push(rec);
+      } else {
+        var b0 = (catalog.posts || []).find(function (x) { return x.slug === st.slug; }), o = {};
+        ["title", "date", "desc", "excerpt", "body"].forEach(function (k) { var v = typeof st[k] === "string" ? st[k].trim() : st[k]; if (v !== (b0[k] || "").trim()) o[k] = v; });
+        if ((st.coverImg ? imgPath(st.coverImg) : "") !== (b0.coverImg || "")) o.coverImg = st.coverImg ? imgPath(st.coverImg) : "";
+        if (o.body !== undefined && normHtml(o.body) === normHtml(b0.body)) delete o.body;
+        if (st.deleted) o.deleted = true;
+        if (Object.keys(o).length) content.posts[st.slug] = o; else delete content.posts[st.slug];
+      }
+      closeSheet(); changed(); renderBlog(); toast("Saved. Press Publish when you're ready.");
+    };
+    if ($("#bp-del", root)) $("#bp-del", root).onclick = function () {
+      if (!confirm("Delete “" + st.title + "”? Old links to it will open the blog page instead.")) return;
+      if (nObj) content.newPosts = content.newPosts.filter(function (x) { return x !== nObj; }); else content.posts[st.slug] = Object.assign({}, content.posts[st.slug] || {}, { deleted: true });
+      closeSheet(); changed(); renderBlog(); };
+    if ($("#bp-restore", root)) $("#bp-restore", root).onclick = function () { var o = content.posts[st.slug] || {}; delete o.deleted; if (Object.keys(o).length) content.posts[st.slug] = o; else delete content.posts[st.slug]; closeSheet(); changed(); renderBlog(); };
+    if ($("#bp-reset", root)) $("#bp-reset", root).onclick = function () { if (!confirm("Go back to how this article was before your edits?")) return; delete content.posts[st.slug]; closeSheet(); changed(); renderBlog(); };
+  });
+}
+function imgPath(f) { return f.charAt(0) === "/" ? f : "/images/cms/" + f; }
+function normHtml(s) { var d = document.createElement("div"); d.innerHTML = String(s || ""); return d.innerHTML.replace(/\s+/g, " ").trim(); }
+
+// ---------- pages ----------
+function renderPages() {
+  $("#g-list").innerHTML = content.pages.length ? content.pages.map(function (g, i) {
+    return '<button class="item" data-i="' + i + '">' + (g.image ? '<img src="' + esc(imgURL(g.image)) + '" alt="">' : '<span class="ph"></span>') + '<span class="t"><b>' + esc(g.title) + '</b><span>nevervoidstore.com/' + esc(g.slug) + '/</span>' + (g.show === false ? '<span class="tag h">Hidden</span>' : "") + (g.footer ? '<span class="tag">In footer</span>' : "") + '</span></button>';
+  }).join("") : '<p class="muted" style="padding:20px 4px">No pages of your own yet.</p>';
+}
+$("#g-list").addEventListener("click", function (e) { var b = e.target.closest("[data-i]"); if (b) editPage(+b.dataset.i); });
+$("#g-new").addEventListener("click", function () { editPage(-1); });
+function editPage(i, keep) {
+  var g = i >= 0 ? content.pages[i] : null;
+  var st = keep || (g ? clone(g) : { title: "", slug: "", desc: "", body: "", image: "", footer: true, show: true });
+  var ed, html = '<label class="field"><span>Title</span><input type="text" id="pg-title" value="' + esc(st.title) + '"></label>' +
+    '<label class="field"><span>Web address</span><input type="text" id="pg-slug" value="' + esc(st.slug) + '" autocapitalize="off"><em id="pg-url"></em></label>' +
+    '<label class="field"><span>Description for Google</span><textarea id="pg-desc" style="min-height:70px" maxlength="170">' + esc(st.desc) + '</textarea></label>' +
+    '<div class="field"><span>Top picture (optional)</span><div id="pg-img">' + coverBox(st, "image") + '</div></div>' +
+    '<div class="field"><span>Page text</span>' + editorHtml("pg-body") + '</div>' +
+    '<label class="tog"><input type="checkbox" id="pg-foot"' + (st.footer ? " checked" : "") + '> Link it in the footer</label>' +
+    '<label class="tog"><input type="checkbox" id="pg-show"' + (st.show !== false ? " checked" : "") + '> Show on the website</label>' +
+    '<div id="pg-err"></div><div class="row" style="margin-top:20px"><button class="btn" id="pg-save">Save</button>' + (g ? '<button class="btn red" id="pg-del">Delete page</button>' : "") + '</div>';
+  sheet(g ? "Edit page" : "New page", html, function (root) {
+    ed = setupEditor(root, "pg-body", st.body, function () { return $("#pg-title", root).value || "page"; });
+    var touched = !!st.slug, upd = function () { $("#pg-url", root).textContent = "nevervoidstore.com/" + ($("#pg-slug", root).value || "…") + "/"; };
+    $("#pg-title", root).addEventListener("input", function () { if (!touched && !g) { $("#pg-slug", root).value = slugify($("#pg-title", root).value); upd(); } });
+    $("#pg-slug", root).addEventListener("input", function () { touched = true; upd(); }); upd();
+    function stash() { st.title = $("#pg-title", root).value; st.slug = $("#pg-slug", root).value; st.desc = $("#pg-desc", root).value; st.body = ed.get(); st.footer = $("#pg-foot", root).checked; st.show = $("#pg-show", root).checked; }
+    $("#pg-img", root).addEventListener("click", function (e) { var b = e.target.closest("[data-cv]"); if (!b) return;
+      if (b.dataset.cv === "del") { st.image = ""; $("#pg-img", root).innerHTML = coverBox(st, "image"); return; }
+      stash(); askPicture(st.title || "page", { title: "Top picture" }).then(function (f) { if (f) st.image = f; editPage(i, st); }); });
+    var err = function (t) { $("#pg-err", root).innerHTML = '<div class="err">' + esc(t) + '</div>'; };
+    $("#pg-save", root).onclick = function () {
+      stash(); st.title = st.title.trim(); st.slug = slugify(st.slug || st.title);
+      if (!st.title) return err("Add a title.");
+      if (!st.slug) return err("Add a web address.");
+      if ((catalog.reserved || []).indexOf(st.slug) >= 0) return err("That web address is already used by the website. Pick another.");
+      if (content.pages.some(function (x, j) { return x.slug === st.slug && j !== i; })) return err("You already have a page with this web address.");
+      var rec = { slug: st.slug, title: st.title, desc: st.desc.trim(), body: st.body, image: st.image || "", footer: !!st.footer, show: st.show !== false };
+      if (i >= 0) content.pages[i] = rec; else content.pages.push(rec);
+      closeSheet(); changed(); renderPages(); toast("Saved. Press Publish when you're ready.");
+    };
+    if ($("#pg-del", root)) $("#pg-del", root).onclick = function () { if (!confirm("Delete the page “" + st.title + "”?")) return; content.pages.splice(i, 1); closeSheet(); changed(); renderPages(); };
+  });
+}
+
+// ---------- edit site (tap to change words and pictures on any page) ----------
+var curPage = "/index.html", editing = null, status = null;
+var TEXT = "h1,h2,h3,h4,h5,h6,p,li,dt,dd,figcaption,summary,blockquote,td,th,label,small";
+var INLINE = "a,button,span,b,strong,em,i";
+function pageList() {
+  var L = [["/index.html", "Homepage"], ["/policies/about.html", "About us"], ["/policies/contact.html", "Contact"], ["/policies/shipping.html", "Shipping"], ["/policies/returns.html", "Returns & refunds"], ["/policies/privacy.html", "Privacy"], ["/policies/terms.html", "Terms"],
+    ["/corporate.html", "Corporate gifting"], ["/wall-art/", "Wall art"], ["/blog/index.html", "Blog (list)"], ["/cases/", "Phone cases (all)"], ["/initials/", "Initial mugs"], ["/custom-mug/", "Name mug maker"], ["/family-mug/", "Family mug maker"], ["/send-a-wish-custom-mug/", "Send a Wish"], ["/team/", "Team orders"], ["/thank-you.html", "Thank-you page"]];
+  var h = '<optgroup label="Main pages">' + L.map(function (x) { return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join("") + '</optgroup>';
+  h += '<optgroup label="Your pages">' + content.pages.map(function (g) { return '<option value="/' + esc(g.slug) + '/">' + esc(g.title) + '</option>'; }).join("") + '</optgroup>';
+  h += '<optgroup label="Products">' + (catalog.products || []).filter(function (p) { return !p.hidden; }).map(function (p) { return '<option value="/products/' + esc(p.slug) + '.html">' + esc(p.name) + '</option>'; }).join("") + '</optgroup>';
+  h += '<optgroup label="Blog">' + (catalog.posts || []).filter(function (p) { return !p.deleted; }).map(function (p) { return '<option value="/blog/' + esc(p.slug) + '.html">' + esc(p.title) + '</option>'; }).join("") + '</optgroup>';
+  return h;
+}
+function loadStatus() { fetch("/admin/status.json?" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { status = j; drawChanges(); }).catch(function () {}); }
+function cssPath(el, doc) {
+  var parts = [];
+  while (el && el !== doc.body && el.nodeType === 1) {
+    var t = el.tagName.toLowerCase(), n = 1, s = el;
+    while ((s = s.previousElementSibling)) if (s.tagName === el.tagName) n++;
+    parts.unshift(t + ":nth-of-type(" + n + ")"); el = el.parentElement;
+  }
+  return "body > " + parts.join(" > ");
+}
+var norm = function (s) { return String(s).replace(/\s+/g, " ").trim(); };
+function findEl(doc, e) {
+  var el = null; try { el = doc.querySelector(e.sel); } catch (x) {}
+  if (el && norm(el.innerHTML) === norm(e.find)) return el;
+  var tag = ((e.sel || "").split(">").pop().trim().match(/^[a-z0-9]+/i) || ["*"])[0];
+  return Array.prototype.slice.call(doc.querySelectorAll(tag)).find(function (x) { return norm(x.innerHTML) === norm(e.find); }) || null;
+}
+function loadPage(pg) {
+  curPage = pg; endEdit(false);
+  var fr = $("#site");
+  fetch(pg + (pg.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
+    html = html.replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/\son[a-z]+="[^"]*"/gi, "").replace(/<head([^>]*)>/i, '<head$1><base href="' + location.origin + pg.replace(/[^/]*$/, "") + '">');
+    html = html.replace("</head>", "<style>[data-nv-ed]{outline:2px dashed #d9a441!important;outline-offset:2px;background:rgba(217,164,65,.08)}[contenteditable=true]{outline:3px solid #1f4d36!important;outline-offset:3px;background:#fff!important;cursor:text}" +
+      "html{scroll-behavior:auto}details>*{display:block}</style></head>");
+    fr.onload = function () { wireFrame(fr.contentDocument); };
+    fr.srcdoc = html;
+  }).catch(function () { fr.srcdoc = "<p style='font-family:sans-serif;padding:20px'>This page couldn't be opened.</p>"; });
+  drawChanges();
+}
+function applyToFrame(doc) {
+  content.edits.filter(function (e) { return e.page === curPage; }).forEach(function (e) { var el = findEl(doc, e); if (el) el.innerHTML = e.html; });
+  content.images.filter(function (s) { return s.page === curPage || s.page === "*"; }).forEach(function (s) {
+    Array.prototype.slice.call(doc.images).forEach(function (im) { if ((im.getAttribute("src") || "").replace(/\?.*$/, "") === s.find.replace(/\?.*$/, "")) im.setAttribute("src", imgURL(s.src)); });
+  });
+}
+function wireFrame(doc) {
+  if (!doc) return;
+  applyToFrame(doc);
+  doc.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (editing) { if (!editing.el.contains(t)) { ev.preventDefault(); } return; }
+    ev.preventDefault(); ev.stopPropagation();
+    var im = t.closest && t.closest("img");
+    if (im) return changePicture(im);
+    var el = t.closest && (t.closest(TEXT) || t.closest(INLINE));
+    if (!el || !norm(el.textContent)) return toast("Tap on some words or a picture.");
+    if (el.querySelector("img,svg,video,input,select,textarea,canvas,iframe")) {
+      var deeper = Array.prototype.slice.call(el.querySelectorAll("span,b,strong,em,i,a")).find(function (x) { return x.contains(t) && !x.querySelector("img,svg,video,input,select,canvas") && norm(x.textContent); });
+      if (deeper) el = deeper; else return toast("This part has icons in it, so it can't be changed here. Ask Claude.");
+    }
+    startEdit(el, doc);
+  }, true);
+  doc.addEventListener("submit", function (e) { e.preventDefault(); }, true);
+  // open <details> so FAQ answers can be edited
+  Array.prototype.slice.call(doc.querySelectorAll("details")).forEach(function (d) { d.open = true; });
+}
+function startEdit(el, doc) {
+  editing = { el: el, doc: doc, before: el.innerHTML, sel: cssPath(el, doc) };
+  el.setAttribute("contenteditable", "true"); el.focus();
+  try { var r = doc.createRange(); r.selectNodeContents(el); r.collapse(false); var s = doc.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+  $("#editbar").classList.remove("hide"); $("#eb-t").textContent = "Change the words, then press Done";
+}
+function endEdit(save) {
+  if (!editing) return;
+  var e = editing; editing = null; $("#editbar").classList.add("hide");
+  e.el.removeAttribute("contenteditable");
+  if (!save) { e.el.innerHTML = e.before; return; }
+  // tidy what the browser adds while typing
+  Array.prototype.slice.call(e.el.querySelectorAll("[style]")).forEach(function (x) { x.removeAttribute("style"); });
+  var now = e.el.innerHTML.replace(/<br>$/, "");
+  if (norm(now) === norm(e.before)) return;
+  var prev = content.edits.find(function (x) { return x.page === curPage && norm(x.html) === norm(e.before) && x.sel === e.sel; });
+  if (prev) { if (norm(prev.find) === norm(now)) content.edits.splice(content.edits.indexOf(prev), 1); else prev.html = now; }
+  else content.edits.push({ page: curPage, sel: e.sel, find: e.before, html: now });
+  changed(); drawChanges(); toast("Saved. Press Publish when you're ready.");
+}
+$("#eb-save").addEventListener("click", function () { endEdit(true); });
+$("#eb-cancel").addEventListener("click", function () { endEdit(false); });
+function changePicture(im) {
+  var src = (im.getAttribute("src") || "").replace(/\?.*$/, "");
+  if (/^data:/.test(src)) { var sw = content.images.find(function (s) { return imgURL(s.src) === im.getAttribute("src"); }); if (sw) src = sw.find; }
+  askPicture(curPage.replace(/[^a-z0-9]+/gi, "-"), { title: "Replace this picture", everywhere: true }).then(function (r) {
+    if (!r) return;
+    var page = r.every ? "*" : curPage;
+    content.images = content.images.filter(function (s) { return !(s.find === src && s.page === page); });
+    content.images.push({ page: page, find: src, src: r.name });
+    im.setAttribute("src", imgURL(r.name)); changed(); drawChanges(); toast("Saved. Press Publish when you're ready.");
+  });
+}
+function drawChanges() {
+  var mine = content ? content.edits.filter(function (e) { return e.page === curPage; }) : [], pics = content ? content.images.filter(function (s) { return s.page === curPage || s.page === "*"; }) : [];
+  var sk = status && status.skipped ? status.skipped.filter(function (s) { return s.page === curPage; }) : [];
+  var h = "";
+  if (mine.length || pics.length) h += '<div class="card" style="margin-top:14px"><h3 style="font-size:18px">Changes on this page</h3>' +
+    mine.map(function (e, i) { return '<div class="chg"><span>“' + esc(norm(e.html.replace(/<[^>]+>/g, "")).slice(0, 90)) + '”</span><button class="btn ghost sm" data-undo="e' + content.edits.indexOf(e) + '">Undo</button></div>'; }).join("") +
+    pics.map(function (s) { return '<div class="chg"><img src="' + esc(imgURL(s.src)) + '" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px"><span>Picture' + (s.page === "*" ? " (every page)" : "") + '</span><button class="btn ghost sm" data-undo="i' + content.images.indexOf(s) + '">Undo</button></div>'; }).join("") + '</div>';
+  if (sk.length) h += '<div class="tip"><b>' + sk.length + ' earlier change' + (sk.length > 1 ? "s" : "") + ' no longer fit this page</b>, because the page was updated since. Make ' + (sk.length > 1 ? "them" : "it") + ' again by tapping the words.</div>';
+  $("#s-changes").innerHTML = h;
+}
+$("#s-changes").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-undo]"); if (!b) return; var k = b.dataset.undo, i = +k.slice(1);
+  if (k[0] === "e") content.edits.splice(i, 1); else content.images.splice(i, 1);
+  changed(); loadPage(curPage);
+});
+$("#s-page").addEventListener("change", function () { loadPage(this.value); });
+
+// ---------- settings ----------
+var SKEYS = ["sale_on", "sale_percent", "sale_name", "sale_ends", "christmas_cutoff", "delivery_cities"];
+function renderSettings() {
+  var cur = Object.assign({}, catalog.settings || {}, content.settings);
+  SKEYS.forEach(function (k) { var el = $("#st-" + k); if (el.type === "checkbox") el.checked = cur[k] === true || /^(y|yes|on|true|1)$/i.test(String(cur[k])); else el.value = cur[k] == null ? "" : cur[k]; });
+}
+SKEYS.forEach(function (k) { $("#st-" + k).addEventListener("change", function () {
+  var el = this, v = el.type === "checkbox" ? (el.checked ? "yes" : "no") : el.value.trim();
+  if (k === "sale_percent") v = String(Math.max(0, Math.min(90, parseInt(v, 10) || 0)));
+  var base = catalog.settings || {}, bv = base[k];
+  if (k === "sale_on") bv = bv ? "yes" : "no";
+  if (String(bv) === v && !(k in JSON.parse(original).settings)) delete content.settings[k]; else content.settings[k] = v;
+  changed();
+}); });
+$("#signout").addEventListener("click", function () { if (dirty() && !confirm("You have changes that aren't published. Sign out anyway?")) return; try { localStorage.removeItem("nv_admin_token"); localStorage.removeItem("nv_admin_draft"); } catch (e) {} location.reload(); });
+
+// ---------- tabs ----------
+var tab = "products";
+function show(t) {
+  tab = t; $$(".nav button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === t); });
+  $$("[data-pane]").forEach(function (p) { p.classList.toggle("hide", p.dataset.pane !== t); });
+  if (t === "site" && !$("#site").srcdoc) { $("#s-page").innerHTML = pageList(); loadPage("/index.html"); }
+  window.scrollTo(0, 0);
+}
+$("#nav").addEventListener("click", function (e) { var b = e.target.closest("[data-tab]"); if (b) show(b.dataset.tab); });
+document.addEventListener("click", function (e) { var a = e.target.closest("[data-goto]"); if (a) { e.preventDefault(); show(a.dataset.goto); } });
+function render() { renderProducts(); renderBlog(); renderPages(); renderSettings(); if ($("#s-page").options.length) { var v = $("#s-page").value; $("#s-page").innerHTML = pageList(); $("#s-page").value = v; } }
+
+$("#pub-go").addEventListener("click", publish);
+$("#pub-undo").addEventListener("click", function () { if (!confirm("Throw away all changes that aren't published?")) return; content = JSON.parse(original); pending = {}; changed(); render(); if (tab === "site") loadPage(curPage); });
+
+// ---------- start ----------
+function start() {
+  setState("Loading…");
+  Promise.all([loadContent(), loadCatalog()]).then(function () {
+    $("#signin").classList.add("hide"); $("#app").classList.remove("hide"); $("#nav").classList.remove("hide");
+    try { var d = JSON.parse(localStorage.getItem("nv_admin_draft") || "null");
+      if (d && d.content && d.base === contentSha && JSON.stringify(d.content) !== original && confirm("You have changes on this device that weren't published. Keep them?\n(Pictures you added before closing the page need adding again.)")) content = d.content;
+    } catch (e) {}
+    render(); changed(); loadStatus();
+    if (contentSha && catalog.contentSha !== contentSha) watchLive(contentSha); else setState("Up to date", "live");
+  }).catch(function (e) {
+    if (e.status === 401 || e.status === 403) { try { localStorage.removeItem("nv_admin_token"); } catch (x) {} token = ""; signin("GitHub didn't accept that key. Check it has access to nevervoidstore.github.io with Contents: Read and write."); }
+    else { setState("Offline"); signin("Couldn't reach GitHub: " + e.message); }
+  });
+}
+function signin(msg) {
+  $("#signin").classList.remove("hide"); $("#app").classList.add("hide"); $("#nav").classList.add("hide"); setState("Signed out");
+  $("#signerr").innerHTML = msg ? '<div class="err">' + esc(msg) + '</div>' : "";
+}
+$("#go").addEventListener("click", function () {
+  var t = $("#tok").value.trim(); if (!t) return;
+  token = t; $("#go").innerHTML = '<span class="spin"></span> Checking…';
+  gh("GET", "").then(function (r) {
+    $("#go").textContent = "Sign in";
+    if (!r || !r.permissions || !r.permissions.push) { token = ""; return signin("This key can see the store but can't change it. Set Contents to Read and write."); }
+    try { localStorage.setItem("nv_admin_token", t); } catch (e) {}
+    $("#tok").value = ""; start();
+  }).catch(function () { $("#go").textContent = "Sign in"; token = ""; signin("That key didn't work. Check you copied all of it, and that it has access to nevervoidstore.github.io."); });
+});
+if (token) start(); else signin("");
+})();
+</script>
+</body>
+</html>

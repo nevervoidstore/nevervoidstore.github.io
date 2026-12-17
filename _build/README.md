@@ -10,6 +10,13 @@
 7. **Check every screen before publishing layout changes.** Run `check_devices.js` (10 phone/tablet/desktop sizes, portrait and landscape): no cropped product images, no sideways scrolling.
 8. **Don't change prices, descriptions, checkout or Razorpay** without the owner's approval.
 
+## Website admin (nevervoidstore.com/admin/)
+The owner edits products, blog posts, pages, any text or picture on the site, and sale/delivery settings there, signed in with a fine-grained GitHub token (this repo only, Contents: read and write). Publishing commits `cms/content.json` plus pictures in `cms/img/`; the "Rebuild store" workflow rebuilds and it is live in about 3–5 minutes.
+- `cms.js` loads it; `build.js` applies products/posts/pages; `cms_apply.js` applies on-page text edits and picture swaps after `apply_admin.js`; `site/admin/catalog.json` and `status.json` feed the admin.
+- Pictures are shrunk to max 1200×1600 and **watermarked in the browser before upload** (on by default; files end in `-wm`). Turning it off is only for real-life photos, never designs.
+- When changing code, keep the admin's edits working: don't rename product ids or post slugs, and run a build with a test `cms/content.json` (see the history of this file for the checks).
+- Admin edits win over the code and the Google Sheet.
+
 ## Adding a new mug
 `python3 _build/add_mug.py <slug> <print.png> <printrove-front.png> <printrove-back.png>`, add the product to `realmugs.js`, then run `build.sh`.
 

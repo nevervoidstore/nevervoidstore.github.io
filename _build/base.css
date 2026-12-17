@@ -207,3 +207,9 @@ footer a{font-weight:700;color:var(--ink)}
 
 .rv-m{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:10px;background:#eee}
 .rv-ask{font-size:14px;color:var(--muted);margin:8px 0 28px}.rv-ask a{color:var(--green);font-weight:600}
+
+/* wall art gallery */
+.wa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;margin:10px 0 40px}
+.wa-item{margin:0}.wa-item img{display:block;width:100%;height:auto;border-radius:6px;background:#f3ecdf}
+.wa-item figcaption{padding-top:12px}.wa-item b{font-family:Fraunces,serif;font-size:19px;display:block}.wa-item p{color:var(--muted);font-size:14px;margin:6px 0}.wa-item span{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.wa-empty{background:#f3ecdf;border-radius:8px;padding:28px;margin:10px 0 30px;color:var(--muted);max-width:720px}

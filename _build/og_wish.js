@@ -34,5 +34,26 @@ const SAMPLE = {christmas:["Merry Christmas, Dearest Mom","Priya"], newyear:["He
     await p.waitForTimeout(700);
     await p.screenshot({path: path.join(SITE, "images", `og-wish${slug ? "-" + slug : ""}.jpg`), type: "jpeg", quality: 86});
   }
+  // the Send a Wish tile picture used across the site: a white mug with a sample wish (stays in step with the mug engine)
+  { const url = await p.evaluate(async () => { const M = window.NVMug, pr = M.newPrint(); await M.render(pr, {kind: "wish", occ: "mom", wish: "Merry Christmas, Dearest Mom", by: "Priya", art: "patternlabel", color: "white"});
+      const c = document.createElement("canvas"); c.width = c.height = 620; await M.wrapMug(pr, "r", c, "white"); return c.toDataURL("image/jpeg", 0.88); });
+    fs.writeFileSync(path.join(SITE, "images", "send-a-wish.jpg"), Buffer.from(url.split(",")[1], "base64")); }
+  // blog covers: two real mug previews, no text (1200x800)
+  const COVERS = [["valentines-day-gifts-india-personal","love","Still my favourite person","Kiran"],["personalised-birthday-gifts-every-age","birthday","Happy birthday, Appa!","Meera"],
+    ["anniversary-gift-ideas-by-year","anniversary","10 years, 0 regrets","Rahul"],["gifts-for-dog-and-cat-parents-india","pets","To the best dog mom ever","Bruno"],
+    ["gifts-for-amma-appa-ajji-paati","mom","Best filter coffee in town","Arjun"],["housewarming-gifts-not-another-plant","thanks","Home sweet home","The Sharmas"],
+    ["how-to-choose-wall-art-indian-home","friend","Our walls, our stories","Anu"],["thank-you-gifts-teachers-house-help-doctors","thanks","Thank you for everything, Ma'am","Aarav"],
+    ["gifts-for-your-best-friend","friend","Partners in crime since 2012","Divya"],["gifts-for-her-from-him","love","You make ordinary days special","Rohan"],
+    ["gifts-for-him-from-her","dad","Coffee first. Talk later.","Priya"],["gifts-for-teenagers-india","congrats","You've got this!","Amma"],["affordable-meaningful-gifts-under-500","friend","I thought of you","Sneha"]];
+  await p.setViewportSize({width: 1200, height: 800});
+  for (const [slug, k, wish, by] of COVERS) {
+    if (!OCC[k]) continue;
+    const imgs = await p.evaluate(async ([k, wish, by]) => { const M = window.NVMug, pr = M.newPrint(), d = {kind: "wish", occ: k, wish, by, art: "patternlabel", color: "white"};
+      await M.render(pr, d); const out = []; for (const v of ["r", "l"]) { const c = document.createElement("canvas"); c.width = c.height = 620; await M.wrapMug(pr, v, c, "white"); out.push(c.toDataURL("image/png")); } return out; }, [k, wish, by]);
+    await p.setContent(`<body style="margin:0;width:1200px;height:800px;background:#f3ecdf;display:flex;align-items:center;justify-content:center;gap:0;overflow:hidden">
+      <img src="${imgs[0]}" style="width:600px;height:600px;mix-blend-mode:multiply"><img src="${imgs[1]}" style="width:520px;height:520px;margin-top:60px;mix-blend-mode:multiply"></body>`);
+    await p.waitForTimeout(300);
+    await p.screenshot({path: path.join(SITE, "images", "cover-" + slug + ".jpg"), type: "jpeg", quality: 84});
+  }
   await b.close(); srv.close(); console.log("og-wish: " + jobs.length + " share images");
 })().catch(e => { console.error("og-wish failed:", e.message); srv.close(); process.exit(1); });

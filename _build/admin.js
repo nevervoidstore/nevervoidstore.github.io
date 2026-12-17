@@ -5,7 +5,9 @@ const FILE = path.join(__dirname, "admin-data.json");
 const DEFAULT_CITIES = [["Bengaluru", "560"], ["Chennai", "600"], ["Mumbai", "400"], ["Hyderabad", "500"], ["Kochi", "682"]];
 let data = {};
 try { data = JSON.parse(fs.readFileSync(FILE, "utf8")); } catch (e) {}
-const st = data.settings || {};
+const st = Object.assign({}, data.settings || {});
+// the website admin (cms/content.json) wins over the Sheet for anything it sets
+{ const cs = require("./cms.js").C.settings; for (const k in cs) if (cs[k] !== "" && cs[k] !== null && cs[k] !== undefined) st[k] = cs[k]; }
 const yes = v => /^(y|yes|on|true|1)$/i.test(String(v || "").trim());
 
 // delivery cities: "Bengaluru 560, Chennai 600" or one per line

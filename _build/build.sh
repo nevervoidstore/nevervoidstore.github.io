@@ -8,6 +8,7 @@ NV_DUMP=src/.products.json node src/build.js
 python3 src/corp.py
 node src/prices.js
 node src/apply_admin.js
+node src/cms_apply.js
 node src/images.js
 node src/og_wish.js
 node src/google_feed.js
@@ -16,6 +17,6 @@ node src/llms_txt.js
 node src/version_assets.js > /dev/null
 node src/check_watermarks.js
 test -f site/images/og-home.jpg
-n=$(ls site/images/share | wc -l); p=$(ls site/products | wc -l)
+n=$(ls site/images/share | wc -l); p=$(grep -L "http-equiv=\"refresh\"" site/products/*.html | wc -l)
 [ "$n" -eq "$p" ] || { echo "share images: $n, product pages: $p"; exit 1; }
 echo "build ok: $p products, $n share images"
