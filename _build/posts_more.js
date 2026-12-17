@@ -573,5 +573,294 @@ module.exports = [
 
 <p>Our mugs are made to order and delivered in 4 to 9 days to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi. Prices can change, so check the product page for today's price.</p>
 `
+},
+{
+  slug: "custom-phone-case-guide-india",
+  title: "Custom Phone Cases: Get the Model Right and Design Around the Camera",
+  desc: "Before you order a personalised phone case: how to find the exact phone model in 20 seconds, the mix-ups that cause most wrong orders, and where to place a photo or name so the camera and your hand don't hide it.",
+  date: "2026-12-17",
+  cover: "case-custom",
+  excerpt: "Most disappointing custom cases go wrong in the same two places: the wrong model, and a face hiding behind the camera. Here's how to avoid both.",
+  body: `
+<p>A personalised phone case is one of the few gifts someone carries everywhere. It's on the table at dinner, in their hand on the metro, face-up on their desk all day. That's exactly why the small mistakes hurt. A case that doesn't fit goes straight into a drawer. A case where the dog's face sits behind the camera lens is a little sad every time they look at it.</p>
+<p>Both are easy to avoid if you know where to look.</p>
+
+<h2>Step one: find the exact model (it takes 20 seconds)</h2>
+<p>"iPhone 15" is not enough. The 15, 15 Plus, 15 Pro and 15 Pro Max are four different sizes with four different camera layouts. A case for one will not fit another, even though they share a number.</p>
+<ul>
+<li><strong>iPhone:</strong> Settings → General → About → Model Name.</li>
+<li><strong>Samsung Galaxy:</strong> Settings → About phone. The name is at the top.</li>
+<li><strong>OnePlus:</strong> Settings → About device.</li>
+</ul>
+<p>Take a screenshot of that screen and keep it. You'll want it again when you order.</p>
+
+<h2>The mix-ups we see most often</h2>
+<ul>
+<li><strong>Pro vs Pro Max.</strong> People know they have "the big one" or "the Pro". Pro Max is the larger phone. If the phone is noticeably bigger than a friend's Pro, it's a Pro Max.</li>
+<li><strong>Plus vs Pro Max.</strong> Same rough size, different camera. Plus has two camera lenses. Pro Max has three.</li>
+<li><strong>Galaxy S24 vs S24+ vs S24 Ultra.</strong> Three different phones. Our Samsung cases are for the exact names in the list (Galaxy S25, S24, S23 and S22 Ultra), so a plain "S24" case won't fit an S24 Ultra.</li>
+<li><strong>OnePlus 12 vs 12R.</strong> They look alike from a distance and are different sizes.</li>
+<li><strong>Last year's phone.</strong> Many people upgraded in September and still say the old model out of habit.</li>
+</ul>
+
+<h2>Buying for someone without spoiling the surprise</h2>
+<p>This is where most gift orders go wrong, because you can't exactly ask. A few things that work:</p>
+<ul>
+<li><strong>Count the cameras.</strong> On iPhones, two lenses in a diagonal or a line means a base or Plus model. Three lenses in a square means Pro or Pro Max. Then compare the size with your own phone.</li>
+<li><strong>Ask someone they live with.</strong> A sibling or roommate can check Settings in ten seconds while they're in the shower.</li>
+<li><strong>Use a cover story.</strong> "Is that the new one? My cousin is thinking of buying it" gets you the model name without a second thought.</li>
+<li><strong>Look at the old box.</strong> Phone boxes usually live in a cupboard for years. The model is printed on the side.</li>
+</ul>
+<p>If you're still not sure, wait a day and find out. A wrong model can't be fixed later, because each case is printed for one phone.</p>
+
+<h2>Where to put the photo or name</h2>
+<p>Think of the back of a phone as three zones.</p>
+<ul>
+<li><strong>The top third</strong> belongs to the camera. On Pro models the camera block covers a big part of the top-left. Anything there gets cut around or hidden.</li>
+<li><strong>The bottom third</strong> is where fingers go. Hold your phone normally and look at where your hand sits. That part of the design is mostly seen by other people, not by the owner.</li>
+<li><strong>The middle band</strong> is the part everyone actually sees. Faces, eyes and names belong here.</li>
+</ul>
+<p>When you upload a photo for our pet case, check the preview on the exact model you picked. The camera cut-out is different on each phone, so a photo that sits perfectly on one can lose an ear on another.</p>
+{{product:case-custom}}
+
+<h2>Choosing a photo that survives the shape</h2>
+<p>A phone is tall and narrow, about twice as tall as it is wide. A wide photo has to be cropped hard to fit, and a group photo of six people ends up as six tiny faces. What works:</p>
+<ul>
+<li><strong>One subject, maybe two.</strong> One dog, one cat, or two pets cuddled close together.</li>
+<li><strong>A vertical photo, or one with lots of space around the subject</strong>, so the crop has room to work.</li>
+<li><strong>Bright, daylight photos.</strong> Print usually looks a little darker than the same photo on a bright phone screen, so a photo that already looks dim will look dimmer.</li>
+<li><strong>The original file</strong>, not a WhatsApp forward or a screenshot. Forwarded photos are compressed and can look soft when printed this large.</li>
+</ul>
+
+<h2>When a ready-made design is the better gift</h2>
+<p>Personalised isn't always the right answer. If someone already has a phone case with their pet on it, or they change their style often, a design they'd pick for themselves can be the more thoughtful choice. We have dozens of glass case designs, all made for the exact model you choose, from Christmas prints to dogs in sweaters.</p>
+{{maker:cases}}
+
+<h2>A quick checklist before you press Buy</h2>
+<ol>
+<li>Exact model checked in Settings, not guessed.</li>
+<li>Preview checked on that model: the face isn't behind the camera.</li>
+<li>Name spelled the way they spell it (Lakshmi, Laxmi and Lakshmy are three different people).</li>
+<li>The photo is the original, bright and sharp.</li>
+<li>Your delivery address is in Bengaluru, Chennai, Mumbai, Hyderabad or Kochi, and you've allowed 4 to 9 days.</li>
+</ol>
+<p>That's it. The whole order takes a couple of minutes once you have the right model and a good photo.</p>
+`
+},
+{
+  slug: "what-to-write-on-a-personalised-mug",
+  title: "What to Write on a Personalised Mug: Lines That Don't Sound Like a Greeting Card",
+  desc: "How to write the words for a custom mug so they actually mean something: how long a line should be, the formula that works for any relationship, and real examples for parents, partners, friends, colleagues and teachers.",
+  date: "2026-12-17",
+  coverImg: "/images/cover-what-to-write-on-a-personalised-mug.jpg",
+  excerpt: "“World's best dad” is on a million mugs. The line they'll remember is the one only you could have written. Here's how to find it.",
+  body: `
+<p>The mug is the easy part. The words are where most people get stuck, stare at the box for ten minutes, and end up typing "Happy Birthday!!" because the delivery date is close.</p>
+<p>Here's the thing: the person will read this line every single morning, half-awake, holding their coffee. It doesn't need to be clever or poetic. It needs to sound like you.</p>
+
+<h2>The one rule: specific beats sweet</h2>
+<p>"Best mom in the world" is sweet. "Still the best rasam in Chennai" is specific. The first one could be from anyone. The second one could only be from her child, and she knows it the moment she reads it.</p>
+<p>To find your line, finish one of these sentences about the person:</p>
+<ul>
+<li>"They're the only person who..."</li>
+<li>"Whenever I'm with them, we always end up..."</li>
+<li>"The thing they say that everyone in the family copies is..."</li>
+<li>"The first thing I think of when I picture them is..."</li>
+</ul>
+<p>Whatever comes out, cut it down to the shortest version that still makes you smile. That's your line.</p>
+
+<h2>How long should it be?</h2>
+<p>Shorter than you think. A mug is read in a glance. One idea, one line. As a guide:</p>
+<ul>
+<li><strong>A name</strong> looks best at 3 to 10 letters. Long names are fine, but a short form they actually use ("Kutty", "Appu", "Chinnu") often feels more personal than the full name. Our name mug takes up to 14 characters.</li>
+<li><strong>A line under a nickname</strong> works best at 3 to 6 words. On the family mug the line can be up to 32 characters, about the length of "Best filter coffee in town".</li>
+<li><strong>A wish or message</strong> can be longer, up to 100 to 120 characters, but you'll notice the best ones still stop at one sentence.</li>
+</ul>
+<p>If you've written two sentences, read them both out loud and keep the one that sounds more like you.</p>
+
+<h2>Lines for parents and grandparents</h2>
+<p>Parents rarely get thanked for the specific things. That's what makes these land.</p>
+<ul>
+<li>"Still the best rasam in Chennai"</li>
+<li>"Chief Worrier, Since 1989"</li>
+<li>"Have you eaten? (Yes, Amma.)"</li>
+<li>"Appa's Morning Filter Coffee. Do Not Touch."</li>
+<li>"Ajji's stories &gt; Netflix"</li>
+<li>"Thank you for every early-morning school bus"</li>
+</ul>
+<p>The family mug is made for this: what you call them (Amma, Nani, Paati, Ajji, Appa) plus the one line they're known for.</p>
+{{maker:family}}
+
+<h2>Lines for a partner</h2>
+<p>Skip "I love you", they know. Reach for something from your history instead.</p>
+<ul>
+<li>"Still my favourite person to do nothing with"</li>
+<li>"Since that rainy evening at Koshy's"</li>
+<li>"5 minutes = 40 minutes. I love you anyway."</li>
+<li>"My best decision was swiping right"</li>
+<li>"Our first flat. Our first mug."</li>
+</ul>
+
+<h2>Lines for friends</h2>
+<p>Friendships run on inside jokes, so use one. It's fine if nobody else understands it. That's the point.</p>
+<ul>
+<li>"Partners in crime since Class 7"</li>
+<li>"Hostel Room 214 Alumni"</li>
+<li>"One more chai and then we'll go"</li>
+<li>"My therapist, unpaid"</li>
+<li>"Plan cancelled? Perfect."</li>
+</ul>
+{{maker:name}}
+
+<h2>Lines for colleagues, managers and teachers</h2>
+<p>Keep it warm, but something they'd happily put on a desk in front of everyone.</p>
+<ul>
+<li>"Thank you for answering my 'quick question' 300 times"</li>
+<li>"Best manager. Fewest pointless meetings."</li>
+<li>"You made Mondays bearable"</li>
+<li>"Thank you for believing in us, Ma'am"</li>
+<li>"Class of 2026's favourite teacher"</li>
+</ul>
+
+<h2>Lines for an occasion</h2>
+<p>For a birthday, anniversary, Diwali, Christmas or a new home, mention the occasion but add one detail only you'd know:</p>
+<ul>
+<li>"Happy 60th, Appa. Still beating us at carrom."</li>
+<li>"10 years, 2 cities, 1 very spoilt dog"</li>
+<li>"First Diwali in the new home"</li>
+<li>"Merry Christmas from your favourite niece"</li>
+</ul>
+<p>Send a Wish has a page for each occasion, with a matching line-art pattern around your words.</p>
+{{maker:wish}}
+
+<h2>Before you order: three checks</h2>
+<ol>
+<li><strong>Spelling.</strong> Read the name letter by letter. Ask a family member how they spell it if you're unsure. A printed typo can't be fixed.</li>
+<li><strong>Would they be happy if someone else read it?</strong> Mugs end up in offices and on the table when guests come over. Private jokes are great; embarrassing ones are better said in person.</li>
+<li><strong>Read it in the preview, not just the text box.</strong> Words feel different on the mug. If it looks crowded, cut a word.</li>
+</ol>
+<p>Every mug is printed for you and delivered in 4 to 9 days to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi. The words are yours. We just put them where they'll be seen every morning.</p>
+`
+},
+{
+  slug: "pet-photo-tips-custom-mug-case",
+  title: "How to Choose a Pet Photo That Looks Like Them on a Mug or Phone Case",
+  desc: "Practical tips for picking or taking a pet photo for a custom mug or phone case: light, angle, fur colour, background, two pets in one photo, and how to make a photo of a pet who's passed away work.",
+  date: "2026-12-17",
+  coverImg: "/images/cover-pet-photo-tips-custom-mug-case.jpg",
+  excerpt: "You have 4,000 photos of your dog on your phone. About six of them will print beautifully. Here's how to find them, or take a better one in five minutes.",
+  body: `
+<p>Every pet parent has the same camera roll: hundreds of blurry tails, a nose pressed into the lens, and one sleepy photo on the sofa that somehow looks like a painting. That last one is your mug.</p>
+<p>A good pet photo for printing isn't about the best camera. It's about a few things you can check in a minute.</p>
+
+<h2>What makes a pet photo print well</h2>
+<ul>
+<li><strong>The eyes are sharp.</strong> Zoom in on the eyes. If they're crisp, the photo will feel alive even if the ears are a little soft. If the eyes are blurry, skip it, however cute the pose.</li>
+<li><strong>The face fills a good part of the frame.</strong> A dog that's a small shape on a big lawn turns into a smudge once it's cropped. Head and shoulders, or the whole pet close up, works best.</li>
+<li><strong>Daylight, not flash.</strong> Flash flattens fur and gives pets glowing green or white eyes. Light from a window is the best light you have.</li>
+<li><strong>Eye level.</strong> Photos taken from standing height make pets look small and far away. Crouch down to their level and they suddenly look like themselves.</li>
+<li><strong>The original photo.</strong> Pick it from your camera roll, not from a WhatsApp chat, Instagram or a screenshot. Those copies are compressed and lose the fine fur detail.</li>
+</ul>
+
+<h2>Fur colour changes everything</h2>
+<p>This is the part most people don't think about, and it's the most common reason a print disappoints.</p>
+<ul>
+<li><strong>Black dogs and cats</strong> lose detail in dark photos. Choose a bright photo, ideally near a window, where you can see the shine on the fur and the shape of the face. A black Lab on a dark sofa becomes a black shape.</li>
+<li><strong>White and cream pets</strong> have the opposite problem. In harsh sunlight the fur turns into a flat white patch. Soft shade or indoor daylight keeps the texture.</li>
+<li><strong>Indies and mixed coats</strong> usually photograph beautifully. Just make sure the background isn't the same colour as the fur, like a brown dog on a brown floor.</li>
+</ul>
+
+<h2>Take a new photo in five minutes</h2>
+<p>If nothing in your camera roll passes the test, this works with almost any pet:</p>
+<ol>
+<li>Pick the brightest room in the morning. Sit your pet near the window, with the window beside them, not behind them.</li>
+<li>Get down to their eye level. Sit on the floor.</li>
+<li>Hold a treat right above your phone's camera. Their eyes follow the treat, so they look straight into the lens.</li>
+<li>Make a small, strange noise (a squeak, a click, "chicken?"). The head tilt you get is the photo.</li>
+<li>Take twenty photos in a row. One of them will be the one.</li>
+</ol>
+<p>Cats need a different approach: wait until they're settled and sleepy, sit nearby for a few minutes so they ignore you, then take the photo without moving much.</p>
+
+<h2>Two pets in one photo</h2>
+<p>It's lovely when it works, and it's harder than it looks. Both faces need to be sharp and close together. If one is looking away or much further back, it'll look like the second pet was an afterthought. Two separate gifts, one for each, can be the kinder option for a pet parent with a strong opinion about who's the favourite.</p>
+
+<h2>Photos of a pet who has passed away</h2>
+<p>This is one of the most meaningful gifts there is, and often the only photos left are old, small or not quite sharp. A few things help:</p>
+<ul>
+<li>Look beyond your own phone. Family members, the old WhatsApp group, the vet's records, an old Facebook album. Someone usually has a better photo.</li>
+<li>If the best photo is a printed one, photograph it flat in daylight from directly above, so there's no glare.</li>
+<li>Choose the photo that feels most like them, even if it's not the sharpest. A soft photo with the right expression means more than a sharp one that doesn't.</li>
+<li>Check the preview carefully before ordering and be honest with yourself about how it looks.</li>
+</ul>
+
+<h2>Mug or case?</h2>
+<p>A mug is the morning ritual: it's what they'll hold every day with their tea or coffee, at home or at their desk. A phone case is the one they show everyone, the "look, this is him" moment at every family function.</p>
+<p>With both, you upload the photo, see the design straight away, and order in a couple of minutes.</p>
+{{product:mug-custom}}
+{{product:case-custom}}
+
+<h2>One last check</h2>
+<p>Before you order, look at the preview and ask: if a friend saw this, would they recognise the pet straight away? If yes, it's the right photo. Delivery takes 4 to 9 days to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.</p>
+`
+},
+{
+  slug: "personalised-mug-or-phone-case",
+  title: "Personalised Mug or Phone Case? How to Choose the Right Gift for Them",
+  desc: "A personalised mug and a custom phone case say different things and live very different lives. How to choose between them based on the person's routine, their phone, the occasion and how long you want the gift to last.",
+  date: "2026-12-17",
+  coverImg: "/images/cover-personalised-mug-or-phone-case.jpg",
+  excerpt: "One sits quietly at home and gets used every morning. The other goes everywhere and gets shown off. Pick the one that fits the person's day.",
+  body: `
+<p>Both are personal. Both can carry a name, a photo or a line only you'd think of. But they work in completely different parts of someone's life, and once you see that, the choice usually makes itself.</p>
+
+<h2>Think about where the gift will live</h2>
+<p><strong>A mug is private.</strong> It lives on a kitchen shelf or a desk. It's part of a ritual: the first coffee, the evening chai, the cup they hold on a long call. Mostly, the only person who sees it every day is them. That makes it right for words that are a little more personal, a little softer.</p>
+<p><strong>A phone case is public.</strong> It's on the table at every lunch, in every selfie mirror, in their hand while they wait for an auto. Other people see it far more than they do. That makes it right for something they're proud to show: their dog, a design they love, a name they want on display.</p>
+
+<h2>Choose a mug when...</h2>
+<ul>
+<li><strong>They're a tea or coffee person.</strong> Obvious, but it matters. A mug for someone who doesn't drink hot drinks becomes a pen stand.</li>
+<li><strong>They work from home or at the same desk every day.</strong> The mug becomes part of their workday.</li>
+<li><strong>You want to say something heartfelt.</strong> A line like "Thank you for every early-morning school bus" belongs on a mug, not on a case.</li>
+<li><strong>It's for parents or grandparents.</strong> Many older parents hold on to their phones for years, or use phones that aren't the latest models. A mug always fits.</li>
+<li><strong>You don't know their exact phone model</strong> and can't find out without ruining the surprise.</li>
+<li><strong>You want it to last.</strong> People keep a mug they love for years. It's used in the same kitchen long after the phone has changed.</li>
+</ul>
+{{maker:family}}
+
+<h2>Choose a phone case when...</h2>
+<ul>
+<li><strong>They're attached to their pet</strong> and show photos of them to anyone who'll look. Their pet on the back of their phone is something they'll show off for months.</li>
+<li><strong>They're young and the phone is part of how they present themselves.</strong> For teenagers and college students, a case says something about who they are.</li>
+<li><strong>They travel or live in a hostel or PG,</strong> where a mug might break or get borrowed and never returned.</li>
+<li><strong>You know their exact model for sure</strong> and they're not about to upgrade.</li>
+</ul>
+{{product:case-custom}}
+
+<h2>The question most people forget: are they changing phones soon?</h2>
+<p>A case only fits one model. If they've been talking about a new phone, if a new iPhone launch is coming in September and they always upgrade, or if their phone is cracked and on its last legs, a case may only get a few months of use. In that case, choose the mug, or wait and gift the case together with the new phone.</p>
+<p>The flip side: right after someone buys a new phone is the best moment for a case gift. They need one anyway, and nobody has thought of making it personal yet.</p>
+
+<h2>Check their phone is one we make</h2>
+<p>Our cases are made for specific models: iPhone 11 to iPhone 17 Pro Max (plus iPhone XR and iPhone Air), Galaxy S25, S24, S23 and S22 Ultra, and OnePlus 11, 11R, 12 and 12R. If their phone isn't on the list, a mug is the answer.</p>
+
+<h2>By occasion</h2>
+<ul>
+<li><strong>Birthday:</strong> either. Pick by the person, not the occasion.</li>
+<li><strong>Anniversary:</strong> a mug with a line from your story, often one for each of you.</li>
+<li><strong>Christmas or Secret Santa:</strong> a ready-made Christmas mug or case is easy, fun and doesn't need a photo.</li>
+<li><strong>Thank-you for a teacher, manager or house help:</strong> a mug. It's warm without being too personal, and everyone uses one.</li>
+<li><strong>For a friend who just got a puppy:</strong> a pet case. They'll be taking his photo every five minutes anyway.</li>
+<li><strong>In memory of a pet:</strong> a mug, often. It's something to hold quietly every morning.</li>
+</ul>
+
+<h2>Or give both</h2>
+<p>Couples, best friends and siblings sometimes do one of each: a mug for one person and a matching case for the other, with the same pet or the same line. It's a small thing that becomes a running joke.</p>
+{{maker:name}}
+
+<h2>Whichever you choose</h2>
+<p>Both are made to order. You see the design before you buy, and it reaches Bengaluru, Chennai, Mumbai, Hyderabad or Kochi in 4 to 9 days. Choose the one that fits their day, then spend your time on the words or the photo. That's the part they'll remember.</p>
+`
 }
+
 ];

@@ -44,7 +44,8 @@ const SAMPLE = {christmas:["Merry Christmas, Dearest Mom","Priya"], newyear:["He
     ["gifts-for-amma-appa-ajji-paati","mom","Best filter coffee in town","Arjun"],["housewarming-gifts-not-another-plant","thanks","Home sweet home","The Sharmas"],
     ["how-to-choose-wall-art-indian-home","friend","Our walls, our stories","Anu"],["thank-you-gifts-teachers-house-help-doctors","thanks","Thank you for everything, Ma'am","Aarav"],
     ["gifts-for-your-best-friend","friend","Partners in crime since 2012","Divya"],["gifts-for-her-from-him","love","You make ordinary days special","Rohan"],
-    ["gifts-for-him-from-her","dad","Coffee first. Talk later.","Priya"],["gifts-for-teenagers-india","congrats","You've got this!","Amma"],["affordable-meaningful-gifts-under-500","friend","I thought of you","Sneha"]];
+    ["gifts-for-him-from-her","dad","Coffee first. Talk later.","Priya"],["gifts-for-teenagers-india","congrats","You've got this!","Amma"],["affordable-meaningful-gifts-under-500","friend","I thought of you","Sneha"],
+    ["what-to-write-on-a-personalised-mug","mom","Still the best rasam in Chennai","Karthik"],["pet-photo-tips-custom-mug-case","pets","Head tilt champion","Coco"],["personalised-mug-or-phone-case","friend","One more chai and then we'll go","Ananya"]];
   await p.setViewportSize({width: 1200, height: 800});
   for (const [slug, k, wish, by] of COVERS) {
     if (!OCC[k]) continue;
