@@ -21,13 +21,13 @@
 .hero-sale{display:inline-block;margin-top:14px;background:#b3262e;color:#fff;padding:8px 18px;border-radius:999px;font-size:15px;animation:fxPulse 3s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.fx-bar,.fx-badge,.hero-sale{animation:none}.fx-snow{display:none}.card,.card .stage svg{transition:none}.card:hover,.card:hover .stage svg{transform:none}}
 /* WhatsApp chat */
-.wa-wrap{position:fixed;right:18px;bottom:18px;z-index:70;pointer-events:none;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:"DM Sans",system-ui,sans-serif}
+.wa-wrap{position:fixed;right:18px;bottom:18px;z-index:70;pointer-events:none;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:"Josefin Sans",system-ui,sans-serif}
 .wa-btn{pointer-events:auto;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.18);transition:transform .2s}
 .wa-btn:hover{transform:scale(1.07)}
 .wa-card{width:290px;background:#fff;border:1px solid #e6dfd0;border-radius:18px;padding:16px;box-shadow:0 14px 34px rgba(28,36,32,.16);position:relative;opacity:0;transform:translateY(10px);pointer-events:none;transition:.3s}
 .wa-card.show{opacity:1;transform:none;pointer-events:auto}
 .wa-head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
-.wa-av{width:40px;height:40px;border-radius:50%;background:#1f4d36;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-weight:700;font-size:18px;flex:none}
+.wa-av{width:40px;height:40px;border-radius:50%;background:#1f4d36;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Prata,serif;font-weight:700;font-size:18px;flex:none}
 .wa-head b{display:block;font-size:15px;color:#1c2420}
 .wa-head small{font-size:12px;color:#5d6862}
 .wa-card p{font-size:14px;color:#36413b;line-height:1.5;margin:0 0 12px}

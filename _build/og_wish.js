@@ -19,11 +19,11 @@ const SAMPLE = {christmas:["Merry Christmas, Dearest Mom","Priya"], newyear:["He
     const imgs = await p.evaluate(async ([k, wish, by]) => { const M = window.NVMug, pr = M.newPrint(), d = {kind: "wish", occ: k, wish, by, art: "patternlabel", color: "white"};
       await M.render(pr, d); const out = []; for (const v of ["r", "l"]) { const c = document.createElement("canvas"); c.width = c.height = 620; await M.wrapMug(pr, v, c, "white"); out.push(c.toDataURL("image/png")); out.bg = out.bg || Array.from(c.getContext("2d").getImageData(4, 4, 1, 1).data.slice(0, 3)); } return out.concat([out.bg]); }, [k, s[0], s[1]]);
     const o = OCC[k], head = slug ? o.seo.h1.replace(/ wish mug$/i, "") : "Send a Wish";
-    await p.setContent(`<body style="margin:0;width:1200px;height:630px;background:#fbf6ec;font-family:'DM Sans',sans-serif;display:flex;align-items:center;overflow:hidden">${fonts}
+    await p.setContent(`<body style="margin:0;width:1200px;height:630px;background:#fbf6ec;font-family:'Josefin Sans',sans-serif;display:flex;align-items:center;overflow:hidden">${fonts}
       <div style="width:520px;padding-left:56px;flex:none;box-sizing:border-box">
-        <div style="font-family:Fraunces,serif;font-weight:700;font-size:26px;color:#1c2420">NevervoidStore</div>
+        <div style="font-family:Prata,serif;font-weight:700;font-size:26px;color:#1c2420">NevervoidStore</div>
         <div style="margin-top:26px;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:${o.ink}">${head}</div>
-        <div style="font-family:Fraunces,serif;font-weight:700;font-size:52px;line-height:1.04;color:#1c2420;margin:10px 0 18px">Write your wish.<br><i style="font-weight:500;color:#1f4d36">We put it on a mug.</i></div>
+        <div style="font-family:Prata,serif;font-weight:700;font-size:52px;line-height:1.04;color:#1c2420;margin:10px 0 18px">Write your wish.<br><i style="font-family:Parisienne,cursive;font-style:normal;font-weight:400;font-size:1.15em;color:#1f4d36">We put it on a mug.</i></div>
         <div style="font-size:22px;color:#5d6862;line-height:1.4">Type it, add your name and see your mug live before you buy.</div>
         <div style="display:inline-block;margin-top:26px;background:#1f4d36;color:#fff;font-weight:700;font-size:22px;padding:14px 26px;border-radius:12px">Try it now →</div>
       </div>

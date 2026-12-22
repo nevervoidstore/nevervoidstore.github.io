@@ -123,7 +123,7 @@ const POL = require(path.join(SRC, "policies.js"));
 const TEAM_API = process.env.TEAM_API || POL.CONTACT.teamApi || "";
 // ---------- shared pieces ----------
 const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">`;
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Parisienne&family=Prata&display=swap" rel="stylesheet">`;
 
 function head({title, desc, url, image, type="website", root="", jsonld=[]}) {
   return `<!DOCTYPE html>
@@ -345,7 +345,7 @@ ${header(root,"shop")}
     </div>
     <div class="gal-col ini-gal">
       <div class="gallery christmas ph" role="img" aria-label="${esc(p.name)} photo">${SALE.on ? `<span class="fx-badge big">−${SALE.pct}%</span>` : ""}<img id="pimg" class="photo" src="/images/mugs/${p.slug}-${p.view}.webp" alt="${esc(p.name)}" width="620" height="620"><div id="m3d" class="m3d" hidden data-wrap="/images/mugs/${p.slug}-wrap.webp" data-start="${p.view === "a" ? "3.1416" : "0"}"><span class="m3d-side" aria-live="polite"></span><span class="m3d-note">Illustration only · sides shown for a right-hand hold</span></div></div>
-      <div class="views" role="group" aria-label="Mug views"><button type="button" class="view on" data-src="/images/mugs/${p.slug}-${p.view}.webp"><img src="/images/mugs/${p.slug}-${p.view}.webp" alt="" loading="lazy"><span>Handle right</span></button><button type="button" class="view" data-src="/images/mugs/${p.slug}-${p.alt}.webp"><img src="/images/mugs/${p.slug}-${p.alt}.webp" alt="" loading="lazy"><span>Handle left</span></button><button type="button" class="view v360" data-spin="1" aria-label="3D preview of the design"><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="26" rx="19" ry="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 17l7 3-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="DM Sans,sans-serif">3D</text></svg><span>3D preview</span></button></div>
+      <div class="views" role="group" aria-label="Mug views"><button type="button" class="view on" data-src="/images/mugs/${p.slug}-${p.view}.webp"><img src="/images/mugs/${p.slug}-${p.view}.webp" alt="" loading="lazy"><span>Handle right</span></button><button type="button" class="view" data-src="/images/mugs/${p.slug}-${p.alt}.webp"><img src="/images/mugs/${p.slug}-${p.alt}.webp" alt="" loading="lazy"><span>Handle left</span></button><button type="button" class="view v360" data-spin="1" aria-label="3D preview of the design"><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="26" rx="19" ry="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 17l7 3-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Josefin Sans,sans-serif">3D</text></svg><span>3D preview</span></button></div>
       <div class="ini-pick">
         <div class="pick-head"><b>Choose a letter</b><span id="ini-chosen">Showing ${cur.letter}</span></div>
         <div class="letters" role="group" aria-label="Choose a letter">${letters}</div>
@@ -765,7 +765,7 @@ const extraCss = `
 .pdp .gallery.christmas{background:radial-gradient(circle at 50% 40%,#fff 0,#f1ebdf 75%)}
 .pdp .gallery.pets{background:radial-gradient(circle at 50% 40%,#fff 0,#e9efe4 75%)}
 .pdp .gallery svg{height:100%;width:auto;max-width:100%}
-.pdp h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(30px,4vw,42px);line-height:1.08;letter-spacing:-.01em;margin:8px 0 10px}
+.pdp h1{font-family:Prata,serif;font-weight:700;font-size:clamp(30px,4vw,42px);line-height:1.08;letter-spacing:-.01em;margin:8px 0 10px}
 .pdp .pprice{font-size:26px;font-weight:700;margin-bottom:4px}
 .pdp .pnote{font-size:13.5px;color:var(--muted);margin-bottom:16px}
 .pdp .lead{font-size:16.5px;color:#36413b;margin-bottom:20px}
@@ -791,7 +791,7 @@ const extraCss = `
 .checks li{font-size:14.5px;display:flex;gap:8px}
 .checks li::before{content:"✓";color:var(--green);font-weight:700}
 .specs{margin-top:26px;border-top:1px solid var(--line)}
-.specs h2,.pdp-steps h2{font-family:Fraunces,serif;font-size:20px;text-align:left;margin:18px 0 10px}
+.specs h2,.pdp-steps h2{font-family:Prata,serif;font-size:20px;text-align:left;margin:18px 0 10px}
 .specs dl{display:grid;grid-template-columns:140px 1fr;gap:8px 14px;font-size:14.5px}
 .specs dt{color:var(--muted)}
 .pdp-steps ol{padding-left:20px;display:grid;gap:6px;font-size:14.5px;color:#36413b}
@@ -826,7 +826,7 @@ const extraCss = `
 .co{position:absolute;left:50%;bottom:0;transform:translate(-50%,105%);width:min(520px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.18);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .co-wrap.open .co{transform:translate(-50%,0)}
 @media (min-width:700px){.co{top:50%;bottom:auto;border-radius:22px;transform:translate(-50%,-40%);opacity:0;transition:transform .25s,opacity .25s}.co-wrap.open .co{transform:translate(-50%,-50%);opacity:1}}
-.co h2{font-family:Fraunces,Georgia,serif;font-size:24px;margin:0 0 14px}
+.co h2{font-family:Prata,Georgia,serif;font-size:24px;margin:0 0 14px}
 .co-x{position:absolute;right:14px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:#f3efe7;font-size:22px;cursor:pointer}
 .co-sum{display:flex;gap:14px;align-items:center;background:#faf6ef;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:16px}
 .co-sum img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:10px;flex:none}
@@ -855,13 +855,13 @@ body.co-lock{overflow:hidden}
 @media (max-width:860px){.buybar{display:flex}body.has-buybar .wa-wrap{bottom:86px}}
 .ty{padding:30px 0 60px}.ty-card{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 24px;text-align:center}
 .ty-tick{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--green);color:#fff;font-size:34px;line-height:64px}
-.ty h1{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,4vw,34px);margin:0 0 8px}
+.ty h1{font-family:Prata,Georgia,serif;font-size:clamp(26px,4vw,34px);margin:0 0 8px}
 .ty .co-sum{text-align:left;margin:18px 0}
 .ty-steps{text-align:left;margin:18px 0;padding-left:20px;line-height:1.5}.ty-steps li{margin:8px 0}
 .ty-wa{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;margin-top:8px}
 .ty-back{display:block;margin:14px 0 6px;color:var(--green);font-weight:600}
 .ty-note{font-size:13px;color:var(--muted)}
-.cm-hero{padding:14px 0 18px;max-width:720px}.cm-hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4.4vw,48px);line-height:1.06;margin:8px 0 10px}.cm-hero h1 em{color:#a8332f}
+.cm-hero{padding:14px 0 18px;max-width:720px}.cm-hero h1{font-family:Prata,Georgia,serif;font-size:clamp(30px,4.4vw,48px);line-height:1.06;margin:8px 0 10px}.cm-hero h1 em{color:#a8332f}
 .pdp.cm-grid{align-items:start}.cm-grid>*{min-width:0}.cm canvas{max-width:100%}
 .cm-own{display:flex;gap:8px;margin-top:10px}.cm-own input{flex:1;min-width:0;padding:12px;font:inherit;font-size:16px;border:1px solid #d8d0c2;border-radius:12px;background:#fff}.cm-own input:focus{outline:2px solid var(--green);border-color:var(--green)}.cm-own button{padding:0 18px;border:0;border-radius:12px;background:var(--green);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .cm-chip.custom{border-style:dashed}.cm-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.cm-mode{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink)}.cm-mode.on{background:var(--green);color:#fff;border-color:var(--green)}
@@ -947,7 +947,7 @@ body.co-lock{overflow:hidden}
 .tm-own-tag{font-style:normal;font-size:11px;background:#eef6f0;color:var(--green);padding:1px 6px;border-radius:6px}
 .tm-err{color:#a8332f!important;font-weight:600}.tm-note{color:#7a5200!important;font-size:12px}
 .tm-dl1{margin-top:6px;font:inherit;font-size:12.5px;padding:6px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
-.tm-send-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:10px 0 26px}.tm-send-box h2{margin:0 0 4px;font-family:Fraunces,Georgia,serif}
+.tm-send-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:10px 0 26px}.tm-send-box h2{margin:0 0 4px;font-family:Prata,Georgia,serif}
 .tm-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}.tm-fields input:not([type=radio]){font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--cream);font-weight:400}
 .tm-ship{align-content:start}.tm-ship label{font-weight:400;display:flex;gap:8px;align-items:center}
 .tm-more{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--green);font-weight:700;text-decoration:underline;cursor:pointer}
@@ -962,18 +962,18 @@ body.co-lock{overflow:hidden}
 .shown-on{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0}
 .model-help{font-size:12.5px;color:var(--muted);margin:-4px 0 2px}
 .cases-hero{padding:16px 0 22px;max-width:760px}
-.cases-hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4.4vw,48px);line-height:1.06;margin:8px 0 12px}.cases-hero h1 em{color:#a8332f}
+.cases-hero h1{font-family:Prata,Georgia,serif;font-size:clamp(30px,4.4vw,48px);line-height:1.06;margin:8px 0 12px}.cases-hero h1 em{color:#a8332f}
 .coll-letters{position:absolute;right:12px;bottom:12px;background:var(--green);color:#fff;font-weight:700;font-size:14px;padding:5px 11px;border-radius:99px}
 .chip-link{display:inline-flex;align-items:center;padding:8px 14px;border-radius:99px;border:1px solid var(--green);color:var(--green);font-size:14px;font-weight:600;text-decoration:none;background:#fff}
 .chip-link:hover{background:var(--green);color:#fff}
 .ini-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:20px 0 30px}
-.ini-hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:8px 0 14px}
+.ini-hero h1{font-family:Prata,Georgia,serif;font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:8px 0 14px}
 .ini-hero h1 em{color:var(--red,#a8332f)}
 .ini-price{font-size:18px;margin:14px 0 4px}.ini-price s{color:var(--muted)}.ini-price b{font-size:28px;color:#a8332f}.ini-price span{display:inline-block;margin-left:6px;background:#a8332f;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;vertical-align:middle}
 .ini-pic{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}.ini-pic img{width:100%;height:auto;display:block}
-.ini-pick{padding:10px 0 34px}.ini-pick h2,section h2{font-family:Fraunces,Georgia,serif}
+.ini-pick{padding:10px 0 34px}.ini-pick h2,section h2{font-family:Prata,Georgia,serif}
 .letters{display:grid;grid-template-columns:repeat(13,1fr);gap:8px;margin-top:14px}
-.lt{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.lt{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;font-family:Prata,Georgia,serif;font-size:22px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--muted)}
 .lt.ok{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 12px rgba(31,77,54,.25)}
 .lt{cursor:pointer;padding:0}
 .lt.ok{background:#fff;color:var(--green);border:2px solid var(--green);box-shadow:none}
@@ -982,10 +982,10 @@ body.co-lock{overflow:hidden}
 .lt.soon{cursor:not-allowed;opacity:.38;background:#f6f1e8}
 .pdp.ini-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"gal title" "gal buy";grid-template-rows:auto 1fr;column-gap:44px;row-gap:0;align-items:start;padding:10px 0 26px}
 .ini-title{grid-area:title}.ini-gal{grid-area:gal}.ini-buy{grid-area:buy}
-.ini-title h1{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin:6px 0 10px}
+.ini-title h1{font-family:Prata,Georgia,serif;font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin:6px 0 10px}
 .ini-gal .ini-pick{margin:16px 0 0}
 .ini-gal .letters{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin-top:10px}
-.ini-gal .lt{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:700;text-decoration:none}
+.ini-gal .lt{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-family:Prata,Georgia,serif;font-size:17px;font-weight:700;text-decoration:none}
 .ini-flat{margin:6px 0 40px}
 #pimg{transition:opacity .18s}#pimg.swap{opacity:.35}
 @media (max-width:860px){.pdp.ini-grid{grid-template-columns:1fr;grid-template-areas:"title" "gal" "buy";row-gap:14px}.ini-title h1{font-size:28px;margin:4px 0 6px}.ini-title .save{margin-bottom:12px}.ini-gal .letters{grid-template-columns:repeat(9,1fr)}.ini-gal .lt{font-size:18px}.ini-gal .gal-col,.ini-gal{position:static}}
@@ -1020,10 +1020,10 @@ body.co-lock{overflow:hidden}
 .trust-links a{font-size:13px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .checks a,.trust a{color:var(--green);font-weight:600}
 .policy{max-width:760px;margin:0 auto;padding:10px 20px 50px}
-.policy h1{font-family:Fraunces,serif;font-size:clamp(30px,4.6vw,42px);line-height:1.1;margin:10px 0 6px}
+.policy h1{font-family:Prata,serif;font-size:clamp(30px,4.6vw,42px);line-height:1.1;margin:10px 0 6px}
 .policy .meta{margin-bottom:22px}
 .policy .lead{font-size:18px;color:#2b332f;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.policy h2{font-family:Fraunces,serif;font-size:23px;text-align:left;margin:30px 0 10px}
+.policy h2{font-family:Prata,serif;font-size:23px;text-align:left;margin:30px 0 10px}
 .policy p,.policy li,.policy td,.policy th{font-size:16px;line-height:1.65;color:#2b332f}
 .policy p,.policy ul,.policy ol,.policy table{margin:0 0 14px}
 .policy ul,.policy ol{padding-left:22px}
@@ -1038,23 +1038,23 @@ body.co-lock{overflow:hidden}
 .foot-links a{font-weight:500;color:var(--ink)}
 .intro-seo{max-width:760px;margin:0 auto;padding:10px 20px 40px;text-align:center;color:var(--muted);font-size:15px}
 .blog-hero{padding:44px 0 18px;text-align:center}
-.blog-hero h1{font-family:Fraunces,serif;font-size:clamp(32px,5vw,46px);letter-spacing:-.01em}
+.blog-hero h1{font-family:Prata,serif;font-size:clamp(32px,5vw,46px);letter-spacing:-.01em}
 .blog-hero p{color:var(--muted);margin-top:8px}
 .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:20px 0 56px}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
 .pcard .stage{aspect-ratio:16/10;padding:16px}
 .pcard .stage svg{height:100%;width:auto;max-width:100%}
 .pcard .pb{padding:16px 18px 20px;border-top:1px solid var(--line)}
-.pcard h2{font-family:Fraunces,serif;font-size:20px;font-weight:500;line-height:1.25;text-align:left;margin:6px 0 8px}
+.pcard h2{font-family:Prata,serif;font-size:20px;font-weight:500;line-height:1.25;text-align:left;margin:6px 0 8px}
 .pcard p{font-size:14px;color:var(--muted)}
 .meta{font-size:12.5px;color:var(--muted);font-weight:500;letter-spacing:.02em}
 .post{max-width:720px;margin:0 auto;padding:10px 20px 40px}
 .post .cover{border-radius:22px;border:1px solid var(--line);aspect-ratio:16/8;display:flex;align-items:center;justify-content:center;padding:20px;margin:18px 0 26px}
 .post .cover svg{height:100%;width:auto}
-.post h1{font-family:Fraunces,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.1;letter-spacing:-.01em;margin:10px 0 10px}
+.post h1{font-family:Prata,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.1;letter-spacing:-.01em;margin:10px 0 10px}
 .post .body{font-size:17px;line-height:1.7;color:#2b332f}
 .post .body p,.post .body ul,.post .body table{margin:0 0 18px}
-.post .body h2{font-family:Fraunces,serif;font-size:26px;text-align:left;margin:34px 0 12px;line-height:1.2}
+.post .body h2{font-family:Prata,serif;font-size:26px;text-align:left;margin:34px 0 12px;line-height:1.2}
 .post .body h3{font-size:18px;margin:24px 0 8px}
 .post .body ul{padding-left:22px}
 .post .body li{margin-bottom:6px}
@@ -1064,11 +1064,11 @@ body.co-lock{overflow:hidden}
 .inline-prod{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 18px;text-decoration:none}
 .inline-prod .thumb{width:96px;height:96px;flex:none;display:flex;align-items:center;justify-content:center}
 .inline-prod .thumb svg{height:100%;width:auto}
-.inline-prod b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:18px}
+.inline-prod b{display:block;font-family:Prata,serif;font-weight:500;font-size:18px}
 .inline-prod span{font-size:14px;color:var(--muted)}
 .inline-prod em{font-style:normal;font-weight:700;color:var(--green);font-size:14px}
 .cta-box{background:var(--green);color:#fff;border-radius:18px;padding:22px;margin:26px 0}
-.cta-box b{font-family:Fraunces,serif;font-size:22px;display:block;margin-bottom:6px}
+.cta-box b{font-family:Prata,serif;font-size:22px;display:block;margin-bottom:6px}
 .cta-box a{display:inline-block;margin-top:12px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;padding:10px 16px;border-radius:10px}
 @media (max-width:760px){
   .posts{grid-template-columns:1fr}
@@ -1411,7 +1411,7 @@ function galleryHtml(p) {
   return g.replace(/<\/div>$/, `<div class="views cms-views" role="group" aria-label="Photos">${first ? view(first, "Photo 1").replace('class="view"', 'class="view on"') : ""}${extra}</div></div>`);
 }
 function galleryHtmlBase(p) {
-  return petGal(p, `<div class="gal-col"><div class="gallery ${p.cat}${p.photoMug ? " ph" : ""}" role="img" aria-label="${esc(p.name)} mock-up">${SALE.on ? `<span class="fx-badge big">−${SALE.pct}%</span>` : ""}${p.photoMug ? `<img id="pimg" class="photo" src="/images/mugs/${p.slug}-${p.view}.webp" alt="${esc(p.name)}" width="620" height="620"><div id="m3d" class="m3d" hidden data-wrap="/images/mugs/${p.slug}-wrap.webp" data-start="${p.view === "a" ? "3.1416" : "0"}"><span class="m3d-side" aria-live="polite"></span><span class="m3d-note">Illustration only · sides shown for a right-hand hold</span></div>` : p.real ? `<img id="pimg" class="photo" data-base="/images/cases/${p.folder}/" src="${p.imgFor(p.defaultModel)}" alt="${esc(p.name)}" width="600" height="800">` : (p.galleryArt || p.art)}${p.code ? `<canvas id="pcanvas" class="photo" width="1200" height="1600" hidden data-art="/images/cases/designs/${p.slug.replace(/-glass-phone-case$/, "")}-art.webp?v=8"></canvas>` : ""}</div>${p.shownOn ? `<p class="shown-on" id="shown-on">Shown on an ${p.shownOn}. Made to fit the phone you choose.</p>` : ""}${p.photoMug ? `<div class="views" role="group" aria-label="Mug views"><button type="button" class="view on" data-src="/images/mugs/${p.slug}-${p.view}.webp"><img src="/images/mugs/${p.slug}-${p.view}.webp" alt="" loading="lazy"><span>${p.view === "a" ? "Handle left" : "Handle right"}</span></button><button type="button" class="view" data-src="/images/mugs/${p.slug}-${p.alt}.webp"><img src="/images/mugs/${p.slug}-${p.alt}.webp" alt="" loading="lazy"><span>${p.alt === "a" ? "Handle left" : "Handle right"}</span></button>${p.noExtras ? "" : `<button type="button" class="view v360" data-spin="1" aria-label="3D preview of the design"><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="26" rx="19" ry="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 17l7 3-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="DM Sans,sans-serif">3D</text></svg><span>3D preview</span></button>`}</div>${p.noExtras ? "" : `<figure class="flat-wrap"><img src="/images/mugs/${p.slug}-flat.webp" alt="Full wrap design for the ${esc(p.name)}" loading="lazy"><figcaption>The full design, as it wraps around the mug. The NevervoidStore watermark is only on this online preview, not on your mug.</figcaption></figure>`}` : ""}</div>`);
+  return petGal(p, `<div class="gal-col"><div class="gallery ${p.cat}${p.photoMug ? " ph" : ""}" role="img" aria-label="${esc(p.name)} mock-up">${SALE.on ? `<span class="fx-badge big">−${SALE.pct}%</span>` : ""}${p.photoMug ? `<img id="pimg" class="photo" src="/images/mugs/${p.slug}-${p.view}.webp" alt="${esc(p.name)}" width="620" height="620"><div id="m3d" class="m3d" hidden data-wrap="/images/mugs/${p.slug}-wrap.webp" data-start="${p.view === "a" ? "3.1416" : "0"}"><span class="m3d-side" aria-live="polite"></span><span class="m3d-note">Illustration only · sides shown for a right-hand hold</span></div>` : p.real ? `<img id="pimg" class="photo" data-base="/images/cases/${p.folder}/" src="${p.imgFor(p.defaultModel)}" alt="${esc(p.name)}" width="600" height="800">` : (p.galleryArt || p.art)}${p.code ? `<canvas id="pcanvas" class="photo" width="1200" height="1600" hidden data-art="/images/cases/designs/${p.slug.replace(/-glass-phone-case$/, "")}-art.webp?v=8"></canvas>` : ""}</div>${p.shownOn ? `<p class="shown-on" id="shown-on">Shown on an ${p.shownOn}. Made to fit the phone you choose.</p>` : ""}${p.photoMug ? `<div class="views" role="group" aria-label="Mug views"><button type="button" class="view on" data-src="/images/mugs/${p.slug}-${p.view}.webp"><img src="/images/mugs/${p.slug}-${p.view}.webp" alt="" loading="lazy"><span>${p.view === "a" ? "Handle left" : "Handle right"}</span></button><button type="button" class="view" data-src="/images/mugs/${p.slug}-${p.alt}.webp"><img src="/images/mugs/${p.slug}-${p.alt}.webp" alt="" loading="lazy"><span>${p.alt === "a" ? "Handle left" : "Handle right"}</span></button>${p.noExtras ? "" : `<button type="button" class="view v360" data-spin="1" aria-label="3D preview of the design"><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="26" rx="19" ry="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 17l7 3-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Josefin Sans,sans-serif">3D</text></svg><span>3D preview</span></button>`}</div>${p.noExtras ? "" : `<figure class="flat-wrap"><img src="/images/mugs/${p.slug}-flat.webp" alt="Full wrap design for the ${esc(p.name)}" loading="lazy"><figcaption>The full design, as it wraps around the mug. The NevervoidStore watermark is only on this online preview, not on your mug.</figcaption></figure>`}` : ""}</div>`);
 }
 function petGal(p, html) { const h = petHost(p); return h ? html.replace(/<\/div>$/, h + "</div>") : html; }
 
@@ -1841,7 +1841,7 @@ fs.writeFileSync(path.join(OUT,"robots.txt"), `User-agent: *\nAllow: /\nDisallow
 const urls = [BASE+"/", BASE+"/custom-mug/", BASE+"/"+FAMILY_PATH+"/", BASE+"/"+WISH_PATH+"/", ...Object.values(WISH_OCC).map(x => `${BASE}/${WISH_PATH}/${x.seo.slug}/`), BASE+"/team/", BASE+"/cases/", BASE+"/initials/", ...INITIALS().map(p => `${BASE}/initials/${p.letter.toLowerCase()}/`), BASE+"/corporate.html", BASE+"/blog/index.html", BASE+"/wall-art/", ...PAGES.map(pg=>`${BASE}/policies/${pg.slug}.html`), ...POSTS.map(p=>`${BASE}/blog/${p.slug}.html`), ...PRODUCTS.map(p=>`${BASE}/products/${p.slug}.html`), ...CMS_PAGES.map(pg=>`${BASE}/${pg.slug}/`)];
 fs.writeFileSync(path.join(OUT,"sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT,"404.html"), `${head({title:"Page not found | Nevervoid Store", desc:"This page doesn't exist. Browse our Christmas mugs, pet mugs and phone cases.", url:BASE+"/404.html", image:BASE+"/images/og-home.jpg", root:"/"})}
-<body>${header("/","")}<main class="wrap" style="text-align:center;padding:80px 20px"><h1 style="font-family:Fraunces,serif;font-size:40px">This page wandered off</h1><p style="color:var(--muted);margin:10px 0 24px">Let's get you back to the mugs.</p><a class="buy" style="display:inline-block;padding:12px 22px" href="/index.html">Browse all products</a></main><script>
+<body>${header("/","")}<main class="wrap" style="text-align:center;padding:80px 20px"><h1 style="font-family:Prata,serif;font-size:40px">This page wandered off</h1><p style="color:var(--muted);margin:10px 0 24px">Let's get you back to the mugs.</p><a class="buy" style="display:inline-block;padding:12px 22px" href="/index.html">Browse all products</a></main><script>
 // Old links (from the earlier Shopify store, Google, ads or shares) go to the closest page instead of a dead end
 (function () {
   var p = location.pathname.toLowerCase().replace(/\\/+$/, ""), go = null;
