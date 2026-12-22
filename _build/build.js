@@ -1506,7 +1506,7 @@ ${footer("../")}`;
 
 function indexPage() {
   const title = "Christmas Mugs, Pet Mugs & Phone Cases | NevervoidStore Bengaluru";
-  const desc = (SALE.on ? SALE.label + ": " + SALE.pct + "% off. " : "") + "Made-to-order Christmas mugs, pet mugs, custom pet portrait gifts and phone cases. Delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi. Order by 14 December for Christmas.";
+  const desc = (SALE.on ? SALE.label + ": " + SALE.pct + "% off. " : "") + "Made-to-order Christmas mugs, pet mugs, custom pet portrait gifts and phone cases. Delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi. Made to order, delivery timelines shown at checkout.";
   const jsonld = [
     Object.assign({"@context":"https://schema.org"}, org),
     {"@context":"https://schema.org","@type":"WebSite","name":"Nevervoid Store","url":BASE+"/"},
@@ -1582,7 +1582,7 @@ ${(() => {
 
   <div class="wrap">
     ${SHOW_XMAS ? `<section class="hp-sec" aria-labelledby="hp-xm"><div class="hp-xm">
-      <div class="hp-xtx"><div class="hp-kick">Christmas 2026</div><h2 id="hp-xm">The Christmas collection</h2><p>Festive mugs and glass cases for everyone on your list. Order by ${ADMIN.cutLong} for Christmas delivery.</p><a class="hp-btn" href="index.html#christmas">Shop Christmas collection</a></div>
+      <div class="hp-xtx"><div class="hp-kick">Christmas 2026</div><h2 id="hp-xm">The Christmas collection</h2><p>Festive mugs and glass cases for everyone on your list. Made to order. Delivery timelines shown at checkout.</p><a class="hp-btn" href="index.html#christmas">Shop Christmas collection</a></div>
       <div class="hp-xim"><img src="/images/products/not-guilty-just-festive-mug.jpg" alt="Not Guilty, Just Festive mug" width="1000" height="1000" loading="lazy"><img src="/images/products/golden-reindeer-glass-phone-case.jpg" alt="Golden Reindeer glass phone case" width="1000" height="1000" loading="lazy"></div>
     </div></section>` : ""}
 

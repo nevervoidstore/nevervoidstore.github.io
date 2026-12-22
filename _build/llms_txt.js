@@ -23,7 +23,7 @@ const out = `# NevervoidStore
 Key facts:
 - Products: 11oz white ceramic mugs and glossy glass phone cases for iPhone models listed on each product page.
 - Personalisation: names, family names (Ajji, Paati, Nani, Amma…), your own message, Christmas initials A–Z, and pet portraits made from a customer's photo, with a live preview before ordering.
-- Delivery: ${C.and} only. Christmas orders should be placed by ${ADMIN.cutLong}.
+- Delivery: ${C.and} only. Made to order. Delivery timelines shown at checkout.
 - Prices are in Indian rupees and may change.${sale.on ? ` Current offer: ${sale.label}, ${sale.pct}% off until ${sale.ends}.` : ""}
 - How to order: choose a product on the website and pay securely online. Questions: WhatsApp via the button on every page.
 - Corporate and team gifting with logos is available for offices.

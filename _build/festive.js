@@ -10,7 +10,7 @@
   bar.className = "fx-bar";
   var corp = /corporate\.html$/.test(location.pathname);
   bar.innerHTML = corp
-    ? "🎄 Christmas gifting season · confirm bulk orders by <b>1 December</b>" + '<a href="#quote">Get a quote →</a>'
+    ? "🎁 Corporate &amp; bulk orders · made to order, delivery timelines confirmed with your quote" + '<a href="#quote">Get a quote →</a>'
     : "🎄 " + S.label + " · <b>" + S.pct + "% off</b> all mugs &amp; cases" +
     '<span class="fx-days">' + (days <= 1 ? "Last day!" : days + " days left") + "</span>" +
     '<a href="' + home + '">Shop now →</a>';

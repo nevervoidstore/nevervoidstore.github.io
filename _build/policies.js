@@ -54,7 +54,7 @@ const PAGES = [
 <tr><td>Delivery to our cities</td><td>Usually 4–9 days from your order</td></tr>
 <tr><td>Custom pet portraits</td><td>Printing starts after you approve your preview</td></tr>
 </tbody></table>
-<p>For delivery before Christmas, order by <strong>14 December</strong>.</p>
+<p>Made to order. Delivery timelines shown at checkout.</p>
 <h2>Shipping charges</h2>
 <p>Any shipping charge is shown and confirmed with you before you pay. You will never be charged anything you haven't seen.</p>
 <h2>Tracking</h2>
