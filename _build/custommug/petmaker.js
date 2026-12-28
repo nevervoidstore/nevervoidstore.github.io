@@ -98,20 +98,32 @@
     if (!/^image\//.test(f.type) && !/\.(heic|heif)$/i.test(f.name)) { alert("Please choose a photo (JPG or PNG)."); return; }
     loading(true);
     var url = URL.createObjectURL(f), im = new Image();
-    im.onload = function () {
+    im.onload = function () { URL.revokeObjectURL(url); useImage(im); };
+    im.onerror = function () { loading(false); URL.revokeObjectURL(url); alert("Sorry, that photo couldn't be opened. Please try a JPG or PNG."); };
+    im.src = url; file.value = "";
+  });
+  function useImage(im) {
+    {
       // keep up to 2400 px on the long side: plenty for print, light enough for phones
       var k = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
       c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
-      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
       S.img = c; S.w = im.naturalWidth; S.h = im.naturalHeight; S.zoom = 1; S.ox = 0; S.oy = 0;
       S.ref = "PET-" + Math.random().toString(36).slice(2, 6).toUpperCase();
       up.hidden = true; gup.hidden = true; ctrls.hidden = false; root.classList.remove("pm-need");
       if (gallery) gallery.classList.add("pm-on");
       drawCtrls(); S.pending = true; schedule(); track("CustomizeProduct", { content_name: "pet_" + KIND });
-    };
-    im.onerror = function () { loading(false); URL.revokeObjectURL(url); alert("Sorry, that photo couldn't be opened. Please try a JPG or PNG."); };
-    im.src = url; file.value = "";
-  });
+    }
+  }
+  // a photo chosen on the homepage "Start with your photo" panel (kept in this browser tab only, never uploaded)
+  (function () {
+    var d = null; try { d = sessionStorage.getItem("nv_hub_photo"); sessionStorage.removeItem("nv_hub_photo"); } catch (e) {}
+    if (!d || d.indexOf("data:image/") !== 0) return;
+    loading(true); var im = new Image();
+    im.onload = function () { useImage(im); if (gallery && gallery.scrollIntoView) gallery.scrollIntoView({ block: "start" }); };
+    im.onerror = function () { loading(false); };
+    im.src = d;
+  })();
 
   // ---- drawing ----
   function cover(ctx, x, y, w, h) {   // the pet photo, cover-fit into the box, with zoom and drag offset

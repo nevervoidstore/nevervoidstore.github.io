@@ -222,6 +222,7 @@ function footer(root) {
 <script defer src="${root}assets/report.js"></script>
 <script defer src="${root}assets/search.js"></script>
 <script defer src="${root}assets/guide.js"></script>
+<script defer src="${root}assets/motion.js"></script>
 </body>
 </html>`;
 }
@@ -344,7 +345,7 @@ ${header(root,"shop")}
       ${priceHtml(cur,"pprice")}${SALE.on ? `<div class="save">You save ${rupee(cur.price - salePrice(cur))} · ${SALE.label} ends 25 Dec</div>` : ""}
     </div>
     <div class="gal-col ini-gal">
-      <div class="gallery christmas ph" role="img" aria-label="${esc(p.name)} photo">${SALE.on ? `<span class="fx-badge big">−${SALE.pct}%</span>` : ""}<img id="pimg" class="photo" src="/images/mugs/${p.slug}-${p.view}.webp" alt="${esc(p.name)}" width="620" height="620"><div id="m3d" class="m3d" hidden data-wrap="/images/mugs/${p.slug}-wrap.webp" data-start="${p.view === "a" ? "3.1416" : "0"}"><span class="m3d-side" aria-live="polite"></span><span class="m3d-note">Illustration only · sides shown for a right-hand hold</span></div></div>
+      <div class="gallery christmas ph" role="img" aria-label="${esc(p.name)} photo">${SALE.on ? `<span class="fx-badge big">−${SALE.pct}%</span>` : ""}<img id="pimg" class="photo" src="/images/mugs/${p.slug}-${p.view}.webp" alt="${esc(p.name)}" width="620" height="620"><div id="m3d" class="m3d" hidden data-wrap="/images/mugs/${p.slug}-wrap.webp" data-start="${p.view === "a" ? "3.1416" : "0"}"><span class="m3d-side" aria-live="polite"></span><span class="m3d-hint" aria-hidden="true">⟵ Drag to spin ⟶</span><span class="m3d-note">Illustration only · sides shown for a right-hand hold</span></div></div>
       <div class="views" role="group" aria-label="Mug views"><button type="button" class="view on" data-src="/images/mugs/${p.slug}-${p.view}.webp"><img src="/images/mugs/${p.slug}-${p.view}.webp" alt="" loading="lazy"><span>Handle right</span></button><button type="button" class="view" data-src="/images/mugs/${p.slug}-${p.alt}.webp"><img src="/images/mugs/${p.slug}-${p.alt}.webp" alt="" loading="lazy"><span>Handle left</span></button><button type="button" class="view v360" data-spin="1" aria-label="3D preview of the design"><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="26" rx="19" ry="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 17l7 3-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Josefin Sans,sans-serif">3D</text></svg><span>3D preview</span></button></div>
       <div class="ini-pick">
         <div class="pick-head"><b>Choose a letter</b><span id="ini-chosen">Showing ${cur.letter}</span></div>
@@ -1000,6 +1001,11 @@ body.co-lock{overflow:hidden}
 .m3d canvas{width:100%!important;height:100%!important;display:block}
 .m3d-side{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:13px;font-weight:600;padding:6px 14px;border-radius:99px;white-space:nowrap;pointer-events:none}
 .m3d-side:empty{display:none}
+.m3d-hint{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:rgba(20,20,20,.72);color:#fff;font-size:13px;font-weight:600;letter-spacing:.02em;padding:7px 14px;border-radius:99px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
+.m3d.ready .m3d-hint{opacity:1;animation:m3dnudge 2.4s ease-in-out 3}
+.m3d.touched .m3d-hint{opacity:0;animation:none}
+@keyframes m3dnudge{0%,100%{transform:translateX(-50%)}30%{transform:translateX(calc(-50% - 8px))}60%{transform:translateX(calc(-50% + 8px))}}
+@media (prefers-reduced-motion:reduce){.m3d.ready .m3d-hint{animation:none}}
 .m3d-note{position:absolute;left:8px;right:8px;bottom:10px;text-align:center;color:var(--muted);font-size:12px;line-height:1.3;pointer-events:none}
 @media (max-width:520px){.m3d-note{font-size:11px;bottom:8px}}
 @media (max-width:520px){.views{gap:6px}.views .view{gap:6px;padding:5px 6px;font-size:12px}.views .view img,.views .view svg{width:40px;height:40px}}
@@ -1353,7 +1359,13 @@ const CONFIG = {
     if ((n.hardwareConcurrency || 4) < 4) ok = false;
     if (n.deviceMemory && n.deviceMemory < 4) ok = false;
     if (cn.saveData || /(^|-)(2g|3g)$/.test(cn.effectiveType || "")) ok = false;
-    if (!ok) b.remove();
+    if (!ok) { b.remove(); return; }
+    // capable devices open straight into the draggable 3D mug once the gallery is on screen; photos stay one tap away
+    const box = document.getElementById("m3d"); if (!box || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect();
+      const go = () => { if (!document.querySelector(".views .view.on:not(.v360)") || document.querySelector(".views .view.on") !== document.querySelector(".views .view")) return; b.click(); };
+      ("requestIdleCallback" in window) ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 600); }, { rootMargin: "100px" });
+    io.observe(box.parentElement);
   })();
   document.querySelectorAll(".views .view").forEach(v => v.addEventListener("click", async () => {
     const img = document.getElementById("pimg"), box = document.getElementById("m3d");
@@ -1411,7 +1423,7 @@ function galleryHtml(p) {
   return g.replace(/<\/div>$/, `<div class="views cms-views" role="group" aria-label="Photos">${first ? view(first, "Photo 1").replace('class="view"', 'class="view on"') : ""}${extra}</div></div>`);
 }
 function galleryHtmlBase(p) {
-  return petGal(p, `<div class="gal-col"><div class="gallery ${p.cat}${p.photoMug ? " ph" : ""}" role="img" aria-label="${esc(p.name)} mock-up">${SALE.on ? `<span class="fx-badge big">−${SALE.pct}%</span>` : ""}${p.photoMug ? `<img id="pimg" class="photo" src="/images/mugs/${p.slug}-${p.view}.webp" alt="${esc(p.name)}" width="620" height="620"><div id="m3d" class="m3d" hidden data-wrap="/images/mugs/${p.slug}-wrap.webp" data-start="${p.view === "a" ? "3.1416" : "0"}"><span class="m3d-side" aria-live="polite"></span><span class="m3d-note">Illustration only · sides shown for a right-hand hold</span></div>` : p.real ? `<img id="pimg" class="photo" data-base="/images/cases/${p.folder}/" src="${p.imgFor(p.defaultModel)}" alt="${esc(p.name)}" width="600" height="800">` : (p.galleryArt || p.art)}${p.code ? `<canvas id="pcanvas" class="photo" width="1200" height="1600" hidden data-art="/images/cases/designs/${p.slug.replace(/-glass-phone-case$/, "")}-art.webp?v=8"></canvas>` : ""}</div>${p.shownOn ? `<p class="shown-on" id="shown-on">Shown on an ${p.shownOn}. Made to fit the phone you choose.</p>` : ""}${p.photoMug ? `<div class="views" role="group" aria-label="Mug views"><button type="button" class="view on" data-src="/images/mugs/${p.slug}-${p.view}.webp"><img src="/images/mugs/${p.slug}-${p.view}.webp" alt="" loading="lazy"><span>${p.view === "a" ? "Handle left" : "Handle right"}</span></button><button type="button" class="view" data-src="/images/mugs/${p.slug}-${p.alt}.webp"><img src="/images/mugs/${p.slug}-${p.alt}.webp" alt="" loading="lazy"><span>${p.alt === "a" ? "Handle left" : "Handle right"}</span></button>${p.noExtras ? "" : `<button type="button" class="view v360" data-spin="1" aria-label="3D preview of the design"><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="26" rx="19" ry="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 17l7 3-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Josefin Sans,sans-serif">3D</text></svg><span>3D preview</span></button>`}</div>${p.noExtras ? "" : `<figure class="flat-wrap"><img src="/images/mugs/${p.slug}-flat.webp" alt="Full wrap design for the ${esc(p.name)}" loading="lazy"><figcaption>The full design, as it wraps around the mug. The NevervoidStore watermark is only on this online preview, not on your mug.</figcaption></figure>`}` : ""}</div>`);
+  return petGal(p, `<div class="gal-col"><div class="gallery ${p.cat}${p.photoMug ? " ph" : ""}" role="img" aria-label="${esc(p.name)} mock-up">${SALE.on ? `<span class="fx-badge big">−${SALE.pct}%</span>` : ""}${p.photoMug ? `<img id="pimg" class="photo" src="/images/mugs/${p.slug}-${p.view}.webp" alt="${esc(p.name)}" width="620" height="620"><div id="m3d" class="m3d" hidden data-wrap="/images/mugs/${p.slug}-wrap.webp" data-start="${p.view === "a" ? "3.1416" : "0"}"><span class="m3d-side" aria-live="polite"></span><span class="m3d-hint" aria-hidden="true">⟵ Drag to spin ⟶</span><span class="m3d-note">Illustration only · sides shown for a right-hand hold</span></div>` : p.real ? `<img id="pimg" class="photo" data-base="/images/cases/${p.folder}/" src="${p.imgFor(p.defaultModel)}" alt="${esc(p.name)}" width="600" height="800">` : (p.galleryArt || p.art)}${p.code ? `<canvas id="pcanvas" class="photo" width="1200" height="1600" hidden data-art="/images/cases/designs/${p.slug.replace(/-glass-phone-case$/, "")}-art.webp?v=8"></canvas>` : ""}</div>${p.shownOn ? `<p class="shown-on" id="shown-on">Shown on an ${p.shownOn}. Made to fit the phone you choose.</p>` : ""}${p.photoMug ? `<div class="views" role="group" aria-label="Mug views"><button type="button" class="view on" data-src="/images/mugs/${p.slug}-${p.view}.webp"><img src="/images/mugs/${p.slug}-${p.view}.webp" alt="" loading="lazy"><span>${p.view === "a" ? "Handle left" : "Handle right"}</span></button><button type="button" class="view" data-src="/images/mugs/${p.slug}-${p.alt}.webp"><img src="/images/mugs/${p.slug}-${p.alt}.webp" alt="" loading="lazy"><span>${p.alt === "a" ? "Handle left" : "Handle right"}</span></button>${p.noExtras ? "" : `<button type="button" class="view v360" data-spin="1" aria-label="3D preview of the design"><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="26" rx="19" ry="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 17l7 3-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Josefin Sans,sans-serif">3D</text></svg><span>3D preview</span></button>`}</div>${p.noExtras ? "" : `<figure class="flat-wrap"><img src="/images/mugs/${p.slug}-flat.webp" alt="Full wrap design for the ${esc(p.name)}" loading="lazy"><figcaption>The full design, as it wraps around the mug. The NevervoidStore watermark is only on this online preview, not on your mug.</figcaption></figure>`}` : ""}</div>`);
 }
 function petGal(p, html) { const h = petHost(p); return h ? html.replace(/<\/div>$/, h + "</div>") : html; }
 
@@ -1545,6 +1557,28 @@ ${(() => {
         <a href="${WISH_PATH}/"><img src="/images/send-a-wish.jpg" alt="Mug with your own wish" width="620" height="620"><span>Your wish</span></a>
       </div>
     </section>
+
+    <div class="nv-tick" aria-hidden="true"><div>${[1,2].map(()=>`<span>✦ Made to order</span><span>✦ See it before you buy</span><span>✦ Your photo, your words</span><span>✦ Delivered in 4–9 days</span><span>✦ ${ADMIN.cities.and}</span><span>✦ Secure payments by Razorpay</span>`).join("")}</div></div>
+
+    <section class="hp-sec hub" id="hub" aria-labelledby="hub-h">
+      <div class="hub-tx">
+        <div class="hp-kick">Start with a photo</div>
+        <h2 id="hub-h">See your photo on it <em>right now</em></h2>
+        <p>Pick a favourite photo of your pet, your people or a place you love. It shows up on the mug or case straight away, and stays on your phone while you decide.</p>
+        <div class="hub-tabs" role="group" aria-label="Choose a product"><button type="button" class="hub-tab on" data-k="mug" aria-pressed="true">☕ Mug</button><button type="button" class="hub-tab" data-k="case" aria-pressed="false">📱 Phone case</button></div>
+        <input type="file" id="hub-file" accept="image/*" hidden>
+        <div class="hub-acts"><button type="button" class="hp-btn hub-pick">Choose a photo</button><a class="hp-lnk hub-go" href="/products/custom-pet-portrait-mug.html">See pet mug options →</a></div>
+        <p class="hub-fine">Your photo isn't uploaded. Name, style and colours come on the next step.</p>
+      </div>
+      <div class="hub-stage">
+        <div class="hub-3d" data-wrap="/images/mugs/custom-pet-portrait-mug-wrap.webp"><span class="m3d-hint" aria-hidden="true">⟵ Drag to spin ⟶</span></div>
+        <div class="hub-flat" role="img" aria-label="Mug preview"></div>
+        <div class="hub-case" role="img" aria-label="Phone case preview"><i class="hub-cam"></i></div>
+        <button type="button" class="hub-again">Change photo</button>
+        <span class="hub-spin" aria-hidden="true"></span>
+      </div>
+    </section>
+    <script defer src="/assets/photohub.js"></script>
 
     <section class="hp-sec hp-first" aria-labelledby="hp-cat">
       <div class="hp-h"><h2 id="hp-cat">Shop by category</h2></div>
@@ -1795,6 +1829,8 @@ fs.copyFileSync(path.join(SRC,"custommug","familymug.js"), path.join(OUT,"assets
 fs.mkdirSync(path.join(OUT,FAMILY_PATH),{recursive:true}); fs.writeFileSync(path.join(OUT,FAMILY_PATH,"index.html"), familyPage());
 fs.copyFileSync(path.join(SRC,"custommug","mugcolor.js"), path.join(OUT,"assets","mugcolor.js"));
 fs.copyFileSync(path.join(SRC,"custommug","petmaker.js"), path.join(OUT,"assets","petmaker.js"));
+fs.copyFileSync(path.join(SRC,"custommug","photohub.js"), path.join(OUT,"assets","photohub.js"));
+fs.copyFileSync(path.join(SRC,"motion.js"), path.join(OUT,"assets","motion.js"));
 fs.copyFileSync(path.join(SRC,"custommug","wish.js"), path.join(OUT,"assets","wish.js"));
 fs.copyFileSync(path.join(SRC,"custommug","swipe.js"), path.join(OUT,"assets","swipe.js"));
 fs.mkdirSync(path.join(OUT,"assets","wish"),{recursive:true}); fs.readdirSync(path.join(SRC,"wish")).forEach(f => fs.copyFileSync(path.join(SRC,"wish",f), path.join(OUT,"assets","wish",f)));
