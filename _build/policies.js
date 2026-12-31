@@ -160,11 +160,11 @@ ${CONTACT.grievanceOfficer ? `<h2>Grievance officer</h2><p>If you're not satisfi
 },
 {
   slug: "about", title: "About NevervoidStore", nav: "About us",
-  desc: "NevervoidStore makes Christmas mugs, pet mugs, custom pet portraits and phone cases to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.",
+  desc: "NevervoidStore makes personalised mugs, pet mugs, custom pet portraits and phone cases to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.",
   body: () => `
 <p class="lead">NevervoidStore is a brand by <a href="${CONTACT.photographySite}" rel="noopener"><strong>Nevervoid Photography</strong></a>, founded by <strong>Antony Pratap</strong>${CONTACT.linkedin ? ` <a class="li-inline" href="${CONTACT.linkedin}" rel="noopener" aria-label="Antony Pratap on LinkedIn">${LI_ICON}</a>` : ""}. It's a small, independent gift store from Bengaluru making mugs and phone cases people actually keep.</p>
 <h2>What we make</h2>
-<p>We design Christmas mugs, pet mugs, custom pet portraits and printed phone cases for iPhone, Samsung and OnePlus. Nothing sits in a warehouse. Each piece is made fresh when you order, then packed and delivered to you in Bengaluru, Chennai, Mumbai, Hyderabad or Kochi.</p>
+<p>We design personalised mugs, pet mugs, custom pet portraits and printed phone cases for iPhone, Samsung and OnePlus. Nothing sits in a warehouse. Each piece is made fresh when you order, then packed and delivered to you in Bengaluru, Chennai, Mumbai, Hyderabad or Kochi.</p>
 <h2>How we work</h2>
 <ul>
 <li><strong>You see it before you pay:</strong> we confirm every order's details with you first.</li>

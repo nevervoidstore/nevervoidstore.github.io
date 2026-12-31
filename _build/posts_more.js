@@ -862,5 +862,165 @@ module.exports = [
 <p>Both are made to order. You see the design before you buy, and it reaches Bengaluru, Chennai, Mumbai, Hyderabad or Kochi in 4 to 9 days. Choose the one that fits their day, then spend your time on the words or the photo. That's the part they'll remember.</p>
 `
 }
+,{
+  slug: "welcome-kit-for-new-employees-india",
+  coverImg: "/images/cover-welcome-kit-for-new-employees-india.jpg",
+  title: "Welcome Kit for New Employees in India: What to Include at Every Budget",
+  desc: "A practical guide to employee welcome kits (joining kits, onboarding kits, new joinee kits) for Indian companies and startups: what to put in, budgets per person, when to order and how to make it feel personal.",
+  date: "2026-12-30",
+  excerpt: "Most welcome kits end up in a drawer. Here's how to put together one that people actually use, whether you're hiring two people this month or two hundred.",
+  body: `
+<p>Every HR team knows the routine. Someone accepts the offer, a laptop gets ordered, an email account gets set up. Then, a day or two before they join, somebody asks: "Are we doing a welcome kit?"</p>
+<p>The kit is the first physical thing a new person gets from your company. It arrives before they know where the pantry is or whose name goes with which face. Done well, it says "we were expecting you". Done in a hurry, it says "here is a pen".</p>
+<p>A quick note on words: welcome kit, joining kit, onboarding kit and new joinee kit all mean the same thing in India. Use whichever your team already says.</p>
+
+<h2>The one rule: give things they'll use this week</h2>
+<p>Look at what's on the desks of people who joined a year ago. The branded keychain is gone. The diary has four pages filled. What's still there is the stuff they use every day: the mug, the bottle, the laptop sleeve.</p>
+<p>So before you add anything to the kit, ask one question: will they use this in their first week? If the answer is "maybe", leave it out and spend the money on making one item better.</p>
+
+<h2>What to put in it</h2>
+<ul>
+<li><strong>A mug with their name on it.</strong> This does more work than anything else in the box. They'll use it daily, it sits on the desk where colleagues see it, and their name on it tells them they were planned for. It also solves the oldest office problem: whose mug is this?</li>
+<li><strong>A water bottle.</strong> Useful and visible, especially in offices with long meeting days.</li>
+<li><strong>A handwritten note from their manager.</strong> Three lines, signed. It costs nothing and it's the item people keep longest.</li>
+<li><strong>A notebook and pen,</strong> if your team actually writes things down. Many don't.</li>
+<li><strong>Something about your team:</strong> a printed card with who's who, the Wi-Fi password, where to get lunch, which chai stall the team swears by.</li>
+<li><strong>Something small to eat.</strong> Local snacks beat imported chocolate. A box of Mysore pak or banana chips says more about where you are than any brochure.</li>
+</ul>
+{{maker:welcome}}
+
+<h2>Budgets per person</h2>
+<p>Set a budget per head first, then build the kit around it. A rough guide:</p>
+<ul>
+<li><strong>Lean (under ₹1,000):</strong> a name mug, a handwritten note and a snack. For startups hiring every month, this covers what matters and is easy to repeat.</li>
+<li><strong>Standard (₹1,000 to ₹2,500):</strong> add a good bottle and a notebook, packed together in a simple box.</li>
+<li><strong>Generous (₹2,500 and up):</strong> add a laptop sleeve, a backpack or a desk plant. Spend the extra on quality, not more items.</li>
+</ul>
+<p>Whatever the budget, the personal pieces (the name on the mug, the note) matter more than the number of things in the box.</p>
+
+<h2>Make it personal without making it complicated</h2>
+<p>Personal doesn't mean a custom hamper per person. It means one or two details that are clearly about them:</p>
+<ul>
+<li>Their name on the mug, spelled the way they spell it. Check the offer letter, not the email signature.</li>
+<li>A line from the team under the name. "Welcome to the team" works. "Fuel for your first sprint" is better for an engineering team. Our list of <a href="/blog/what-to-write-on-a-new-joinee-mug.html">lines for a new joinee mug</a> has forty more.</li>
+<li>Your logo, so the kit still looks like it came from the company.</li>
+</ul>
+
+<h2>When to order</h2>
+<p>Order about 10 days before the joining date. That gives you time to check a preview, fix a spelling and still have the kit waiting on the desk on day one.</p>
+<p>Hiring in India has a rhythm, so plan the big batches early:</p>
+<ul>
+<li><strong>April:</strong> the new financial year brings fresh budgets and a wave of joiners.</li>
+<li><strong>June to August:</strong> campus hires and interns join in batches.</li>
+<li><strong>The rest of the year:</strong> steady lateral hiring, often a few people a month. This is where ordering with no minimum helps, because you only make what you need.</li>
+</ul>
+
+<h2>Remote and hybrid joiners</h2>
+<p>For people who won't be in the office on day one, ship the kit to their home. Collect the address with the offer paperwork so nobody has to ask twice. Aim for it to arrive a day before they start, so day one opens with something in their hands, not just a calendar invite.</p>
+
+<h2>A simple checklist</h2>
+<ul>
+<li>Name, spelled correctly, and the joining date</li>
+<li>Office or home delivery address</li>
+<li>Team line or message for the mug</li>
+<li>Manager's handwritten note</li>
+<li>Order placed 10 days before joining</li>
+<li>Preview checked and approved</li>
+</ul>
+<p>Get these six right and the rest of the kit is detail. The person opening the box won't remember the brand of the pen. They'll remember that their name was already on a mug when they walked in.</p>
+{{cta:corporate}}
+`
+},
+{
+  slug: "what-to-write-on-a-new-joinee-mug",
+  coverImg: "/images/cover-what-to-write-on-a-new-joinee-mug.jpg",
+  title: "What to Write on a New Joinee Mug: 40 Lines for Welcome Kits",
+  desc: "Forty lines to print on a welcome mug for new employees: warm, funny, team-specific and short enough to read at a glance. Plus how to place the name and logo so it looks good.",
+  date: "2026-12-30",
+  excerpt: "The name goes on top. The hard part is the line underneath. Here are forty that work, sorted by the kind of team you are.",
+  body: `
+<p>A welcome mug has room for three things: your logo, their name and one short line. The logo and name are easy. The line is where most mugs go generic, with something like "Welcome aboard!" in a font nobody chose.</p>
+<p>A good line is short (under six words reads at a glance), sounds like your team and still makes sense in a year. Here are forty, grouped so you can pick by the kind of team you are.</p>
+
+<h2>Warm and simple</h2>
+<ul>
+<li>Welcome to the team</li>
+<li>Glad you're here</li>
+<li>We saved you a seat</li>
+<li>Officially one of us</li>
+<li>Day one of many</li>
+<li>Good things start here</li>
+<li>Happy you said yes</li>
+<li>The team just got better</li>
+</ul>
+
+<h2>For tea and coffee people</h2>
+<ul>
+<li>Coffee first, onboarding second</li>
+<li>Chai, then changing the world</li>
+<li>Refill as needed</li>
+<li>Your first of many refills</li>
+<li>Powered by filter coffee</li>
+<li>Meetings go better with tea</li>
+<li>Strong coffee for strong ideas</li>
+<li>Cutting chai at 4, always</li>
+</ul>
+
+<h2>For engineering and product teams</h2>
+<ul>
+<li>Fuel for your first sprint</li>
+<li>Ready, set, ship</li>
+<li>Commit early, commit often</li>
+<li>It works on my mug</li>
+<li>Hello, world</li>
+<li>Your first deploy is on us</li>
+<li>Debugging since day one</li>
+<li>New repo, who dis</li>
+</ul>
+
+<h2>For sales, marketing and customer teams</h2>
+<ul>
+<li>Here to make things happen</li>
+<li>First call, best call</li>
+<li>Big targets, bigger mugs</li>
+<li>Great ideas need great coffee</li>
+<li>Customers will love you</li>
+<li>Brewing big plans</li>
+</ul>
+
+<h2>For startups</h2>
+<ul>
+<li>Employee number one of many</li>
+<li>Early, and that matters</li>
+<li>Building it together</li>
+<li>Day one energy, every day</li>
+<li>Small team, big plans</li>
+<li>You're part of the story now</li>
+</ul>
+
+<h2>For interns and campus joiners</h2>
+<ul>
+<li>First job, first mug</li>
+<li>Learning starts here</li>
+<li>From campus to company</li>
+<li>Ask everything, always</li>
+</ul>
+
+{{maker:welcome}}
+
+<h2>How to lay it out</h2>
+<p>Keep the order simple: logo at the top, name in the middle and biggest, the line underneath in a lighter style. Print the main side so it faces the person drinking when they hold the mug in their right hand, because that's the side they see every morning.</p>
+<ul>
+<li><strong>Use the name they use.</strong> If Venkataraman goes by Venky, ask which one they'd like. Then check the spelling twice.</li>
+<li><strong>Keep the logo small.</strong> A mug that is mostly logo feels like promotional stock. A mug that is mostly their name feels like a gift.</li>
+<li><strong>Skip the date.</strong> "Joined Jan 2027" ages fast. A line that's about them stays fresh.</li>
+<li><strong>Same line for a batch, own line when you can.</strong> For a big intake, one team line keeps it simple. For small teams, letting the manager pick a line per person makes it land.</li>
+</ul>
+
+<h2>Before you print</h2>
+<p>Always look at a preview. Names that look fine typed can wrap badly, and a logo that's sharp on screen can be blurry when printed. A preview catches both before you spend anything. You can try any of these lines with your logo and a name on our <a href="/new-employee-welcome-mugs/">welcome mug page</a>, and for a whole list of joiners, paste their names on the <a href="/team/">team page</a> and see every mug at once.</p>
+{{cta:corporate}}
+`
+}
 
 ];

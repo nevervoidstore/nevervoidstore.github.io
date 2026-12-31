@@ -20,7 +20,7 @@
   function mount3d() {
     if (!can3d || viewer || loadingViewer) return loadingViewer;
     loadingViewer = import("/assets/mug3d.js").then(function (m) {
-      viewer = m.mount(box, photo ? wrapFor(photo) : box.dataset.wrap, 0, null, { front: true, amp: 0.75 });
+      viewer = m.mount(box, photo ? wrapFor(photo) : box.dataset.wrap, 0, null, { front: true, amp: 0.75, dist: 1.3 });
       return viewer;
     }).catch(function () { can3d = false; root.classList.add("no3d"); });
     return loadingViewer;

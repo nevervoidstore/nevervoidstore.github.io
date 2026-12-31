@@ -87,7 +87,7 @@ PRODUCTS.forEach(p => {
   if (o.show === false && p.id !== "mug-custom" && p.id !== "case-custom") p.cmsHidden = true;
 });
 // pages made in the admin: nevervoidstore.com/<slug>/ (names already used by the site are not allowed)
-const CMS_RESERVED = new Set(["admin","assets","blog","cases","custom-mug","family-mug","images","initials","policies","products","send-a-wish","send-a-wish-custom-mug","team","wall-art","corporate","thank-you","index","404","p"]);
+const CMS_RESERVED = new Set(["new-employee-welcome-mugs","admin","assets","blog","cases","custom-mug","family-mug","images","initials","policies","products","send-a-wish","send-a-wish-custom-mug","team","wall-art","corporate","thank-you","index","404","p"]);
 const CMS_PAGES = CMS.C.pages.filter(x => x && /^[a-z0-9][a-z0-9-]*$/.test(x.slug || "") && !CMS_RESERVED.has(x.slug) && x.title && x.show !== false);
 const MASTER_MODELS = REAL[0].models;
 PRODUCTS.forEach(p => { if (p.type === "case" && !p.models) { p.models = MASTER_MODELS; p.imgFor = null; } });
@@ -196,6 +196,7 @@ function footer(root) {
     <a href="${root}products/custom-pet-portrait-mug.html">Custom pet portrait mug</a>
     <a href="${root}wall-art/">Wall art</a>
     <a href="${root}corporate.html">Corporate gifting</a>
+    <a href="${root}new-employee-welcome-mugs/">Welcome mugs for new joiners</a>
     <a href="${root}blog/index.html">Gift ideas &amp; blog</a>${CMS_PAGES.filter(x => x.footer).map(x => `
     <a href="${root}${x.slug}/">${esc(x.title)}</a>`).join("")}
   </div>
@@ -326,12 +327,12 @@ function initialsPage(letter) {
   const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(L => have[L]
     ? `<a class="lt ok${L === cur.letter ? " on" : ""}" href="/initials/${L.toLowerCase()}/" data-letter="${L}" aria-current="${L === cur.letter ? "true" : "false"}" aria-label="Letter ${L}">${L}</a>`
     : `<span class="lt soon" aria-label="Letter ${L}, coming soon" title="Coming soon">${L}</span>`).join("");
-  const desc = letter ? `A Christmas mug with a big festive letter ${cur.letter} in a Santa hat, printed on both sides. ${SALE.on ? rupee(salePrice(cur)) + " in the Christmas Sale. " : ""}Made to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.`
+  const desc = letter ? `A Christmas mug with a big festive letter ${cur.letter} in a Santa hat, printed on both sides. ${SALE.on ? rupee(salePrice(cur)) + " in the " + SALE.label + ". " : ""}Made to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.`
                       : "Christmas mugs with a big festive initial in a Santa hat, printed on both sides. Choose your letter and order. Made to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.";
   const title = letter ? `${cur.name} | Christmas Initial Mugs | Nevervoid Store` : "Christmas Initial Mugs A–Z | Personalised Letter Mugs | Nevervoid Store";
   const jsonld = [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shop","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"Christmas Initial Mugs","item":`${BASE}/initials/`}].concat(letter ? [{"@type":"ListItem","position":3,"name":cur.name,"item":url}] : [])}];
   const askUrl = `https://wa.me/${wa}?text=${encodeURIComponent("Hi Antony, I'd like the Christmas initial mug with the letter ")}`;
-  const shareText = L => `${have[L].name} · ${SALE.on ? rupee(salePrice(have[L])) + " in the Christmas Sale" : rupee(have[L].price)} at NevervoidStore`;
+  const shareText = L => `${have[L].name} · ${SALE.on ? rupee(salePrice(have[L])) + " in the " + SALE.label : rupee(have[L].price)} at NevervoidStore`;
   const p = cur;
   return `${head({title, desc, url, image:`${BASE}/images/share/${cur.slug}.jpg`, root, jsonld})}
 <body>
@@ -342,7 +343,7 @@ ${header(root,"shop")}
     <div class="ini-title">
       <div class="tags"><span class="tag">Christmas · Initial mug</span></div>
       <h1 id="ini-name">${esc(cur.name)}</h1>
-      ${priceHtml(cur,"pprice")}${SALE.on ? `<div class="save">You save ${rupee(cur.price - salePrice(cur))} · ${SALE.label} ends 25 Dec</div>` : ""}
+      ${priceHtml(cur,"pprice")}${SALE.on ? `<div class="save">You save ${rupee(cur.price - salePrice(cur))} · ${SALE.label}</div>` : ""}
     </div>
     <div class="gal-col ini-gal">
       <div class="gallery christmas ph" role="img" aria-label="${esc(p.name)} photo">${SALE.on ? `<span class="fx-badge big">−${SALE.pct}%</span>` : ""}<img id="pimg" class="photo" src="/images/mugs/${p.slug}-${p.view}.webp" alt="${esc(p.name)}" width="620" height="620"><div id="m3d" class="m3d" hidden data-wrap="/images/mugs/${p.slug}-wrap.webp" data-start="${p.view === "a" ? "3.1416" : "0"}"><span class="m3d-side" aria-live="polite"></span><span class="m3d-hint" aria-hidden="true">⟵ Drag to spin ⟶</span><span class="m3d-note">Illustration only · sides shown for a right-hand hold</span></div></div>
@@ -591,10 +592,104 @@ ${footer("../")}
 <script defer src="/assets/mugdesign.js"></script>
 <script defer src="/assets/team.js"></script>`;
 }
+
+// ---------- Welcome mugs for new joiners: /new-employee-welcome-mugs/ ----------
+const WELCOME_PATH = "new-employee-welcome-mugs";
+function welcomePage() {
+  const cp = PRODUCTS.find(p => p.id === "mug-custom"), url = `${BASE}/${WELCOME_PATH}/`, one = rupee(salePrice(cp));
+  const title = "Welcome Mugs for New Employees with Name & Logo | Joining Kit Mugs, No Minimum | NevervoidStore";
+  const desc = `Custom welcome mugs for new joiners with your company logo and their name, for welcome kits, joining kits and onboarding kits. No minimum order, preview before print, ${one} a mug, team pricing above 20.`;
+  const faq = [
+    ["Is this for welcome kits, joining kits or onboarding kits?", "All of them. Welcome kit, joining kit, onboarding kit and new joinee kit mean the same thing: a gift for someone's first days at work. A mug with their name and your logo works on its own or as the main piece in a larger kit."],
+    ["Is there a minimum order?", `No. You can order one mug for one new joiner. Hiring a few people a month? Order as they join. Each mug is ${one}.`],
+    ["Do you give a discount for bigger orders?", "Yes. For more than 20 mugs we offer team pricing: a small discount or a few mugs free. Tell us how many you need when you ask for a quote."],
+    ["Can every mug have a different name?", "Yes. Each mug carries that person's name, and you can add your company logo to all of them. For a long list, paste your names on our team page and see every mug at once."],
+    ["Will I see the mug before it is printed?", "Yes. You get a preview of every mug on WhatsApp, and nothing is printed until you approve it."],
+    ["How early should we order before the joining date?", `About 10 days before. That covers your preview and approval plus delivery, which takes ${ADMIN.delivery || "4–9 days"}.`],
+    ["Where do you deliver?", `To offices or homes in ${ADMIN.cities.and}.`],
+    ["Do you provide an invoice?", "Yes, every order comes with a bill for your records. We're a new business and not GST-registered yet, so our bills don't include GST and can't be used to claim input tax credit."],
+  ];
+  const jsonld = [
+    {"@context":"https://schema.org","@type":"Service","name":"Welcome mugs for new employees","serviceType":"Custom printed name and logo mugs for employee welcome kits","url":url,
+     "areaServed":ADMIN.cities.names.map(c => ({"@type":"City","name":c})),"provider":{"@type":"Organization","name":"NevervoidStore","url":BASE+"/"},
+     "offers":{"@type":"Offer","priceCurrency":"INR","price":String(salePrice(cp)),"url":url}},
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(([q,a]) => ({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))},
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shop","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"Corporate gifting","item":BASE+"/corporate.html"},{"@type":"ListItem","position":3,"name":"Welcome mugs for new employees","item":url}]}];
+  const lines = ["Welcome to the team", "Day one. Big things ahead.", "Glad you're here", "Fuel for your first sprint", "Officially one of us", "New desk, new mug, new chapter", "Coffee first, onboarding second", "Ready, set, ship"];
+  return `${head({title, desc, url, image:`${BASE}/images/custom-name-mug.jpg`, root:"../", jsonld})}
+<body>
+${header("../","")}
+<main class="wrap wl">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Shop</a> › <a href="../corporate.html">Corporate gifting</a> › <span>Welcome mugs</span></nav>
+  <section class="wl-hero">
+    <div class="wl-tx">
+      <span class="eyebrow">Welcome kits · Joining kits · Onboarding</span>
+      <h1>A welcome mug with <em>their name</em> on it</h1>
+      <p class="lead">Your logo, your new joiner's name and a line from the team, printed on a mug they'll use every day. Order one for one person or a batch for the whole intake. No minimum.</p>
+      <div class="wl-form">
+        <label class="field">New joiner's name<input id="wl-name" maxlength="18" value="Priya" autocomplete="off"></label>
+        <label class="field">Line under the name<select id="wl-line">${lines.map(l => `<option>${esc(l)}</option>`).join("")}</select></label>
+        <label class="field">Company name <span class="hint">(shown if no logo)</span><input id="wl-co" maxlength="24" placeholder="e.g. Acme Labs" autocomplete="organization"></label>
+        <div class="field"><span>Your logo</span><label class="ask wl-up">Add logo<input id="wl-logo" type="file" accept="image/*" hidden></label><span class="hint">Stays on your device. PNG with a clear background looks best.</span></div>
+      </div>
+      <div class="wl-acts"><a class="hp-btn" id="wl-quote" href="#" rel="noopener">Get a quote on WhatsApp</a><a class="hp-lnk" href="../team/">Many joiners? Paste your list →</a></div>
+      <p class="wl-fine">${one} a mug · more than 20 gets team pricing · preview before print · delivered in ${ADMIN.delivery || "4–9 days"}</p>
+    </div>
+    <div class="wl-stage hub-stage">
+      <div class="hub-3d" id="wl-3d"><span class="m3d-hint" aria-hidden="true">⟵ Drag to spin ⟶</span></div>
+      <div class="wl-flat" role="img" aria-label="Mug preview"><canvas id="wl-flat"></canvas></div>
+    </div>
+  </section>
+
+  <section class="hp-sec wl-why">
+    <div class="hp-h"><h2>Why a mug works for day one</h2></div>
+    <div class="wl-grid">
+      <div><b>It gets used</b><p>Tea and coffee happen every day. A mug sits on the desk long after the notebook is filled and the tote bag is in a cupboard.</p></div>
+      <div><b>Their name makes it theirs</b><p>A logo says "you work here". A name says "we were expecting you". It's also the easiest way to stop mugs going missing from the pantry.</p></div>
+      <div><b>No minimum, so it fits real hiring</b><p>Most suppliers want 50 or 100 pieces. Startups hire two or three people a month. Order exactly what you need, when people join.</p></div>
+      <div><b>You see it before it's printed</b><p>Every mug comes to you as a preview on WhatsApp first. Spelling checked, logo placed, nothing printed until you say yes.</p></div>
+    </div>
+  </section>
+
+  <section class="hp-sec">
+    <div class="hp-h"><h2>Pricing</h2></div>
+    <div class="wl-price">
+      <div class="wl-p"><span>1 to 20 mugs</span><b>${one}</b><small>per mug, logo and name included</small></div>
+      <div class="wl-p wl-p2"><span>More than 20 mugs</span><b>Team pricing</b><small>a small discount or a few mugs free. Ask for your quote.</small></div>
+    </div>
+    <p class="muted" style="margin-top:12px">Delivery is quoted per address. Large batches for a whole company? See <a href="../corporate.html">corporate gifting</a>.</p>
+  </section>
+
+  <section class="hp-sec">
+    <div class="hp-h"><h2>How it works</h2></div>
+    <ol class="wl-steps">
+      <li><b>Send names and your logo.</b> Type them here, paste a list on the <a href="../team/">team page</a>, or send them on WhatsApp.</li>
+      <li><b>Check the previews.</b> We send a preview of every mug. Fix a spelling or change a line, no charge.</li>
+      <li><b>Approve and pay.</b> One payment link for the whole order.</li>
+      <li><b>Delivered for day one.</b> To your office or each joiner's home in ${ADMIN.cities.and}, in ${ADMIN.delivery || "4–9 days"}.</li>
+    </ol>
+    <p class="wl-tip"><b>Tip:</b> order about 10 days before the joining date. Big intakes often come with campus joining in summer and at the start of the financial year in April, so plan those batches early.</p>
+  </section>
+
+  <section class="hp-sec">
+    <div class="hp-h"><h2>Lines that work on a welcome mug</h2></div>
+    <ul class="wl-lines">${lines.map(l => `<li>“${esc(l)}”</li>`).join("")}</ul>
+    <p class="muted">More ideas in <a href="../blog/what-to-write-on-a-new-joinee-mug.html">what to write on a new joinee mug</a>, and a full checklist in our <a href="../blog/welcome-kit-for-new-employees-india.html">welcome kit guide</a>.</p>
+  </section>
+
+  <section class="hp-sec faq">
+    <div class="hp-h"><h2>Questions HR teams ask</h2></div>
+    ${faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n    ")}
+  </section>
+</main>
+${footer("../")}
+<script>window.NV_WELCOME = ${JSON.stringify({wa: POL.CONTACT.whatsapp, price: one})};</script>
+<script defer src="/assets/welcome.js"></script>`;
+}
 // ---------- Send a Wish ----------
 const WISH_OCC = JSON.parse(fs.readFileSync(path.join(SRC, "wish", "occasions.json"), "utf8"));
 const WISH_PATH = "send-a-wish-custom-mug";      // nevervoidstore.com/send-a-wish-custom-mug/<occasion>/
-const WISH_DEFAULT = "christmas";               // occasion the main page opens on (seasonal)
+const WISH_DEFAULT = "birthday";               // occasion the main page opens on (seasonal)
 
 // Family nickname mug: /family-mug/
 const FAMILY_PATH = "family-mug";
@@ -603,7 +698,7 @@ function familyPage() {
   const desc = "A mug with the word your family really uses: Ajji, Paati, Nani, Amma, Akka. Add their own line and your name, see it instantly. Made to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.";
   const jsonld = [{"@context":"https://schema.org","@type":"Product","name":"Family Nickname Mug","description":desc,"image":`${BASE}/images/family-mug.jpg`,"brand":{"@type":"Brand","name":"NevervoidStore"},
     "offers":{"@type":"Offer","priceCurrency":"INR","price":String(price),"availability":"https://schema.org/MadeToOrder","url":url}}];
-  return `${head({title:"Ajji, Paati, Nani, Amma Mug: Personalised Christmas Gift | Nevervoid Store", desc, url, image:`${BASE}/images/family-mug.jpg`, root:"../", jsonld})}
+  return `${head({title:"Ajji, Paati, Nani, Amma Mug: Personalised Gift for Grandma & Mom | Nevervoid Store", desc, url, image:`${BASE}/images/family-mug.jpg`, root:"../", jsonld})}
 <body>
 ${header("../","shop")}
 <main class="wrap cm">
@@ -1494,9 +1589,9 @@ ${header("../","")}
     <div>
       <div class="tags"><span class="tag">${catLabel(p)} · ${typeLabel(p)}</span></div>
       <h1>${esc(p.name)}</h1>
-      ${priceHtml(p,"pprice")}${SALE.on ? `<div class="save">You save ${rupee(p.price - salePrice(p))} · ${SALE.label} ends 25 Dec</div>` : ""}
+      ${priceHtml(p,"pprice")}${SALE.on ? `<div class="save">You save ${rupee(p.price - salePrice(p))} · ${SALE.label}</div>` : ""}
       <div class="pnote">Made to order · delivering to Bengaluru, Chennai, Mumbai, Hyderabad &amp; Kochi</div>
-      <div class="share"><button type="button" class="share-btn" data-share-url="${BASE}/products/${p.slug}.html" data-share-title="${esc(p.name)}" data-share-text="${esc(p.name)} · ${SALE.on ? rupee(salePrice(p)) + " in the Christmas Sale" : rupee(p.price)} at NevervoidStore" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Share</span></button><div class="share-menu" hidden role="menu"><a role="menuitem" data-net="wa" target="_blank" rel="noopener">WhatsApp</a><a role="menuitem" data-net="fb" target="_blank" rel="noopener">Facebook</a><a role="menuitem" data-net="x" target="_blank" rel="noopener">X</a><button type="button" role="menuitem" data-net="copy">Copy link</button></div></div>
+      <div class="share"><button type="button" class="share-btn" data-share-url="${BASE}/products/${p.slug}.html" data-share-title="${esc(p.name)}" data-share-text="${esc(p.name)} · ${SALE.on ? rupee(salePrice(p)) + " in the " + SALE.label : rupee(p.price)} at NevervoidStore" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Share</span></button><div class="share-menu" hidden role="menu"><a role="menuitem" data-net="wa" target="_blank" rel="noopener">WhatsApp</a><a role="menuitem" data-net="fb" target="_blank" rel="noopener">Facebook</a><a role="menuitem" data-net="x" target="_blank" rel="noopener">X</a><button type="button" role="menuitem" data-net="copy">Copy link</button></div></div>
       <p class="lead">${esc(p.long)}</p>
       <div class="buybox">
       ${orderBlock(p)}
@@ -1517,8 +1612,8 @@ ${footer("../")}`;
 }
 
 function indexPage() {
-  const title = "Christmas Mugs, Pet Mugs & Phone Cases | NevervoidStore Bengaluru";
-  const desc = (SALE.on ? SALE.label + ": " + SALE.pct + "% off. " : "") + "Made-to-order Christmas mugs, pet mugs, custom pet portrait gifts and phone cases. Delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi. Made to order, delivery timelines shown at checkout.";
+  const title = "Personalised Mugs, Pet Mugs & Phone Cases | NevervoidStore Bengaluru";
+  const desc = (SALE.on ? SALE.label + ": " + SALE.pct + "% off. " : "") + "Made-to-order personalised mugs, pet mugs, custom pet portrait gifts and phone cases. Delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi. Made to order, delivery timelines shown at checkout.";
   const jsonld = [
     Object.assign({"@context":"https://schema.org"}, org),
     {"@context":"https://schema.org","@type":"WebSite","name":"Nevervoid Store","url":BASE+"/"},
@@ -1539,7 +1634,7 @@ ${(() => {
   const RAIL = ["snowy-gnome", "pink-christmas-trees", "candy-cane-pattern", "three-gnomes", "midnight-baubles", "santa-by-the-tree", "ice-blue-wonderland", "festive-puppies"].map(c => bySlug(c + "-glass-phone-case")).filter(Boolean);
   const TRIO = ["nordic-ornaments", "christmas-elf-village", "golden-reindeer"];
   const OCC = [["🎄 Christmas", "index.html#christmas"], ["🎂 Birthday", WISH_PATH + "/birthday/"], ["💐 For Mom", WISH_PATH + "/mom/"], ["👔 For Dad", WISH_PATH + "/dad/"], ["💞 Anniversary", WISH_PATH + "/anniversary/"], ["🐾 Pet lovers", "index.html#pets"], ["👵 Family", FAMILY_PATH + "/"], ["🙏 Thank you", WISH_PATH + "/thank-you/"], ["🏢 Office & team", "corporate.html"]];
-  const SHOW_XMAS = true;   // set false after Christmas to remove the Christmas panel
+  const SHOW_XMAS = false;   // set false after Christmas to remove the Christmas panel
   return `
   <div class="wrap">
     <section class="hp-hero">
@@ -1693,13 +1788,14 @@ function makerCard(k) {
     pet: { u: "products/custom-pet-portrait-mug.html", i: "/images/pet-mug.jpg", n: "Custom Pet Portrait Mug", d: "Upload a photo of their pet and see it on the mug.", cta: "Add your pet" },
     initials: { u: "initials/", i: "/images/mugs/christmas-initial-a-mug-b.webp", n: "Initial Mugs A–Z", d: "A big, beautiful initial for their morning cup.", cta: "Pick a letter" },
     cases: { u: "cases/", i: "/images/cases/designs/jolly-santa-sm.webp", n: "Glass Phone Cases", d: "Dozens of designs for iPhone, Galaxy and OnePlus. Pick their exact model.", cta: "Browse cases" },
+    welcome: { u: WELCOME_PATH + "/", i: "/images/custom-name-mug.jpg", n: "Welcome Mugs for New Joiners", d: "Your logo and their name, previewed live. No minimum order.", cta: "Design a welcome mug" },
     wallart: { u: "wall-art/", i: "/images/og-home.jpg", n: "Wall art & framed photos", d: "Your own photo or our art, printed and framed for your walls.", cta: "See wall art" } })[key];
 }
 function renderBody(html){
   return html.replace(/\{\{product:([a-z0-9-]+)\}\}/g, (_, id) => { const p = byId(id) || PRODUCTS.find(x => x.slug === id); if (!p) return "";
     return `<a class="inline-prod" href="../products/${p.slug}.html"><div class="thumb">${p.art}</div><div><b>${esc(p.name)}</b><span>${esc(p.desc)}</span><br><em>${SALE.on ? `<s>${rupee(p.price)}</s> ${rupee(salePrice(p))}` : rupee(p.price)} · View &amp; order →</em></div></a>`; })
   .replace(/\{\{maker:([a-z:-]+)\}\}/g, (_, k) => { const m = makerCard(k); return m ? `<a class="inline-prod" href="../${m.u}"><div class="thumb" style="background:#fff"><img src="${m.i}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain"></div><div><b>${esc(m.n)}</b><span>${esc(m.d)}</span><br><em>${m.cta} →</em></div></a>` : ""; })
-  .replace(/\{\{cta:corporate\}\}/g, `<div class="cta-box"><b>Gifting for a whole team?</b>Logo mugs and team pet mugs from ₹319 a piece, with a sample before you commit.<br><a href="../corporate.html">See corporate pricing</a></div>`);
+  .replace(/\{\{cta:corporate\}\}/g, `<div class="cta-box"><b>Gifting for a whole team or new joiners?</b>Mugs with your logo and each person's name. No minimum order, and more than 20 mugs gets team pricing.<br><a href="../corporate.html">See corporate pricing</a></div>`);
 }
 function postPage(post){
   if (!post.coverImg && !byId(post.cover)) post.coverImg = "/images/og-home.jpg";
@@ -1831,6 +1927,7 @@ fs.copyFileSync(path.join(SRC,"custommug","mugcolor.js"), path.join(OUT,"assets"
 fs.copyFileSync(path.join(SRC,"custommug","petmaker.js"), path.join(OUT,"assets","petmaker.js"));
 fs.copyFileSync(path.join(SRC,"custommug","photohub.js"), path.join(OUT,"assets","photohub.js"));
 fs.copyFileSync(path.join(SRC,"motion.js"), path.join(OUT,"assets","motion.js"));
+fs.copyFileSync(path.join(SRC,"custommug","welcome.js"), path.join(OUT,"assets","welcome.js"));
 fs.copyFileSync(path.join(SRC,"custommug","wish.js"), path.join(OUT,"assets","wish.js"));
 fs.copyFileSync(path.join(SRC,"custommug","swipe.js"), path.join(OUT,"assets","swipe.js"));
 fs.mkdirSync(path.join(OUT,"assets","wish"),{recursive:true}); fs.readdirSync(path.join(SRC,"wish")).forEach(f => fs.copyFileSync(path.join(SRC,"wish",f), path.join(OUT,"assets","wish",f)));
@@ -1844,6 +1941,7 @@ fs.copyFileSync(path.join(SRC,"nv-logo.png"), path.join(OUT,"images","nv-logo.pn
 fs.copyFileSync(path.join(SRC,"custommug","team.js"), path.join(OUT,"assets","team.js"));
 fs.copyFileSync(path.join(SRC,"custommug","team-template.xlsx"), path.join(OUT,"assets","team-template.xlsx"));
 fs.mkdirSync(path.join(OUT,"team"),{recursive:true}); fs.writeFileSync(path.join(OUT,"team","index.html"), teamPage());
+fs.mkdirSync(path.join(OUT,WELCOME_PATH),{recursive:true}); fs.writeFileSync(path.join(OUT,WELCOME_PATH,"index.html"), welcomePage());
 if (TEAM_API) { fs.mkdirSync(path.join(OUT,"team","join"),{recursive:true}); fs.writeFileSync(path.join(OUT,"team","join","index.html"), customMugPage(true)); }
 fs.mkdirSync(path.join(OUT,"assets","custommug"),{recursive:true}); for (const f of ["mug-a.jpg","mug-b.jpg","map-a-s.png","map-a-v.png","map-b-s.png","map-b-v.png","tint-a.png","tint-b.png","iconindex.json"]) fs.copyFileSync(path.join(SRC,"custommug",f), path.join(OUT,"assets","custommug",f));
 fs.mkdirSync(path.join(OUT,"assets","fonts"),{recursive:true}); for (const f of fs.readdirSync(path.join(SRC,"custommug","fonts"))) fs.copyFileSync(path.join(SRC,"custommug","fonts",f), path.join(OUT,"assets","fonts",f));
@@ -1874,7 +1972,7 @@ fs.writeFileSync(path.join(OUT,"admin","catalog.json"), JSON.stringify({ content
   pages: CMS.C.pages, reserved: [...CMS_RESERVED], cats: CAT_NAMES,
   settings: { sale_on: SALE.on, sale_percent: SALE.pct, sale_name: SALE.label, sale_ends: SALE.ends, christmas_cutoff: ADMIN.cutLong, delivery_cities: ADMIN.cities.list.map(c => c[0] + " " + c[1]).join(", ") } }));
 fs.writeFileSync(path.join(OUT,"robots.txt"), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${BASE}/sitemap.xml\n`);
-const urls = [BASE+"/", BASE+"/custom-mug/", BASE+"/"+FAMILY_PATH+"/", BASE+"/"+WISH_PATH+"/", ...Object.values(WISH_OCC).map(x => `${BASE}/${WISH_PATH}/${x.seo.slug}/`), BASE+"/team/", BASE+"/cases/", BASE+"/initials/", ...INITIALS().map(p => `${BASE}/initials/${p.letter.toLowerCase()}/`), BASE+"/corporate.html", BASE+"/blog/index.html", BASE+"/wall-art/", ...PAGES.map(pg=>`${BASE}/policies/${pg.slug}.html`), ...POSTS.map(p=>`${BASE}/blog/${p.slug}.html`), ...PRODUCTS.map(p=>`${BASE}/products/${p.slug}.html`), ...CMS_PAGES.map(pg=>`${BASE}/${pg.slug}/`)];
+const urls = [BASE+"/", BASE+"/custom-mug/", BASE+"/"+FAMILY_PATH+"/", BASE+"/"+WISH_PATH+"/", ...Object.values(WISH_OCC).map(x => `${BASE}/${WISH_PATH}/${x.seo.slug}/`), BASE+"/team/", BASE+"/new-employee-welcome-mugs/", BASE+"/cases/", BASE+"/initials/", ...INITIALS().map(p => `${BASE}/initials/${p.letter.toLowerCase()}/`), BASE+"/corporate.html", BASE+"/blog/index.html", BASE+"/wall-art/", ...PAGES.map(pg=>`${BASE}/policies/${pg.slug}.html`), ...POSTS.map(p=>`${BASE}/blog/${p.slug}.html`), ...PRODUCTS.map(p=>`${BASE}/products/${p.slug}.html`), ...CMS_PAGES.map(pg=>`${BASE}/${pg.slug}/`)];
 fs.writeFileSync(path.join(OUT,"sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT,"404.html"), `${head({title:"Page not found | Nevervoid Store", desc:"This page doesn't exist. Browse our Christmas mugs, pet mugs and phone cases.", url:BASE+"/404.html", image:BASE+"/images/og-home.jpg", root:"/"})}
 <body>${header("/","")}<main class="wrap" style="text-align:center;padding:80px 20px"><h1 style="font-family:Prata,serif;font-size:40px">This page wandered off</h1><p style="color:var(--muted);margin:10px 0 24px">Let's get you back to the mugs.</p><a class="buy" style="display:inline-block;padding:12px 22px" href="/index.html">Browse all products</a></main><script>

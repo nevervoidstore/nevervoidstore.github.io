@@ -11,12 +11,11 @@
   var corp = /corporate\.html$/.test(location.pathname);
   bar.innerHTML = corp
     ? "🎁 Corporate &amp; bulk orders · made to order, delivery timelines confirmed with your quote" + '<a href="#quote">Get a quote →</a>'
-    : "🎄 " + S.label + " · <b>" + S.pct + "% off</b> all mugs &amp; cases" +
-    '<span class="fx-days">' + (days <= 1 ? "Last day!" : days + " days left") + "</span>" +
+    : "✨ " + S.label + " · <b>" + S.pct + "% off</b> all mugs &amp; cases" +
     '<a href="' + home + '">Shop now →</a>';
   document.body.insertBefore(bar, document.body.firstChild);
 
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  return;
   var snow = document.createElement("div");
   snow.className = "fx-snow"; snow.setAttribute("aria-hidden", "true");
   var n = window.innerWidth < 700 ? 12 : 22;

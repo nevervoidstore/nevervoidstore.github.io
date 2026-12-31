@@ -19,7 +19,7 @@ export function mount(el, url, start = 0, onSide, opts = {}) {
   const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(6, 1, 2); scene.add(fill);
   scene.add(new THREE.HemisphereLight(0xffffff, 0xcfcfcf, 0.25));
   const cam = new THREE.PerspectiveCamera(20, 1, 0.1, 100);
-  cam.position.set(0, 3.1, 17.2); cam.lookAt(0.8, -0.2, 0);
+  const D = opts.dist || 1; cam.position.set(0, 3.1 * D, 17.2 * D); cam.lookAt(0.8, -0.2, 0);
 
   const ceramic = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.08 });
   const inner = ceramic.clone(); inner.side = THREE.BackSide;
@@ -46,7 +46,6 @@ export function mount(el, url, start = 0, onSide, opts = {}) {
   // url: an image address, or a canvas (a customer's own photo, made in the page and never uploaded)
   function useTex(t) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); if (band.material.map) band.material.map.dispose(); band.material.map = t; band.material.needsUpdate = true; el.classList.add("ready"); if (!ready) intro(); else draw(); }
   function setImage(src) { if (src && src.getContext) useTex(new THREE.CanvasTexture(src)); else new THREE.TextureLoader().load(src, useTex); }
-  setImage(url);
 
   // soft contact shadow
   const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
@@ -92,5 +91,6 @@ export function mount(el, url, start = 0, onSide, opts = {}) {
   new IntersectionObserver(es => { visible = es[0].isIntersecting && !el.hidden; run(); }).observe(el);
   function intro() { ready = true; draw(); run(); }
   size(); draw();
+  setImage(url);
   return { set(a) { rot = a; vel = 0; draw(); }, get: () => rot, centre, setImage, destroy() { dead = true; try { renderer.dispose(); renderer.forceContextLoss(); } catch (e) {} cv.remove(); el.classList.remove('ready', 'touched'); }, wake() { visible = !el.hidden; run(); } };
 }

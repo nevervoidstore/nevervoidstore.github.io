@@ -326,3 +326,35 @@ html.mo .nv-rv.nv-in{opacity:1;transform:none}
  .hp-hero .hp-kick::before,.hub-tx .hp-kick::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--red);vertical-align:1px;animation:nvblink 1.6s ease-in-out infinite}
  @keyframes nvblink{50%{opacity:.25;transform:scale(.7)}}
 }
+/* /new-employee-welcome-mugs/ */
+.wl-hero{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:18px 0 48px}
+.wl-hero h1{font-family:Prata,Georgia,serif;font-weight:400;font-size:clamp(32px,4.4vw,52px);line-height:1.1;margin:10px 0 14px}
+.wl-hero .lead{font-size:17px;color:var(--muted);max-width:520px;margin:0 0 18px}
+.wl-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-bottom:18px}
+.wl-form .field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.wl-form input,.wl-form select{font:inherit;font-weight:400;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.wl-form .hint{font-weight:400;color:var(--muted);font-size:12.5px}
+.wl-up{align-self:flex-start;cursor:pointer}
+.wl-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.wl-fine{font-size:13px;color:var(--muted);margin:14px 0 0}
+.wl-stage .wl-flat{position:absolute;inset:8%;display:none;align-items:center;justify-content:center}
+.wl-stage.no3d .wl-flat{display:flex}.wl-stage.no3d .hub-3d{display:none}
+.wl-flat canvas{max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.14);background:#fff}
+.wl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.wl-grid>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.wl-grid b{font-family:Prata,serif;font-weight:400;font-size:19px;display:block;margin-bottom:6px}
+.wl-grid p{color:var(--muted);font-size:15px;margin:0}
+.wl-price{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+.wl-p{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:4px}
+.wl-p2{border:2px solid var(--green)}
+.wl-p span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wl-p b{font-family:Prata,serif;font-weight:400;font-size:40px;line-height:1.1}
+.wl-p small{color:var(--muted);font-size:14px}
+.wl-steps{display:grid;gap:12px;padding-left:22px;max-width:760px;font-size:16px}
+.wl-tip{background:#fffaf1;border:1px dashed #cdbfa6;border-radius:14px;padding:14px 16px;max-width:760px;margin-top:16px;font-size:15px}
+.wl-lines{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 14px}
+.wl-lines li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+.wl .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;max-width:820px}
+.wl .faq summary{font-weight:600;cursor:pointer}
+@media (max-width:900px){.wl-hero{grid-template-columns:1fr;gap:20px;padding-top:6px}.wl-grid{grid-template-columns:1fr 1fr}.wl-stage{aspect-ratio:4/3;order:-1}}
+@media (max-width:560px){.wl-form,.wl-grid,.wl-price{grid-template-columns:1fr}}

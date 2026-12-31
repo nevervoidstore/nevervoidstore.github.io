@@ -2,7 +2,7 @@
 (function () {
   if (!("IntersectionObserver" in window)) return;
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var SEL = ".hp-hero>div:first-child>*, .hp-hg a, .hub-tx>*, .hub-stage, .hp-h, .hp-cat, .hp-fp>*, .hp-note, .real, .hp-psg>div:first-child>*, .hp-mk a, .hp-xm, .hp-oc a, .hp-sec>.hp-why>*, .grid .card, .related .card, .rvs, .pdp .buybox, .post-body>h2, .faq details";
+  var SEL = ".hp-hero>div:first-child>*, .hp-hg a, .hub-tx>*, .hub-stage, .hp-h, .hp-cat, .hp-fp>*, .hp-note, .real, .hp-psg>div:first-child>*, .hp-mk a, .hp-xm, .hp-oc a, .hp-sec>.hp-why>*, .grid .card, .related .card, .rvs, .pdp .buybox, .post-body>h2, .faq details, .wl-grid>div, .wl-p, .wl-steps li, .wl-stage";
   var els = Array.prototype.slice.call(document.querySelectorAll(SEL));
   if (!els.length) return;
   document.documentElement.classList.add("mo");

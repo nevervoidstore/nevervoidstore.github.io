@@ -30,8 +30,8 @@ const cutShort = cutLong.replace(/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*$/, "$1 $2");
 const SALE = {
   on: st.sale_on === undefined ? true : yes(st.sale_on),
   pct: Math.max(0, Math.min(90, parseInt(st.sale_percent, 10) || 20)),
-  ends: /^\d{4}-\d{2}-\d{2}$/.test(String(st.sale_ends || "")) ? st.sale_ends : "2026-12-25",
-  label: String(st.sale_name || "Christmas Sale").trim()
+  ends: /^\d{4}-\d{2}-\d{2}$/.test(String(st.sale_ends || "")) ? st.sale_ends : "2027-01-31",
+  label: String(st.sale_name || "New Year Sale").trim()
 };
 
 // replace the default wording everywhere with the Sheet's values (used on the built site and in images.js)

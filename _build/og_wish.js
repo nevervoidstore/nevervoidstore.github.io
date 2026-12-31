@@ -45,7 +45,7 @@ const SAMPLE = {christmas:["Merry Christmas, Dearest Mom","Priya"], newyear:["He
     ["how-to-choose-wall-art-indian-home","friend","Our walls, our stories","Anu"],["thank-you-gifts-teachers-house-help-doctors","thanks","Thank you for everything, Ma'am","Aarav"],
     ["gifts-for-your-best-friend","friend","Partners in crime since 2012","Divya"],["gifts-for-her-from-him","love","You make ordinary days special","Rohan"],
     ["gifts-for-him-from-her","dad","Coffee first. Talk later.","Priya"],["gifts-for-teenagers-india","congrats","You've got this!","Amma"],["affordable-meaningful-gifts-under-500","friend","I thought of you","Sneha"],
-    ["what-to-write-on-a-personalised-mug","mom","Still the best rasam in Chennai","Karthik"],["pet-photo-tips-custom-mug-case","pets","Head tilt champion","Coco"],["personalised-mug-or-phone-case","friend","One more chai and then we'll go","Ananya"]];
+    ["what-to-write-on-a-personalised-mug","mom","Still the best rasam in Chennai","Karthik"],["pet-photo-tips-custom-mug-case","pets","Head tilt champion","Coco"],["personalised-mug-or-phone-case","friend","One more chai and then we'll go","Ananya"],["welcome-kit-for-new-employees-india","congrats","Welcome to the team!","Everyone at work"],["what-to-write-on-a-new-joinee-mug","congrats","Fuel for your first sprint","Team Product"]];
   await p.setViewportSize({width: 1200, height: 800});
   for (const [slug, k, wish, by] of COVERS) {
     if (!OCC[k]) continue;

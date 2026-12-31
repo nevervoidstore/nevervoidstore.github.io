@@ -1,6 +1,6 @@
 /* Festive season layer. Sale settings come from the site build. */
 (function(){
-  var S = {"on":true,"pct":20,"ends":"2026-12-25","label":"Christmas Sale"};
+  var S = {"on":true,"pct":20,"ends":"2027-01-31","label":"New Year Sale"};
   if (!S.on) return;
   var end = new Date(S.ends + "T23:59:59+05:30"), now = new Date();
   if (now > end) return;
@@ -11,12 +11,11 @@
   var corp = /corporate\.html$/.test(location.pathname);
   bar.innerHTML = corp
     ? "🎁 Corporate &amp; bulk orders · made to order, delivery timelines confirmed with your quote" + '<a href="#quote">Get a quote →</a>'
-    : "🎄 " + S.label + " · <b>" + S.pct + "% off</b> all mugs &amp; cases" +
-    '<span class="fx-days">' + (days <= 1 ? "Last day!" : days + " days left") + "</span>" +
+    : "✨ " + S.label + " · <b>" + S.pct + "% off</b> all mugs &amp; cases" +
     '<a href="' + home + '">Shop now →</a>';
   document.body.insertBefore(bar, document.body.firstChild);
 
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  return;
   var snow = document.createElement("div");
   snow.className = "fx-snow"; snow.setAttribute("aria-hidden", "true");
   var n = window.innerWidth < 700 ? 12 : 22;

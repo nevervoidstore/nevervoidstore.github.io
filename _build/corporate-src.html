@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Corporate Christmas Gifting — Nevervoid Store</title>
+<title>Corporate Gifts — Nevervoid Store</title>
 <meta name="description" content="Custom-printed mugs and glass phone cases for teams: your logo or each employee's own pet. From ₹319 a piece, sample first, preview before print.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Parisienne&family=Prata&display=swap" rel="stylesheet">
@@ -176,7 +176,7 @@ html{font-synthesis:style}body{font-size-adjust:.5}h1:has(em),h2:has(em){line-he
   <section class="block" id="pricing">
     <div class="wrap">
       <h2>Simple bulk pricing</h2>
-      <p class="sub">Per-piece prices for logo or festive mugs. Design, previews and gift-ready packing are included.</p>
+      <p class="sub">Per-piece prices for logo and name mugs. No minimum: smaller orders are welcome at our regular price, and more than 20 mugs gets team pricing. Design, previews and gift-ready packing are included.</p>
       <div class="tiers">
         <div class="tier">
           <div class="qty">25–49 pieces</div>
@@ -413,14 +413,14 @@ const D = {
 const logoMug = () => `
   <rect x="78" y="56" width="64" height="40" rx="8" fill="none" stroke="#1f4d36" stroke-width="1.6" stroke-dasharray="4 3"/>
   <text x="110" y="81" text-anchor="middle" ${S} font-weight="700" font-size="9.5" letter-spacing="1" fill="#1f4d36">YOUR LOGO</text>
-  <text x="110" y="128" text-anchor="middle" ${F} font-style="italic" font-size="15" fill="#b3262e">Merry Christmas</text>
+  <text x="110" y="128" text-anchor="middle" ${F} font-style="italic" font-size="15" fill="#b3262e">Welcome to the team</text>
   <text x="110" y="148" text-anchor="middle" ${S} font-size="9" letter-spacing="1.5" fill="#5d6862">FROM ALL OF US</text>
   ${snow(64,58,5)}${snow(156,60,5)}${snow(68,160,4)}${snow(152,162,4)}`;
 
 const OPTIONS = [
-  {tag:"Most chosen", name:"Logo mug", desc:"Your logo plus a festive line. Great for whole-company and client gifts.", art:()=>mug(logoMug())},
+  {tag:"Most chosen", name:"Logo mug", desc:"Your logo and each person's name. Great for welcome kits, whole-company and client gifts.", art:()=>mug(logoMug())},
   {tag:"Most talked about", name:"Team pet mug", desc:"Each employee's own pet as a custom portrait, with the pet's name.", art:()=>mug(D.custom())},
-  {tag:"Fastest", name:"Festive design mug", desc:"Ready-made Christmas designs. No artwork needed.", art:()=>mug(D.sleigh())},
+  {tag:"Fastest", name:"Festive design mug", desc:"Ready-made designs. No artwork needed.", art:()=>mug(D.sleigh())},
   {tag:"Premium", name:"Glass phone case", desc:"Your logo, a festive pattern or their pet, made for each person's model.", art:()=>phone(D.customcase())}
 ];
 
