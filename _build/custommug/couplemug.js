@@ -44,10 +44,10 @@
   function has(list, k) { return list.some(function (x) { return x[0] === k; }); }
   var S = {
     d: DESIGNS[q.get("d")] ? q.get("d") : "us", p: PAL[q.get("p")] ? q.get("p") : "red", g: TOLD[q.get("g")] ? q.get("g") : "kn", sw: q.get("sw") === "1",
-    n: [q.get("a") || "Meera", q.get("b") || "Arjun"], c: [q.get("ca") || "Bengaluru", q.get("cb") || "Chennai"], y: q.get("y") || "",
+    n: [q.get("a") || "Meera", q.get("b") || "Arjun"], c: [q.get("ca") || "Bengaluru", q.get("cb") || "Chennai"], y: q.get("y") || "", t: q.has("a") ? [q.get("na") || "", q.get("nb") || ""] : ["You are the best part of my mornings", "Save the last sip for me"], turn: false,
     l: [look(q.get("la"), { skin: 1, hair: "long", wear: "saree", x: "d" }), look(q.get("lb"), { skin: 2, hair: "short", wear: "kurta", x: "b" })], view: "both"
   };
-  var NAME = /^[\p{L}\p{M}][\p{L}\p{M}\u200c\u200d .'-]{0,13}$/u, CITY = /^[\p{L}\p{M}][\p{L}\p{M}\u200c\u200d .'-]{0,19}$/u, DATE = /^[\p{L}\p{M}\p{N} .,/-]{0,18}$/u;
+  var NAME = /^[\p{L}\p{M}][\p{L}\p{M}\u200c\u200d .'-]{0,13}$/u, CITY = /^[\p{L}\p{M}][\p{L}\p{M}\u200c\u200d .'-]{0,19}$/u, NOTE = /^[\p{L}\p{M}\p{N}\u200c\u200d .,'’!?&:;()-]{0,60}$/u, DATE = /^[\p{L}\p{M}\p{N} .,/-]{0,18}$/u;
 
   // ---------- drawing helpers ----------
   function fit(ctx, text, font, max, min, w) { var s = max; ctx.font = font.replace("#", s); while (ctx.measureText(text).width > w && s > min) { s -= 3; ctx.font = font.replace("#", s); } return s; }
@@ -161,9 +161,23 @@
     ctx.fillStyle = T.ink; fit(ctx, "Half my heart is in", HAND, 82, 48, 600); ctx.fillText("Half my heart is in", cx, 918); fit(ctx, other, HAND, 100, 56, 600); ctx.fillText(other, cx, 1024);
   }
   var DRAW = { us: dUs, told: dTold, heart: dHeart, miles: dMiles };
+  // the other side of each mug: a note from the other person, in handwriting
+  function dNote(ctx, cx, who, T) {
+    var text = S.t[who].trim(), size = 150, lines, lh;
+    for (; size > 60; size -= 4) {
+      ctx.font = HAND.replace("#", size); lines = []; var cur = "";
+      text.split(/\s+/).forEach(function (w) { var t = cur ? cur + " " + w : w; if (cur && ctx.measureText(t).width > 620) { lines.push(cur); cur = w; } else cur = t; }); lines.push(cur); lh = size * 1.14;
+      if (lines.length * lh <= 560 && lines.every(function (l) { return ctx.measureText(l).width <= 640; })) break;
+    }
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = T.ink;
+    var top = 500 - lines.length * lh / 2 + size * 0.78;
+    lines.forEach(function (l, i) { ctx.fillText(l, cx, top + i * lh); });
+    ctx.fillStyle = T.soft; heartPath(ctx, cx, Math.max(118, top - size * 0.78 - 78), 34); ctx.fill();
+    ctx.fillStyle = T.text; fit(ctx, "love, " + S.n[1 - who], HAND, 92, 48, 560); ctx.fillText("love, " + S.n[1 - who], cx, Math.min(1010, top + (lines.length - 1) * lh + 150));
+  }
   function drawPrint(cv, who, d) {
     var ctx = cv.getContext("2d"), T = PAL[S.p]; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, M.PW, M.PH);
-    ZONES.forEach(function (z) { ctx.save(); DRAW[d || S.d](ctx, z, who, T); ctx.restore(); });
+    ZONES.forEach(function (z, i) { ctx.save(); (S.t[who].trim() && i === who ? dNote : DRAW[d || S.d])(ctx, z, who, T); ctx.restore(); });
   }
 
   // ---------- preview ----------
@@ -171,8 +185,8 @@
   var out = [$("#cp-a"), $("#cp-b")], busy = false, again = false, thumbsFor = "";
   function render() {
     sync(); if (busy) { again = true; return; } busy = true;
-    ready.then(function () { drawPrint(prints[0], 0); drawPrint(prints[1], 1); return M.wrapMug(prints[0], "l", out[0], "white"); })
-      .then(function () { return M.wrapMug(prints[1], "r", out[1], "white"); })
+    ready.then(function () { drawPrint(prints[0], 0); drawPrint(prints[1], 1); return M.wrapMug(prints[S.turn ? 1 : 0], "l", out[0], "white"); })
+      .then(function () { return M.wrapMug(prints[S.turn ? 0 : 1], "r", out[1], "white"); })
       .then(function () { thumbs(); document.documentElement.dataset.cpReady = "1"; busy = false; if (again) { again = false; render(); } }).catch(function () { busy = false; });
   }
   function thumbs() {   // the four designs with the couple's own names
@@ -190,12 +204,13 @@
     if (S.d === "told") { p.set("g", S.g); if (S.sw) p.set("sw", "1"); }
     if (S.d === "miles") { p.set("ca", S.c[0].trim()); p.set("cb", S.c[1].trim()); }
     if (S.y.trim() && (S.d === "us" || S.d === "heart")) p.set("y", S.y.trim());
+    if (S.t[0].trim()) p.set("na", S.t[0].trim()); if (S.t[1].trim()) p.set("nb", S.t[1].trim());
     return location.origin + location.pathname + "?" + p.toString();
   }
   function sync() {
-    var okN = S.n.every(function (n) { return NAME.test(n.trim()); }), okC = S.d !== "miles" || S.c.every(function (n) { return CITY.test(n.trim()); }), okY = DATE.test(S.y.trim());
-    var warn = $("#cp-warn"), btn = $("#cp-order [data-order]"), ok = okN && okC && okY;
-    warn.hidden = ok; warn.textContent = !okN ? "Please add both names, letters only, up to 14 each." : !okC ? "Please add both cities, letters only, up to 20 each." : !okY ? "Please use letters and numbers only for the date line." : "";
+    var okN = S.n.every(function (n) { return NAME.test(n.trim()); }), okC = S.d !== "miles" || S.c.every(function (n) { return CITY.test(n.trim()); }), okY = DATE.test(S.y.trim()), okT = S.t.every(function (n) { return NOTE.test(n.trim()); });
+    var warn = $("#cp-warn"), btn = $("#cp-order [data-order]"), ok = okN && okC && okY && okT;
+    warn.hidden = ok; warn.textContent = !okN ? "Please add both names, letters only, up to 14 each." : !okC ? "Please add both cities, letters only, up to 20 each." : !okY ? "Please use letters and numbers only for the date line." : !okT ? "Please keep each note to 60 letters, numbers and simple punctuation (no emoji)." : "";
     btn.disabled = !ok;
     btn.dataset.name = "Couple Mugs (set of 2) | " + DESIGNS[S.d].label + " | " + S.n[0].trim() + " & " + S.n[1].trim() + (S.d === "miles" ? " | " + S.c[0].trim() + " & " + S.c[1].trim() : "") + " | " + PAL[S.p].label + " | Design: " + link();
     $$("[data-for]").forEach(function (el) { el.hidden = el.dataset.for.split(" ").indexOf(S.d) < 0; });
@@ -217,14 +232,20 @@
     ex.innerHTML = EXTRA.map(function (x) { var on = L.x.indexOf(x[0]) >= 0; return '<button type="button" class="cm-chip' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-x="' + x[0] + '">' + x[1] + "</button>"; }).join("");
     ex.onclick = function (e) { var b = e.target.closest("[data-x]"); if (!b) return; var k = b.dataset.x; L.x = L.x.indexOf(k) >= 0 ? L.x.replace(k, "") : L.x + k; lookUi(i); render(); };
   }
-  function names() { [0, 1].forEach(function (i) { $("#cp-lookn" + i).textContent = S.n[i].trim() || (i ? "Mug 2" : "Mug 1"); }); }
+  function names() { [0, 1].forEach(function (i) { $("#cp-lookn" + i).textContent = S.n[i].trim() || (i ? "Mug 2" : "Mug 1"); $("#cp-tn" + i).textContent = "On " + (S.n[i].trim() || "this") + "’s mug, from " + (S.n[1 - i].trim() || "you"); }); }
   [["#cp-n0", "n", 0, 14], ["#cp-n1", "n", 1, 14], ["#cp-c0", "c", 0, 20], ["#cp-c1", "c", 1, 20]].forEach(function (f) { var el = $(f[0]); el.value = S[f[1]][f[2]]; el.addEventListener("input", function () { S[f[1]][f[2]] = el.value.slice(0, f[3]); names(); render(); }); });
   var y = $("#cp-y"); y.value = S.y; y.addEventListener("input", function () { S.y = y.value.slice(0, 18); render(); });
   $("#cp-designs").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (b) { S.d = b.dataset.d; render(); } });
   chips($("#cp-lang"), Object.keys(TOLD).map(function (k) { return [k, TOLD[k][0]]; }), function () { return S.g; }, function (v) { S.g = v; });
   chips($("#cp-pal"), Object.keys(PAL).map(function (k) { return [k, '<i style="background:' + PAL[k].ink + '"></i><i style="background:' + PAL[k].soft + '"></i>' + PAL[k].label]; }), function () { return S.p; }, function (v) { S.p = v; });
   $("#cp-swap").addEventListener("click", function () { S.sw = !S.sw; render(); });
-  $$(".cp-view").forEach(function (b) { b.addEventListener("click", function () { $$(".cp-view").forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); $("#cp-stage").dataset.show = b.dataset.v; }); });
+  function side(turned) { S.turn = turned; $$(".cp-view").forEach(function (x) { var on = (x.dataset.v === "note") === turned; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); render(); }
+  $$(".cp-view").forEach(function (b) { b.addEventListener("click", function () { side(b.dataset.v === "note"); }); });
+  // notes: typing one turns the mugs round to show it
+  var last = 0;
+  [0, 1].forEach(function (i) { var el = $("#cp-t" + i); el.value = S.t[i]; el.addEventListener("focus", function () { last = i; if (!S.turn) side(true); }); el.addEventListener("input", function () { S.t[i] = el.value.slice(0, 60); render(); }); });
+  $("#cp-ideas").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; S.t[last] = $("#cp-t" + last).value = b.textContent; last = 1 - last; side(true); });
+  ["#cp-designs", "#cp-look0", "#cp-look1"].forEach(function (s) { $(s).addEventListener("click", function () { if (S.turn) side(false); }); });
   lookUi(0); lookUi(1); names();
   // no Razorpay item for the set yet: say plainly that this opens WhatsApp
   var ob = $("#cp-order [data-order]");

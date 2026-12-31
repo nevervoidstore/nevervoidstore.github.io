@@ -744,24 +744,34 @@ const COUPLE_RZP = "";                                               // Razorpay
 const VALENTINE_CUTOFF = "3 February", VALENTINE_UNTIL = "2027-02-03T23:59:59+05:30";
 function couplePage() {
   const single = salePrice(PRODUCTS.find(p => p.id === "mug-custom")), url = `${BASE}/${COUPLE_PATH}/`, two = single * 2;
-  const desc = "Two mugs that belong together. Draw yourselves, tease each other in Kannada, Tamil, Malayalam, Telugu or Hindi, or join two cities. Personalised couple mugs, set of 2, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.";
+  const desc = "Romantic mugs for Valentine’s Day: ready-made love mugs, or a personalised pair with the two of you drawn on the front and your note on the back. Delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.";
   const jsonld = [{"@context":"https://schema.org","@type":"Product","name":"Personalised Couple Mugs (set of 2)","description":desc,"image":`${BASE}/images/couple-mugs.jpg`,"brand":{"@type":"Brand","name":"NevervoidStore"},
     "offers":{"@type":"Offer","priceCurrency":"INR","price":String(COUPLE_PRICE),"availability":"https://schema.org/MadeToOrder","url":url}}];
   const D = [["us","The two of us","You, drawn as a pair"],["told","Told you so","For the one who is always right"],["heart","One heart","Your names, in your language"],["miles","Two cities","For long distance"]];
   const lookBox = i => `<details class="cp-look" id="cp-look${i}"${i ? "" : " open"}><summary><span id="cp-lookn${i}"></span>’s look</summary>
           <div class="cp-row"><span>Skin</span><div class="cp-skin"></div></div><div class="cp-row"><span>Hair</span><div class="cm-chips cp-hair"></div></div><div class="cp-row"><span>Wearing</span><div class="cm-chips cp-wear"></div></div><div class="cp-row"><span>Extras</span><div class="cm-chips cp-extra"></div></div></details>`;
-  return `${head({title:"Personalised Couple Mugs for Valentine's Day, Set of 2 | Nevervoid Store", desc, url, image:`${BASE}/images/couple-mugs.jpg`, root:"../", jsonld})}
+  const READY = PRODUCTS.filter(p => p.collection === "love");
+  const rcard = p => `<a class="cp-r" href="../products/${p.slug}.html"><img src="/images/mugs/${p.slug}-b.webp" alt="${esc(p.name)}" width="620" height="620" loading="lazy"><b>${esc(p.name.replace(/ (Couple|Love)? ?Mug$/, "").replace(/ (Kannada|Tamil)$/, " · $1"))}</b><span>${esc(p.desc)}</span><i>${rupee(salePrice(p))}${SALE.on ? ` <s>${rupee(p.price)}</s>` : ""}</i></a>`;
+  return `${head({title:"Romantic Valentine's Day Mugs & Personalised Couple Mugs | Nevervoid Store", desc, url, image:`${BASE}/images/couple-mugs.jpg`, root:"../", jsonld})}
 <body>
 ${header("../","shop")}
-<main class="wrap cm cp">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Shop</a> › <span>Couple mugs</span></nav>
-  <section class="cm-hero"><h1>Two mugs that <em>belong together</em></h1>
-    <p class="lead">Pick a design, add your names and watch both mugs change as you type.</p>
-    <p class="cp-by" id="cp-by" data-until="${VALENTINE_UNTIL}">Order by <b>${VALENTINE_CUTOFF}</b> to have them for Valentine’s Day.</p></section>
+<section class="cp-hero"><div class="cp-hin">
+  <h1>The first thing they hold <em>every morning</em></h1>
+  <p>Give them a mug that says it for you. Draw the two of you, hide a note on the back, or pick one that’s ready to give.</p>
+  <div class="cp-cta"><a class="cp-b1" href="#make">Make one for us</a><a class="cp-b2" href="#ready">See ready-made mugs</a></div>
+  <p class="cp-by" id="cp-by" data-until="${VALENTINE_UNTIL}">Order by <b>${VALENTINE_CUTOFF}</b> to have it for Valentine’s Day.</p>
+</div></section>
+<section class="cp-ready" id="ready"><div class="wrap">
+  <h2>Ready to give</h2><p>No typing, no choosing colours. Just the right one.</p>
+  <div class="cp-rg">${READY.map(rcard).join("")}<a class="cp-r cp-own" href="#make"><b>Or make it only yours</b><span>Your faces, your names, your words.</span><i>${rupee(COUPLE_PRICE)} for two mugs</i></a></div>
+</div></section>
+<main class="wrap cm cp" id="make">
+  <section class="cm-hero"><h2>Two mugs that <em>belong together</em></h2>
+    <p class="lead">One for you, one for them. Your story on the front, and on the back a note only they will read.</p></section>
   <section class="pdp cm-grid">
     <div class="cm-preview">
-      <div class="cp-stage" id="cp-stage" data-show="both"><canvas id="cp-a" width="620" height="620" role="img" aria-label="Preview of the first mug"></canvas><canvas id="cp-b" width="620" height="620" role="img" aria-label="Preview of the second mug"></canvas></div>
-      <div class="views cm-views" role="group" aria-label="Which mug to show"><button type="button" class="view cp-view on" aria-pressed="true" data-v="both"><span>Both</span></button><button type="button" class="view cp-view" aria-pressed="false" data-v="a"><span>First mug</span></button><button type="button" class="view cp-view" aria-pressed="false" data-v="b"><span>Second mug</span></button></div>
+      <div class="cp-stage" id="cp-stage"><canvas id="cp-a" width="620" height="620" role="img" aria-label="Preview of the first mug"></canvas><canvas id="cp-b" width="620" height="620" role="img" aria-label="Preview of the second mug"></canvas></div>
+      <div class="views cm-views" role="group" aria-label="Which side to show"><button type="button" class="view cp-view on" aria-pressed="true" data-v="front"><span>The front</span></button><button type="button" class="view cp-view" aria-pressed="false" data-v="note"><span>The note on the back</span></button></div>
     </div>
     <div class="cm-form">
       <div class="cm-step"><b>Design</b><div class="cp-designs" id="cp-designs" role="group" aria-label="Design">${D.map(d => `<button type="button" class="cp-d" data-d="${d[0]}" aria-pressed="false"><canvas data-d="${d[0]}" width="410" height="285" aria-hidden="true"></canvas><span>${d[1]}</span><small>${d[2]}</small></button>`).join("")}</div></div>
@@ -771,6 +781,9 @@ ${header("../","shop")}
       <div class="cm-step" data-for="told" hidden><b>Say it in</b><div id="cp-lang" class="cm-chips"></div><button type="button" class="cp-link" id="cp-swap">Swap who is always right</button></div>
       <div class="cm-step" data-for="miles" hidden><b>Your cities</b><div class="cp-two"><input id="cp-c0" maxlength="20" autocomplete="off" aria-label="City on the first mug"><input id="cp-c1" maxlength="20" autocomplete="off" aria-label="City on the second mug"></div></div>
       <label class="cm-step" data-for="us heart"><b>A date or a few words</b> <span class="muted">optional</span><input id="cp-y" maxlength="18" autocomplete="off" placeholder="e.g. since 2021"></label>
+      <div class="cm-step cp-notes"><b>A note on the back</b><span class="cm-note">In handwriting, up to 60 letters. Leave it empty to have the design on both sides.</span>
+        <label><span id="cp-tn0"></span><input id="cp-t0" maxlength="60" autocomplete="off"></label><label><span id="cp-tn1"></span><input id="cp-t1" maxlength="60" autocomplete="off"></label>
+        <div class="cm-chips" id="cp-ideas" role="group" aria-label="Note ideas">${["I’d choose you again", "You still make me nervous", "Come home early", "You are home", "Good morning, my favourite person"].map(x => `<button type="button" class="cm-chip">${x}</button>`).join("")}</div></div>
       <div class="cm-step"><b>Colours</b><div id="cp-pal" class="cm-chips cp-pal"></div></div>
       <p id="cp-warn" class="cm-warn" aria-live="polite" hidden></p>
       <div id="cp-order" class="buybox">
@@ -778,7 +791,7 @@ ${header("../","shop")}
         <label class="field">📍 Delivery pincode<input class="pin" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 560001" autocomplete="postal-code"></label>
         <div class="pin-msg" hidden></div>
         <button class="buy" type="button" data-order data-nobar${COUPLE_RZP ? ` data-rzp="${COUPLE_RZP}"` : ""} data-id="mug-couple" data-name="Couple Mugs (set of 2)" data-price="${COUPLE_PRICE}">Order both · ${rupee(COUPLE_PRICE)}</button>
-        <p class="pnote">Two 11oz white ceramic mugs. We print exactly what you see, on both sides of each mug. Delivered in 4–9 days.</p>
+        <p class="pnote">Two 11oz white ceramic mugs. We print exactly what you see, front and back. Delivered in 4–9 days.</p>
       </div>
     </div>
   </section>
@@ -787,27 +800,45 @@ ${header("../","shop")}
     <dt>Can the mugs go to two addresses?</dt><dd>The set ships together to one address. For two cities, message us on WhatsApp first and we’ll tell you what a second parcel costs.</dd>
     <dt>What if one breaks on the way?</dt><dd>We replace it or refund you. See <a href="../policies/returns.html">returns</a>.</dd></dl></section>
 </main>
-${footer("../")}
+${footer("../").replace(/<script defer src="[^"]*guide\.js"><\/script>\n?/, "")}
 <style>
 .cp .cm-grid>*,.cp-designs>*,.cp-row>*,.cp .cm-views>*{min-width:0}@media(max-width:350px){.cp .cm-views .view{padding-left:4px;padding-right:4px;font-size:12px}.cp-row{grid-template-columns:1fr}}
 .cp-stage{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:1.6}
 .cp-stage canvas{position:absolute;top:50%;width:56.5%;height:auto;transform:translateY(-50%);mix-blend-mode:multiply}
 #cp-a{left:-2.6%}#cp-b{right:-2.6%}
-.cp-stage[data-show=a] #cp-b,.cp-stage[data-show=b] #cp-a{display:none}
-.cp-stage[data-show=a] canvas,.cp-stage[data-show=b] canvas{width:auto;height:112%;left:50%;right:auto;transform:translate(-50%,-50%)}
-.cp .cm-chips{display:flex;flex-wrap:wrap}.cp .cm-views{grid-template-columns:1fr 1fr 1fr}
-.cp-by{margin-top:10px;font-size:16px}
+.cp .cm-chips{display:flex;flex-wrap:wrap}.cp .cm-views{grid-template-columns:1fr 1fr}
+.cp-hero{position:relative;background:#3b1a49 url(/images/valentine-night.webp?v=1) 82% 100%/cover no-repeat;color:#fff;min-height:min(640px,88vh);display:flex}
+.cp-hin{width:100%;max-width:1120px;margin:0 auto;padding:clamp(84px,14vh,124px) 20px 40px}
+.cp-hero h1{font-family:Prata,Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,60px);line-height:1.1;max-width:11em;text-wrap:balance;text-shadow:0 2px 22px rgba(35,16,60,.55)}
+.cp-hero h1 em{display:block;font-family:Parisienne,cursive;font-style:normal;font-size:1.28em;line-height:1.05;color:#ffd9a0}
+.cp-hero p{max-width:27em;margin-top:14px;font-size:18px;line-height:1.5;text-shadow:0 1px 12px rgba(35,16,60,.75)}
+.cp-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.cp-cta a{padding:14px 22px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none}
+.cp-b1{background:#ffe3b8;color:#5a1030}.cp-b2{border:1.5px solid #ffe3b8;color:#fff;background:rgba(43,17,40,.42)}
+.cp-hero a:focus-visible,.cp-r:focus-visible{outline:3px solid #ffd27d;outline-offset:3px}
+.cp-ready{background:#fae3dc;padding:52px 0 60px}.cp-ready h2,.cp .cm-hero h2{font-family:Prata,Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,44px);line-height:1.12;color:#5a1030;text-align:left;margin:0 0 10px;letter-spacing:0}
+.cp .cm-hero h2 em{font-family:Parisienne,cursive;font-style:normal;font-size:1.24em;color:#9c1836}.cp-ready p{margin-top:6px;font-size:18px;color:#6d3a48}
+.cp-rg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
+.cp-r{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#3a1020;padding-bottom:16px;transition:transform .25s}
+.cp-r img{width:100%;height:auto;display:block}.cp-r b,.cp-r span,.cp-r i{padding:0 14px}.cp-r b{font-family:Prata,Georgia,serif;font-weight:400;font-size:18px;line-height:1.25;margin-top:8px}.cp-r span{font-size:15px;line-height:1.35;color:#6d4a55;margin:5px 0 10px}.cp-r i{font-style:normal;font-weight:700;font-size:17px;margin-top:auto}.cp-r s{font-weight:400;color:#8a6a73;font-size:15px}
+.cp-own{background:#7a1530;color:#fff;justify-content:flex-end;padding-top:40px}.cp-own b{font-family:Parisienne,cursive;font-size:36px;line-height:1.05}.cp-own span{color:#ffdccb}
+#make,#ready{scroll-margin-top:60px}.cp#make{padding-top:52px}
+.cp .buy{background:#9c1836}.cp .buy:hover{background:#7a1530}.cp .cm-chip.on,.cp .cm-chip[aria-pressed=true]{background:#9c1836;border-color:#9c1836;color:#fff}.cp .view.on{border-color:#9c1836;box-shadow:inset 0 0 0 1px #9c1836}
+.cp-notes label{display:block;margin-top:12px;font-size:15px}.cp-notes label input{margin-top:5px!important}
+.cp-by{font-size:16px}@media(hover:hover){.cp-r:hover{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.cp-r{transition:none}}
+@media(max-width:900px){.cp-rg{grid-template-columns:1fr 1fr;gap:12px}.cp-r b{font-size:16px}.cp-r b,.cp-r span,.cp-r i{padding:0 11px}.cp-own b{font-size:29px}}
+@media(max-width:1000px){.cp-hero{background-position:68% 100%}.cp-hero h1{max-width:8.2em}.cp-hero p{max-width:21em}}
+@media(max-width:700px){.cp-hero{width:100%;min-height:630px;aspect-ratio:900/1560;max-height:none;background-image:url(/images/valentine-night-m.webp?v=1);background-position:50% 100%}.cp-hin{padding-top:64px;padding-bottom:0}.cp-hero h1{font-size:clamp(31px,9.2vw,44px)}.cp-hero p{max-width:27em;font-size:16.500px;margin-top:10px}.cp-hero h1{max-width:none}.cp-cta{margin-top:16px;gap:10px}.cp-hero .cp-by{position:absolute;left:20px;right:96px;bottom:16px;margin:0}.cp-cta a{padding:12px 17px;font-size:16px}}
 .cp-designs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .cp-d{display:block;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px 10px;font:inherit;color:inherit;cursor:pointer}
 .cp-d canvas{display:block;width:100%;height:auto;margin-bottom:6px}.cp-d span{display:block;font-weight:700;font-size:15px}.cp-d small{display:block;font-size:13px;color:var(--muted);line-height:1.3}
-.cp-d.on{border-color:#1f4d36;box-shadow:0 0 0 1.5px #1f4d36}
+.cp-d.on{border-color:#9c1836;box-shadow:0 0 0 1.5px #9c1836}
 .cp-d:focus-visible,.cp-sw:focus-visible,.cp-link:focus-visible,.cp-look summary:focus-visible{outline:3px solid #d9a441;outline-offset:2px}
 .cp-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cp input:not(.pin){display:block;width:100%;min-width:0;margin-top:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff}
 .cp-look{border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 14px;margin-bottom:10px}.cp-look summary{padding:13px 0;font-weight:700;cursor:pointer}
 .cp-row{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:start;padding:0 0 12px;font-size:14px}.cp-row>span{padding-top:8px;color:var(--muted)}.cp-row .cm-chips{margin:0}
-.cp-skin{display:flex;gap:10px}.cp-sw{width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}.cp-sw.on{box-shadow:0 0 0 2.5px #1f4d36}
-.cp-link{background:none;border:0;padding:12px 0 0;font:inherit;font-weight:700;color:#1f4d36;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cp-skin{display:flex;gap:10px}.cp-sw{width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}.cp-sw.on{box-shadow:0 0 0 2.5px #9c1836}
+.cp-link{background:none;border:0;padding:12px 0 0;font:inherit;font-weight:700;color:#9c1836;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cp-pal i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 .cp-set{font-size:15px;color:var(--muted)}
 .cp-faq{max-width:680px;margin:44px 0 10px}.cp-faq dt{font-weight:700;margin-top:16px}.cp-faq dd{margin:4px 0 0;color:var(--muted)}
@@ -2004,6 +2035,7 @@ fs.copyFileSync(path.join(SRC,"custommug","familymug.js"), path.join(OUT,"assets
 fs.mkdirSync(path.join(OUT,FAMILY_PATH),{recursive:true}); fs.writeFileSync(path.join(OUT,FAMILY_PATH,"index.html"), familyPage());
 fs.copyFileSync(path.join(SRC,"custommug","couplemug.js"), path.join(OUT,"assets","couplemug.js"));
 fs.mkdirSync(path.join(OUT,COUPLE_PATH),{recursive:true}); fs.writeFileSync(path.join(OUT,COUPLE_PATH,"index.html"), couplePage());
+for (const f of ["valentine-night.webp","valentine-night-m.webp"]) fs.copyFileSync(path.join(SRC,f), path.join(OUT,"images",f));
 if (fs.existsSync(path.join(SRC,"couple-mugs.jpg"))) fs.copyFileSync(path.join(SRC,"couple-mugs.jpg"), path.join(OUT,"images","couple-mugs.jpg"));
 fs.copyFileSync(path.join(SRC,"custommug","mugcolor.js"), path.join(OUT,"assets","mugcolor.js"));
 fs.copyFileSync(path.join(SRC,"custommug","petmaker.js"), path.join(OUT,"assets","petmaker.js"));
