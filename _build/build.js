@@ -1669,7 +1669,7 @@ ${(() => {
         <div class="hub-3d" data-wrap="/images/mugs/custom-pet-portrait-mug-wrap.webp"><span class="m3d-hint" aria-hidden="true">⟵ Drag to spin ⟶</span></div>
         <div class="hub-flat" role="img" aria-label="Mug preview"></div>
         <div class="hub-case" role="img" aria-label="Phone case preview"><i class="hub-cam"></i></div>
-        <button type="button" class="hub-again">Change photo</button>
+        <span class="hub-rep">Representation only</span><button type="button" class="hub-again">Change photo</button>
         <span class="hub-spin" aria-hidden="true"></span>
       </div>
     </section>
@@ -1928,6 +1928,7 @@ fs.copyFileSync(path.join(SRC,"custommug","petmaker.js"), path.join(OUT,"assets"
 fs.copyFileSync(path.join(SRC,"custommug","photohub.js"), path.join(OUT,"assets","photohub.js"));
 fs.copyFileSync(path.join(SRC,"motion.js"), path.join(OUT,"assets","motion.js"));
 fs.copyFileSync(path.join(SRC,"custommug","welcome.js"), path.join(OUT,"assets","welcome.js"));
+fs.mkdirSync(path.join(OUT,"images"),{recursive:true}); fs.copyFileSync(path.join(SRC,"sample-dog.jpg"), path.join(OUT,"images","sample-dog.jpg")); fs.copyFileSync(path.join(SRC,"sample-puppy.jpg"), path.join(OUT,"images","sample-puppy.jpg"));  // stock photo (Unsplash, Berkay Gumustekin), shown as "Representation only"  // stock photo (Unsplash, Alvan Nee), shown as "Representation only"
 fs.copyFileSync(path.join(SRC,"custommug","wish.js"), path.join(OUT,"assets","wish.js"));
 fs.copyFileSync(path.join(SRC,"custommug","swipe.js"), path.join(OUT,"assets","swipe.js"));
 fs.mkdirSync(path.join(OUT,"assets","wish"),{recursive:true}); fs.readdirSync(path.join(SRC,"wish")).forEach(f => fs.copyFileSync(path.join(SRC,"wish",f), path.join(OUT,"assets","wish",f)));
