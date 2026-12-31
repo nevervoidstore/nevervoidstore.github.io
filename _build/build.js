@@ -810,7 +810,7 @@ ${footer("../").replace(/<script defer src="[^"]*guide\.js"><\/script>\n?/, "")}
 .cp-hero{position:relative;background:#3b1a49 url(/images/valentine-night.webp?v=1) 82% 100%/cover no-repeat;color:#fff;min-height:min(640px,88vh);display:flex}
 .cp-hin{width:100%;max-width:1120px;margin:0 auto;padding:clamp(84px,14vh,124px) 20px 40px}
 .cp-hero h1{font-family:Prata,Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,60px);line-height:1.1;max-width:11em;text-wrap:balance;text-shadow:0 2px 22px rgba(35,16,60,.55)}
-.cp-hero h1 em{display:block;font-family:Parisienne,cursive;font-style:normal;font-size:1.28em;line-height:1.05;color:#ffd9a0}
+.cp-hero h1 em{display:block;font-family:Parisienne,cursive;font-style:normal;font-size:1.28em;line-height:1.05;padding-bottom:.26em;color:#ffd9a0}
 .cp-hero p{max-width:27em;margin-top:14px;font-size:18px;line-height:1.5;text-shadow:0 1px 12px rgba(35,16,60,.75)}
 .cp-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.cp-cta a{padding:14px 22px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none}
 .cp-b1{background:#ffe3b8;color:#5a1030}.cp-b2{border:1.5px solid #ffe3b8;color:#fff;background:rgba(43,17,40,.42)}
