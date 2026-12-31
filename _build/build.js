@@ -87,7 +87,7 @@ PRODUCTS.forEach(p => {
   if (o.show === false && p.id !== "mug-custom" && p.id !== "case-custom") p.cmsHidden = true;
 });
 // pages made in the admin: nevervoidstore.com/<slug>/ (names already used by the site are not allowed)
-const CMS_RESERVED = new Set(["new-employee-welcome-mugs","admin","assets","blog","cases","custom-mug","family-mug","images","initials","policies","products","send-a-wish","send-a-wish-custom-mug","team","wall-art","corporate","thank-you","index","404","p"]);
+const CMS_RESERVED = new Set(["new-employee-welcome-mugs","admin","assets","blog","cases","custom-mug","family-mug","images","initials","policies","products","valentines-couple-mugs","send-a-wish","send-a-wish-custom-mug","team","wall-art","corporate","thank-you","index","404","p"]);
 const CMS_PAGES = CMS.C.pages.filter(x => x && /^[a-z0-9][a-z0-9-]*$/.test(x.slug || "") && !CMS_RESERVED.has(x.slug) && x.title && x.show !== false);
 const MASTER_MODELS = REAL[0].models;
 PRODUCTS.forEach(p => { if (p.type === "case" && !p.models) { p.models = MASTER_MODELS; p.imgFor = null; } });
@@ -737,6 +737,85 @@ ${footer("../")}
 <style>.fm-tabs{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.fm-tabs .cm-mode{padding:9px 8px;font-size:14px}#fm-line,#fm-from,#fm-own{display:block;width:100%;margin-top:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff}.fm-lines{margin:-6px 0 6px}.fm-lines .cm-chip{font-size:13px}</style>
 <script defer src="/assets/mugdesign.js"></script>
 <script defer src="/assets/familymug.js"></script>`;
+}
+// Couple mugs: /valentines-couple-mugs/ (two mugs that meet in the middle, four designs)
+const COUPLE_PATH = "valentines-couple-mugs", COUPLE_PRICE = 799;   // price for the set of 2
+const COUPLE_RZP = "";                                               // Razorpay item for the set. Empty = order on WhatsApp (never the single-mug page: it charges a different price)
+const VALENTINE_CUTOFF = "3 February", VALENTINE_UNTIL = "2027-02-03T23:59:59+05:30";
+function couplePage() {
+  const single = salePrice(PRODUCTS.find(p => p.id === "mug-custom")), url = `${BASE}/${COUPLE_PATH}/`, two = single * 2;
+  const desc = "Two mugs that belong together. Draw yourselves, tease each other in Kannada, Tamil, Malayalam, Telugu or Hindi, or join two cities. Personalised couple mugs, set of 2, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.";
+  const jsonld = [{"@context":"https://schema.org","@type":"Product","name":"Personalised Couple Mugs (set of 2)","description":desc,"image":`${BASE}/images/couple-mugs.jpg`,"brand":{"@type":"Brand","name":"NevervoidStore"},
+    "offers":{"@type":"Offer","priceCurrency":"INR","price":String(COUPLE_PRICE),"availability":"https://schema.org/MadeToOrder","url":url}}];
+  const D = [["us","The two of us","You, drawn as a pair"],["told","Told you so","For the one who is always right"],["heart","One heart","Your names, in your language"],["miles","Two cities","For long distance"]];
+  const lookBox = i => `<details class="cp-look" id="cp-look${i}"${i ? "" : " open"}><summary><span id="cp-lookn${i}"></span>’s look</summary>
+          <div class="cp-row"><span>Skin</span><div class="cp-skin"></div></div><div class="cp-row"><span>Hair</span><div class="cm-chips cp-hair"></div></div><div class="cp-row"><span>Wearing</span><div class="cm-chips cp-wear"></div></div><div class="cp-row"><span>Extras</span><div class="cm-chips cp-extra"></div></div></details>`;
+  return `${head({title:"Personalised Couple Mugs for Valentine's Day, Set of 2 | Nevervoid Store", desc, url, image:`${BASE}/images/couple-mugs.jpg`, root:"../", jsonld})}
+<body>
+${header("../","shop")}
+<main class="wrap cm cp">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Shop</a> › <span>Couple mugs</span></nav>
+  <section class="cm-hero"><h1>Two mugs that <em>belong together</em></h1>
+    <p class="lead">Pick a design, add your names and watch both mugs change as you type.</p>
+    <p class="cp-by" id="cp-by" data-until="${VALENTINE_UNTIL}">Order by <b>${VALENTINE_CUTOFF}</b> to have them for Valentine’s Day.</p></section>
+  <section class="pdp cm-grid">
+    <div class="cm-preview">
+      <div class="cp-stage" id="cp-stage" data-show="both"><canvas id="cp-a" width="620" height="620" role="img" aria-label="Preview of the first mug"></canvas><canvas id="cp-b" width="620" height="620" role="img" aria-label="Preview of the second mug"></canvas></div>
+      <div class="views cm-views" role="group" aria-label="Which mug to show"><button type="button" class="view cp-view on" aria-pressed="true" data-v="both"><span>Both</span></button><button type="button" class="view cp-view" aria-pressed="false" data-v="a"><span>First mug</span></button><button type="button" class="view cp-view" aria-pressed="false" data-v="b"><span>Second mug</span></button></div>
+    </div>
+    <div class="cm-form">
+      <div class="cm-step"><b>Design</b><div class="cp-designs" id="cp-designs" role="group" aria-label="Design">${D.map(d => `<button type="button" class="cp-d" data-d="${d[0]}" aria-pressed="false"><canvas data-d="${d[0]}" width="410" height="285" aria-hidden="true"></canvas><span>${d[1]}</span><small>${d[2]}</small></button>`).join("")}</div></div>
+      <div class="cm-step"><b>Your names</b><div class="cp-two"><input id="cp-n0" maxlength="14" autocomplete="off" aria-label="Name on the first mug"><input id="cp-n1" maxlength="14" autocomplete="off" aria-label="Name on the second mug"></div>
+        <span class="cm-note">Type in English, ಕನ್ನಡ, தமிழ், മലയാളം, తెలుగు or हिन्दी. Up to 14 letters each.</span></div>
+      <div class="cm-step" data-for="us">${lookBox(0)}${lookBox(1)}</div>
+      <div class="cm-step" data-for="told" hidden><b>Say it in</b><div id="cp-lang" class="cm-chips"></div><button type="button" class="cp-link" id="cp-swap">Swap who is always right</button></div>
+      <div class="cm-step" data-for="miles" hidden><b>Your cities</b><div class="cp-two"><input id="cp-c0" maxlength="20" autocomplete="off" aria-label="City on the first mug"><input id="cp-c1" maxlength="20" autocomplete="off" aria-label="City on the second mug"></div></div>
+      <label class="cm-step" data-for="us heart"><b>A date or a few words</b> <span class="muted">optional</span><input id="cp-y" maxlength="18" autocomplete="off" placeholder="e.g. since 2021"></label>
+      <div class="cm-step"><b>Colours</b><div id="cp-pal" class="cm-chips cp-pal"></div></div>
+      <p id="cp-warn" class="cm-warn" aria-live="polite" hidden></p>
+      <div id="cp-order" class="buybox">
+        <div class="pprice"><span class="now">${rupee(COUPLE_PRICE)}</span> <span class="cp-set">for both mugs. Bought singly, ${rupee(two)}.</span></div>
+        <label class="field">📍 Delivery pincode<input class="pin" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 560001" autocomplete="postal-code"></label>
+        <div class="pin-msg" hidden></div>
+        <button class="buy" type="button" data-order data-nobar${COUPLE_RZP ? ` data-rzp="${COUPLE_RZP}"` : ""} data-id="mug-couple" data-name="Couple Mugs (set of 2)" data-price="${COUPLE_PRICE}">Order both · ${rupee(COUPLE_PRICE)}</button>
+        <p class="pnote">Two 11oz white ceramic mugs. We print exactly what you see, on both sides of each mug. Delivered in 4–9 days.</p>
+      </div>
+    </div>
+  </section>
+  <section class="cp-faq"><h2>Before you order</h2>
+    <dl><dt>Can we both be “she” or both “he”?</dt><dd>Yes. Every look works on either mug.</dd>
+    <dt>Can the mugs go to two addresses?</dt><dd>The set ships together to one address. For two cities, message us on WhatsApp first and we’ll tell you what a second parcel costs.</dd>
+    <dt>What if one breaks on the way?</dt><dd>We replace it or refund you. See <a href="../policies/returns.html">returns</a>.</dd></dl></section>
+</main>
+${footer("../")}
+<style>
+.cp .cm-grid>*,.cp-designs>*,.cp-row>*,.cp .cm-views>*{min-width:0}@media(max-width:350px){.cp .cm-views .view{padding-left:4px;padding-right:4px;font-size:12px}.cp-row{grid-template-columns:1fr}}
+.cp-stage{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:1.6}
+.cp-stage canvas{position:absolute;top:50%;width:56.5%;height:auto;transform:translateY(-50%);mix-blend-mode:multiply}
+#cp-a{left:-2.6%}#cp-b{right:-2.6%}
+.cp-stage[data-show=a] #cp-b,.cp-stage[data-show=b] #cp-a{display:none}
+.cp-stage[data-show=a] canvas,.cp-stage[data-show=b] canvas{width:auto;height:112%;left:50%;right:auto;transform:translate(-50%,-50%)}
+.cp .cm-chips{display:flex;flex-wrap:wrap}.cp .cm-views{grid-template-columns:1fr 1fr 1fr}
+.cp-by{margin-top:10px;font-size:16px}
+.cp-designs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.cp-d{display:block;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px 10px;font:inherit;color:inherit;cursor:pointer}
+.cp-d canvas{display:block;width:100%;height:auto;margin-bottom:6px}.cp-d span{display:block;font-weight:700;font-size:15px}.cp-d small{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+.cp-d.on{border-color:#1f4d36;box-shadow:0 0 0 1.5px #1f4d36}
+.cp-d:focus-visible,.cp-sw:focus-visible,.cp-link:focus-visible,.cp-look summary:focus-visible{outline:3px solid #d9a441;outline-offset:2px}
+.cp-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cp input:not(.pin){display:block;width:100%;min-width:0;margin-top:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff}
+.cp-look{border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 14px;margin-bottom:10px}.cp-look summary{padding:13px 0;font-weight:700;cursor:pointer}
+.cp-row{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:start;padding:0 0 12px;font-size:14px}.cp-row>span{padding-top:8px;color:var(--muted)}.cp-row .cm-chips{margin:0}
+.cp-skin{display:flex;gap:10px}.cp-sw{width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}.cp-sw.on{box-shadow:0 0 0 2.5px #1f4d36}
+.cp-link{background:none;border:0;padding:12px 0 0;font:inherit;font-weight:700;color:#1f4d36;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cp-pal i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.cp-set{font-size:15px;color:var(--muted)}
+.cp-faq{max-width:680px;margin:44px 0 10px}.cp-faq dt{font-weight:700;margin-top:16px}.cp-faq dd{margin:4px 0 0;color:var(--muted)}
+.cp [hidden]{display:none!important}
+@media(max-width:860px){.cp .cm-preview{position:sticky;top:60px;z-index:5;background:var(--bg,#fbf6ec);padding-bottom:8px}.cp-stage{aspect-ratio:1.72}}
+</style>
+<script defer src="/assets/mugdesign.js"></script>
+<script defer src="/assets/couplemug.js"></script>`;
 }
 function wishPage(start) {
   const o = start ? WISH_OCC[start] : null, cp = PRODUCTS.find(p => p.id === "mug-custom"), price = salePrice(cp);
@@ -1633,7 +1712,7 @@ ${(() => {
   const CASES = PRODUCTS.filter(p => p.collection === "cases");
   const RAIL = ["snowy-gnome", "pink-christmas-trees", "candy-cane-pattern", "three-gnomes", "midnight-baubles", "santa-by-the-tree", "ice-blue-wonderland", "festive-puppies"].map(c => bySlug(c + "-glass-phone-case")).filter(Boolean);
   const TRIO = ["nordic-ornaments", "christmas-elf-village", "golden-reindeer"];
-  const OCC = [["🎄 Christmas", "index.html#christmas"], ["🎂 Birthday", WISH_PATH + "/birthday/"], ["💐 For Mom", WISH_PATH + "/mom/"], ["👔 For Dad", WISH_PATH + "/dad/"], ["💞 Anniversary", WISH_PATH + "/anniversary/"], ["🐾 Pet lovers", "index.html#pets"], ["👵 Family", FAMILY_PATH + "/"], ["🙏 Thank you", WISH_PATH + "/thank-you/"], ["🏢 Office & team", "corporate.html"]];
+  const OCC = [["💘 Valentine’s", COUPLE_PATH + "/"], ["🎄 Christmas", "index.html#christmas"], ["🎂 Birthday", WISH_PATH + "/birthday/"], ["💐 For Mom", WISH_PATH + "/mom/"], ["👔 For Dad", WISH_PATH + "/dad/"], ["💞 Anniversary", WISH_PATH + "/anniversary/"], ["🐾 Pet lovers", "index.html#pets"], ["👵 Family", FAMILY_PATH + "/"], ["🙏 Thank you", WISH_PATH + "/thank-you/"], ["🏢 Office & team", "corporate.html"]];
   const SHOW_XMAS = false;   // set false after Christmas to remove the Christmas panel
   return `
   <div class="wrap">
@@ -1911,7 +1990,7 @@ fs.copyFileSync(path.join(SRC,"guide.js"), path.join(OUT,"assets","guide.js"));
 fs.copyFileSync(path.join(SRC,"search.js"), path.join(OUT,"assets","search.js"));
 // search index: every product and maker page, read by assets/search.js when the search box first opens
 fs.writeFileSync(path.join(OUT,"search.json"), JSON.stringify([
-  ...[["Your Name Mug","custom-mug/","/images/custom-name-mug.jpg","Personalised mug name custom"],["Ajji, Paati, Nani, Amma Mug",FAMILY_PATH+"/","/images/family-mug.jpg","Personalised family grandma mom mug"],["Send a Wish Mug",WISH_PATH+"/","/images/send-a-wish.jpg","Personalised message wish birthday anniversary mom dad love mug"],["Christmas Initial Mugs A–Z","initials/","/images/mugs/christmas-initial-a-mug-b.webp","Letter initial alphabet personalised Christmas mug"],["All phone cases","cases/","/images/cases/designs/jolly-santa-sm.webp","Glass phone case iPhone Galaxy OnePlus Christmas cases"]].map(([n,u,i,k]) => ({n, u, i, k, p:""})),
+  ...[["Couple Mugs (set of 2)",COUPLE_PATH+"/","/images/couple-mugs.jpg","Valentine couple mugs love boyfriend girlfriend husband wife long distance pair personalised"],["Your Name Mug","custom-mug/","/images/custom-name-mug.jpg","Personalised mug name custom"],["Ajji, Paati, Nani, Amma Mug",FAMILY_PATH+"/","/images/family-mug.jpg","Personalised family grandma mom mug"],["Send a Wish Mug",WISH_PATH+"/","/images/send-a-wish.jpg","Personalised message wish birthday anniversary mom dad love mug"],["Christmas Initial Mugs A–Z","initials/","/images/mugs/christmas-initial-a-mug-b.webp","Letter initial alphabet personalised Christmas mug"],["All phone cases","cases/","/images/cases/designs/jolly-santa-sm.webp","Glass phone case iPhone Galaxy OnePlus Christmas cases"]].map(([n,u,i,k]) => ({n, u, i, k, p:""})),
   ...PRODUCTS.map(p => ({n:p.name, u:`products/${p.slug}.html`, i:`/images/products/${p.slug}.jpg`, k:[p.desc, (p.cats||[p.cat]).join(" "), p.type === "case" ? "phone case iphone galaxy oneplus glass" : "mug ceramic coffee"].join(" "), p:rupee(salePrice(p)), w: SALE.on ? rupee(p.price) : ""}))
 ]));
 fs.writeFileSync(path.join(OUT,"assets","report.js"), fs.readFileSync(path.join(SRC,"report.js"),"utf8").replace("__WA__", POL.CONTACT.whatsapp));
@@ -1923,6 +2002,9 @@ fs.copyFileSync(path.join(SRC,"custommug","custom-mug.js"), path.join(OUT,"asset
 fs.copyFileSync(path.join(SRC,"custommug","mugdesign.js"), path.join(OUT,"assets","mugdesign.js"));
 fs.copyFileSync(path.join(SRC,"custommug","familymug.js"), path.join(OUT,"assets","familymug.js"));
 fs.mkdirSync(path.join(OUT,FAMILY_PATH),{recursive:true}); fs.writeFileSync(path.join(OUT,FAMILY_PATH,"index.html"), familyPage());
+fs.copyFileSync(path.join(SRC,"custommug","couplemug.js"), path.join(OUT,"assets","couplemug.js"));
+fs.mkdirSync(path.join(OUT,COUPLE_PATH),{recursive:true}); fs.writeFileSync(path.join(OUT,COUPLE_PATH,"index.html"), couplePage());
+if (fs.existsSync(path.join(SRC,"couple-mugs.jpg"))) fs.copyFileSync(path.join(SRC,"couple-mugs.jpg"), path.join(OUT,"images","couple-mugs.jpg"));
 fs.copyFileSync(path.join(SRC,"custommug","mugcolor.js"), path.join(OUT,"assets","mugcolor.js"));
 fs.copyFileSync(path.join(SRC,"custommug","petmaker.js"), path.join(OUT,"assets","petmaker.js"));
 fs.copyFileSync(path.join(SRC,"custommug","photohub.js"), path.join(OUT,"assets","photohub.js"));
@@ -1973,7 +2055,7 @@ fs.writeFileSync(path.join(OUT,"admin","catalog.json"), JSON.stringify({ content
   pages: CMS.C.pages, reserved: [...CMS_RESERVED], cats: CAT_NAMES,
   settings: { sale_on: SALE.on, sale_percent: SALE.pct, sale_name: SALE.label, sale_ends: SALE.ends, christmas_cutoff: ADMIN.cutLong, delivery_cities: ADMIN.cities.list.map(c => c[0] + " " + c[1]).join(", ") } }));
 fs.writeFileSync(path.join(OUT,"robots.txt"), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${BASE}/sitemap.xml\n`);
-const urls = [BASE+"/", BASE+"/custom-mug/", BASE+"/"+FAMILY_PATH+"/", BASE+"/"+WISH_PATH+"/", ...Object.values(WISH_OCC).map(x => `${BASE}/${WISH_PATH}/${x.seo.slug}/`), BASE+"/team/", BASE+"/new-employee-welcome-mugs/", BASE+"/cases/", BASE+"/initials/", ...INITIALS().map(p => `${BASE}/initials/${p.letter.toLowerCase()}/`), BASE+"/corporate.html", BASE+"/blog/index.html", BASE+"/wall-art/", ...PAGES.map(pg=>`${BASE}/policies/${pg.slug}.html`), ...POSTS.map(p=>`${BASE}/blog/${p.slug}.html`), ...PRODUCTS.map(p=>`${BASE}/products/${p.slug}.html`), ...CMS_PAGES.map(pg=>`${BASE}/${pg.slug}/`)];
+const urls = [BASE+"/", BASE+"/custom-mug/", BASE+"/"+FAMILY_PATH+"/", BASE+"/"+COUPLE_PATH+"/", BASE+"/"+WISH_PATH+"/", ...Object.values(WISH_OCC).map(x => `${BASE}/${WISH_PATH}/${x.seo.slug}/`), BASE+"/team/", BASE+"/new-employee-welcome-mugs/", BASE+"/cases/", BASE+"/initials/", ...INITIALS().map(p => `${BASE}/initials/${p.letter.toLowerCase()}/`), BASE+"/corporate.html", BASE+"/blog/index.html", BASE+"/wall-art/", ...PAGES.map(pg=>`${BASE}/policies/${pg.slug}.html`), ...POSTS.map(p=>`${BASE}/blog/${p.slug}.html`), ...PRODUCTS.map(p=>`${BASE}/products/${p.slug}.html`), ...CMS_PAGES.map(pg=>`${BASE}/${pg.slug}/`)];
 fs.writeFileSync(path.join(OUT,"sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT,"404.html"), `${head({title:"Page not found | Nevervoid Store", desc:"This page doesn't exist. Browse our Christmas mugs, pet mugs and phone cases.", url:BASE+"/404.html", image:BASE+"/images/og-home.jpg", root:"/"})}
 <body>${header("/","")}<main class="wrap" style="text-align:center;padding:80px 20px"><h1 style="font-family:Prata,serif;font-size:40px">This page wandered off</h1><p style="color:var(--muted);margin:10px 0 24px">Let's get you back to the mugs.</p><a class="buy" style="display:inline-block;padding:12px 22px" href="/index.html">Browse all products</a></main><script>
