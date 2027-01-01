@@ -21,15 +21,19 @@ module.exports = [
 <p>Keep it light. A big, serious gift this early can feel like pressure. Something they'll use every day, with a small personal touch, says "I like you" without saying "I've planned our wedding".</p>
 <p>A mug with a short line on it works beautifully here. Not a paragraph. Just a phrase that makes them smile at 8am.</p>
 {{maker:wish:love}}
+<p>Or skip the wording altogether and pick one of our ready-made <a href="../valentines-couple-mugs/#ready">Valentine's Day love mugs</a>: two people under a big moon, a rainy auto ride, filter coffee for two.</p>
+{{product:mug-same-moon-couple-mug}}
 
 <h2>If you've been together for years</h2>
 <p>This is where gifts get lazy, because "they already know I love them". They do. But being reminded still lands differently. Think back to something from early on and bring it back. The date you met. A line from your first long text conversation. What you called each other before you had proper pet names.</p>
 <p>Put it somewhere they'll see it every morning. That's the whole trick.</p>
 {{maker:name}}
+<p>If you both drink from it, make it a pair. Our <a href="../valentines-couple-mugs/#make">personalised couple mugs</a> have the two of you drawn on the front and a handwritten-style note from each of you on the back.</p>
 
 <h2>If you're apart this year</h2>
 <p>Long distance is hard, and Valentine's Day can make it harder. A gift that arrives at their door is a small way of being there. Pick something they'll use when they're missing you: their morning coffee, their phone in their hand all day.</p>
 <p>Write the message as if you're sitting across from them. It doesn't need to be clever. "Counting the days" is enough when it's true.</p>
+<p>There's a <a href="../valentines-couple-mugs/?d=miles#make">two cities design</a> for exactly this: your city on one mug, theirs on the other, and a dotted line between them.</p>
 
 <h2>If there's a third member of the family</h2>
 <p>Some couples are really a trio: you, them, and a dog who sleeps exactly where you want to put your feet. A portrait of your pet on a mug is the kind of gift that gets an immediate "oh my god" and a photo on the family WhatsApp group.</p>

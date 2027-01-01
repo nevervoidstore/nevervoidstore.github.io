@@ -744,30 +744,30 @@ const COUPLE_RZP = "";                                               // Razorpay
 const VALENTINE_CUTOFF = "3 February", VALENTINE_UNTIL = "2027-02-03T23:59:59+05:30";
 function couplePage() {
   const single = salePrice(PRODUCTS.find(p => p.id === "mug-custom")), url = `${BASE}/${COUPLE_PATH}/`, two = single * 2;
-  const desc = "Romantic mugs for Valentine’s Day: ready-made love mugs, or a personalised pair with the two of you drawn on the front and your note on the back. Delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.";
+  const desc = "Romantic Valentine’s Day mugs: ready-made love mugs, or personalised couple mugs with the two of you drawn on the front and a note on the back.";
   const jsonld = [{"@context":"https://schema.org","@type":"Product","name":"Personalised Couple Mugs (set of 2)","description":desc,"image":`${BASE}/images/couple-mugs.jpg`,"brand":{"@type":"Brand","name":"NevervoidStore"},
     "offers":{"@type":"Offer","priceCurrency":"INR","price":String(COUPLE_PRICE),"availability":"https://schema.org/MadeToOrder","url":url}}];
   const D = [["us","The two of us","You, drawn as a pair"],["told","Told you so","For the one who is always right"],["heart","One heart","Your names, in your language"],["miles","Two cities","For long distance"]];
   const lookBox = i => `<details class="cp-look" id="cp-look${i}"${i ? "" : " open"}><summary><span id="cp-lookn${i}"></span>’s look</summary>
           <div class="cp-row"><span>Skin</span><div class="cp-skin"></div></div><div class="cp-row"><span>Hair</span><div class="cm-chips cp-hair"></div></div><div class="cp-row"><span>Wearing</span><div class="cm-chips cp-wear"></div></div><div class="cp-row"><span>Extras</span><div class="cm-chips cp-extra"></div></div></details>`;
   const READY = PRODUCTS.filter(p => p.collection === "love");
-  const rcard = p => `<a class="cp-r" href="../products/${p.slug}.html"><img src="/images/mugs/${p.slug}-b.webp" alt="${esc(p.name)}" width="620" height="620" loading="lazy"><b>${esc(p.name.replace(/ (Couple|Love)? ?Mug$/, "").replace(/ (Kannada|Tamil)$/, " · $1"))}</b><span>${esc(p.desc)}</span><i>${rupee(salePrice(p))}${SALE.on ? ` <s>${rupee(p.price)}</s>` : ""}</i></a>`;
-  return `${head({title:"Romantic Valentine's Day Mugs & Personalised Couple Mugs | Nevervoid Store", desc, url, image:`${BASE}/images/couple-mugs.jpg`, root:"../", jsonld})}
+  const rcard = p => `<a class="cp-r" href="../products/${p.slug}.html"><img src="/images/mugs/${p.slug}-b.webp" alt="${esc(p.name)}: ${esc(p.desc)}" width="620" height="620" loading="lazy"><b>${esc(p.name.replace(/ (Couple|Love)? ?Mug$/, "").replace(/ (Kannada|Tamil)$/, " · $1"))}</b><span>${esc(p.desc)}</span><i>${rupee(salePrice(p))}${SALE.on ? ` <s>${rupee(p.price)}</s>` : ""}</i></a>`;
+  return `${head({title:"Valentine's Day Couple Mugs & Love Mugs | Nevervoid Store", desc, url, image:`${BASE}/images/couple-mugs.jpg`, root:"../", jsonld})}
 <body>
 ${header("../","shop")}
 <section class="cp-hero"><div class="cp-hin">
   <h1>The first thing they hold <em>every morning</em></h1>
-  <p>Give them a mug that says it for you. Draw the two of you, hide a note on the back, or pick one that’s ready to give.</p>
+  <p>Romantic couple mugs for Valentine’s Day. Draw the two of you, hide a note on the back, or pick a love mug that’s ready to give.</p>
   <div class="cp-cta"><a class="cp-b1" href="#make">Make one for us</a><a class="cp-b2" href="#ready">See ready-made mugs</a></div>
   <p class="cp-by" id="cp-by" data-until="${VALENTINE_UNTIL}">Order by <b>${VALENTINE_CUTOFF}</b> to have it for Valentine’s Day.</p>
 </div></section>
 <section class="cp-ready" id="ready"><div class="wrap">
-  <h2>Ready to give</h2><p>No typing, no choosing colours. Just the right one.</p>
+  <h2>Valentine’s mugs, ready to give</h2><p>No typing, no choosing colours. Just the right one.</p>
   <div class="cp-rg">${READY.map(rcard).join("")}<a class="cp-r cp-own" href="#make"><b>Or make it only yours</b><span>Your faces, your names, your words.</span><i>${rupee(COUPLE_PRICE)} for two mugs</i></a></div>
 </div></section>
 <main class="wrap cm cp" id="make">
   <section class="cm-hero"><h2>Two mugs that <em>belong together</em></h2>
-    <p class="lead">One for you, one for them. Your story on the front, and on the back a note only they will read.</p></section>
+    <p class="lead">Personalised couple mugs, in a set of two. Your story on the front, and on the back a note only they will read.</p></section>
   <section class="pdp cm-grid">
     <div class="cm-preview">
       <div class="cp-stage" id="cp-stage"><canvas id="cp-a" width="620" height="620" role="img" aria-label="Preview of the first mug"></canvas><canvas id="cp-b" width="620" height="620" role="img" aria-label="Preview of the second mug"></canvas></div>
@@ -795,8 +795,14 @@ ${header("../","shop")}
       </div>
     </div>
   </section>
+  <section class="cp-faq"><h2>Which Valentine’s mug should you pick?</h2>
+    <dl><dt>For your girlfriend or wife</dt><dd>The <a href="../products/jasmine-heart-love-mug.html">jasmine heart mug</a> if she loves mallige, or <a href="../products/nanna-jeeva-kannada-love-mug.html">“nanna jeeva” in Kannada</a> or <a href="../products/en-uyire-tamil-love-mug.html">“en uyire” in Tamil</a> if that’s the language you say it in.</dd>
+    <dt>For your boyfriend or husband</dt><dd>The <a href="../products/filter-coffee-for-two-mug.html">filter coffee mug</a> for the one who can’t start the day without it, or the <a href="../products/rainy-auto-ride-couple-mug.html">rainy auto ride mug</a> for the one you take the long way home with.</dd>
+    <dt>For a long-distance relationship</dt><dd>The <a href="../products/same-moon-couple-mug.html">same moon mug</a>, or personalised couple mugs in the Two cities design, with your city on one and theirs on the other.</dd>
+    <dt>Still not sure?</dt><dd>Here are more <a href="../blog/valentines-day-gifts-india-personal.html">Valentine’s Day gift ideas that feel personal</a>, with lines you can write on the back.</dd></dl></section>
   <section class="cp-faq"><h2>Before you order</h2>
-    <dl><dt>Can we both be “she” or both “he”?</dt><dd>Yes. Every look works on either mug.</dd>
+    <dl><dt>When will my Valentine’s mugs arrive?</dt><dd>In 4–9 days, in Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.</dd>
+    <dt>Can we both be “she” or both “he”?</dt><dd>Yes. Every look works on either mug.</dd>
     <dt>Can the mugs go to two addresses?</dt><dd>The set ships together to one address. For two cities, message us on WhatsApp first and we’ll tell you what a second parcel costs.</dd>
     <dt>What if one breaks on the way?</dt><dd>We replace it or refund you. See <a href="../policies/returns.html">returns</a>.</dd></dl></section>
 </main>
@@ -1657,7 +1663,7 @@ function reviewsBlock(list, title) {
 function productPage(p) {
   const url = `${BASE}/products/${p.slug}.html`, img = `${BASE}/images/share/${p.slug}.jpg`;
   const imgs = p.photoMug ? [img, `${BASE}/images/mugs/${p.slug}-b.webp`, `${BASE}/images/mugs/${p.slug}-a.webp`] : [img];
-  const title = `${p.name} | ${catLabel(p)} ${typeLabel(p)} | Nevervoid Store`;
+  const title = p.collection === "love" ? `${p.name} | Valentine's Gift | Nevervoid Store` : `${p.name} | ${catLabel(p)} ${typeLabel(p)} | Nevervoid Store`;
   const desc = `${p.desc} ${SALE.on ? SALE.label + " " + rupee(salePrice(p)) + " (was " + rupee(p.price) + ")" : rupee(p.price)}, made to order and delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.`.slice(0, 158);
   const others = PRODUCTS.filter(x => x.id !== p.id);
   // same type only (cases with cases, mugs with mugs), single initial letters left out, picks vary per page
@@ -1671,7 +1677,7 @@ function productPage(p) {
      "offers":{"@type":"Offer","url":url,"priceCurrency":"INR","price":String(salePrice(p)),...(SALE.on ? {"priceValidUntil":SALE.ends} : {}),"availability":"https://schema.org/MadeToOrder","itemCondition":"https://schema.org/NewCondition","seller":{"@id":BASE+"/#org"}}},
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"Shop","item":BASE+"/"},
-      {"@type":"ListItem","position":2,"name":catLabel(p)+" gifts","item":BASE+"/#"+p.cat},
+      {"@type":"ListItem","position":2,"name":p.collection === "love" ? "Valentine's mugs" : catLabel(p)+" gifts","item":p.collection === "love" ? `${BASE}/${COUPLE_PATH}/` : BASE+"/#"+p.cat},
       {"@type":"ListItem","position":3,"name":p.name,"item":url}]}
   ];
   { const rv = reviewsFor(p); if (rv.length) Object.assign(jsonld[0], {   // star ratings in Google, only from real approved reviews
@@ -1686,7 +1692,7 @@ function productPage(p) {
 <body>
 ${header("../","")}
 <main class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Shop</a> › ${p.collection === "initials" ? `<a href="../initials/">Initials</a>` : p.collection === "cases" ? `<a href="../cases/">Phone cases</a>` : `<a href="../index.html#${p.cat}">${catLabel(p)} gifts</a>`} › <span>${esc(p.name)}</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Shop</a> › ${p.collection === "initials" ? `<a href="../initials/">Initials</a>` : p.collection === "cases" ? `<a href="../cases/">Phone cases</a>` : p.collection === "love" ? `<a href="../${COUPLE_PATH}/">Valentine’s mugs</a>` : `<a href="../index.html#${p.cat}">${catLabel(p)} gifts</a>`} › <span>${esc(p.name)}</span></nav>
   <section class="pdp">
     ${(() => {
       // swipe between designs of the same kind (all cases, or all ready-made mugs)
