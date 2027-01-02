@@ -87,7 +87,7 @@ PRODUCTS.forEach(p => {
   if (o.show === false && p.id !== "mug-custom" && p.id !== "case-custom") p.cmsHidden = true;
 });
 // pages made in the admin: nevervoidstore.com/<slug>/ (names already used by the site are not allowed)
-const CMS_RESERVED = new Set(["new-employee-welcome-mugs","admin","assets","blog","cases","custom-mug","family-mug","images","initials","policies","products","valentines-couple-mugs","send-a-wish","send-a-wish-custom-mug","team","wall-art","corporate","thank-you","index","404","p"]);
+const CMS_RESERVED = new Set(["gift-finder","new-employee-welcome-mugs","admin","assets","blog","cases","custom-mug","family-mug","images","initials","policies","products","valentines-couple-mugs","send-a-wish","send-a-wish-custom-mug","team","wall-art","corporate","thank-you","index","404","p"]);
 const CMS_PAGES = CMS.C.pages.filter(x => x && /^[a-z0-9][a-z0-9-]*$/.test(x.slug || "") && !CMS_RESERVED.has(x.slug) && x.title && x.show !== false);
 const MASTER_MODELS = REAL[0].models;
 PRODUCTS.forEach(p => { if (p.type === "case" && !p.models) { p.models = MASTER_MODELS; p.imgFor = null; } });
@@ -164,7 +164,7 @@ ${metaHead()}
 function header(root, active) {
   const I = {search:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
     menu:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'};
-  const links = [["Shop", `${root}index.html#shop`, "shop"], ["Personalised", `${root}index.html#personalise`, ""], ["Gifts", `${root}index.html#occasions`, ""], ["Phone cases", `${root}cases/`, "cases"], ["Corporate", `${root}corporate.html`, "corp"]];
+  const links = [["🎁 Find a gift", `${root}${FINDER_PATH}/`, "finder"], ["Shop", `${root}index.html#shop`, "shop"], ["Personalised", `${root}index.html#personalise`, ""], ["Gifts", `${root}index.html#occasions`, ""], ["Phone cases", `${root}cases/`, "cases"], ["Corporate", `${root}corporate.html`, "corp"]];
   return `<header>
   <div class="wrap">
     <a class="logo" href="${root}index.html">NevervoidStore</a>
@@ -191,6 +191,7 @@ function footer(root) {
   return `<footer>
   <div class="foot-links">
     <a href="${root}index.html">All products</a>
+    <a href="${root}${FINDER_PATH}/">Gift finder</a>
     <a href="${root}index.html#pets">Pet gifts</a>
     <a href="${root}products/custom-pet-portrait-mug.html">Custom pet portrait mug</a>
     <a href="${root}wall-art/">Wall art</a>
@@ -593,6 +594,66 @@ ${footer("../")}
 <script defer src="/assets/team.js"></script>`;
 }
 
+
+// ---------- Gift finder: /gift-finder/ — three taps (who · what they love · mug or case) to three gifts ----------
+const FINDER_PATH = "gift-finder";
+function finderData() {
+  const cp = PRODUCTS.find(p => p.id === "mug-custom"), pc = PRODUCTS.find(p => p.slug === "custom-pet-iphone-case"), pm = PRODUCTS.find(p => p.slug === "custom-pet-portrait-mug");
+  const mk = (id, name, img, url, p, type, who, love, cta, line) => ({ id, name, img, url: "/" + url, price: salePrice(p), was: SALE.on ? p.price : 0, type, who, love, cta, line, maker: 1 });
+  const ALL = ["partner","mom","dad","grandma","friend","pet","team","me"];
+  const items = [
+    mk("name", "Their Name Mug", "/images/custom-name-mug.jpg", "custom-mug/", cp, "mug", ALL, ["name","coffee","funny"], "Add their name", "Their name, a short line, a style you pick"),
+    pm && mk("petmug", "Their Pet’s Portrait Mug", "/images/pet-mug.jpg", "products/custom-pet-portrait-mug.html", pm, "mug", ["pet","friend","partner","me","mom","dad"], ["pets","photo"], "Add their pet", "Upload a photo of their pet"),
+    pc && mk("petcase", "Their Photo Phone Case", "/images/case-photo-sample.jpg", "products/custom-pet-iphone-case.html", pc, "case", ["pet","friend","partner","me"], ["pets","photo"], "Add a photo", "Any photo, edge to edge on their model"),
+    mk("family", "Ajji, Paati, Nani, Amma Mug", "/images/family-mug.jpg", FAMILY_PATH + "/", cp, "mug", ["grandma","mom"], ["name","words","coffee"], "Make theirs", "What you call them, plus their famous line"),
+    mk("wish-mom", "A Mug That Says It For You (Mom)", "/images/send-a-wish.jpg", WISH_PATH + "/mom/", cp, "mug", ["mom"], ["words","love","flowers"], "Write your words", "Your own words, with a pretty pattern"),
+    mk("wish-dad", "A Mug That Says It For You (Dad)", "/images/send-a-wish.jpg", WISH_PATH + "/dad/", cp, "mug", ["dad"], ["words","funny","coffee"], "Write your words", "Your own words, with a pattern he'll like"),
+    mk("wish-love", "Your Words, On Their Mug", "/images/send-a-wish.jpg", WISH_PATH + "/anniversary/", cp, "mug", ["partner"], ["love","words"], "Write your words", "Say it your way, see it before you order"),
+    mk("wish-friend", "A Mug For Your Best Friend", "/images/send-a-wish.jpg", WISH_PATH + "/best-friend/", cp, "mug", ["friend"], ["funny","words"], "Write your words", "Inside jokes welcome"),
+    mk("wish-thanks", "A Thank-You Mug", "/images/send-a-wish.jpg", WISH_PATH + "/thank-you/", cp, "mug", ["team","friend"], ["words"], "Write your words", "A thank-you they'll see every morning"),
+    mk("welcome", "Welcome Mug With Their Name & Your Logo", "/images/og-corporate.jpg", WELCOME_PATH + "/", cp, "mug", ["team"], ["name","coffee"], "Design it", "No minimum order, preview first"),
+    { id: "couple", name: "A Matching Couple Mug Set", img: "/images/couple-mugs.jpg", url: "/" + COUPLE_PATH + "/", price: COUPLE_PRICE, was: 0, type: "mug", who: ["partner"], love: ["love","name"], cta: "Make the pair", line: "Two mugs, your names, one little story", maker: 1 },
+  ].filter(Boolean);
+  const kw = (p, re) => re.test((p.name + " " + p.desc).toLowerCase());
+  PRODUCTS.filter(p => !p.hidden && !p.maker && !/^custom-pet-/.test(p.slug) && (p.type === "mug" || p.type === "case") && !(p.cats || []).includes("christmas")).forEach(p => {
+    const love = [], who = [];
+    if ((p.cats || []).includes("pets") || kw(p, /\b(dog|dogs|cat|cats|pup|pet|dachshund|paw)/)) love.push("pets"), who.push("pet","friend","me");
+    if ((p.cats || []).includes("love") || kw(p, /love|heart|couple|moon|jeeva|for two|together/)) love.push("love"), who.push("partner");
+    if (kw(p, /coffee|chai|filter|brew|tea/)) love.push("coffee"), who.push("friend","dad","mom","team","me");
+    if (kw(p, /bloom|flower|rose|jasmine|floral|garden/)) love.push("flowers"), who.push("mom","grandma","friend","partner");
+    if (kw(p, /regret|guilty|explain|wasn.t me|did it|lady|sarcas|funny/)) love.push("funny"), who.push("friend","me");
+    if (!love.length) return;
+    items.push({ id: p.slug, name: p.name, img: "/images/products/" + p.slug + ".jpg", url: "/products/" + p.slug + ".html", price: salePrice(p), was: SALE.on ? p.price : 0, type: p.type, who: [...new Set(who)], love, cta: "View & buy", line: p.desc, maker: 0 });
+  });
+  return items;
+}
+function finderPage() {
+  const url = `${BASE}/${FINDER_PATH}/`, title = "Gift Finder: The Right Personalised Gift in 3 Taps | NevervoidStore";
+  const desc = "Tell us who it’s for and what they love. Three taps and you get three personalised gift ideas: name mugs, pet mugs and photo phone cases, delivered in 4–9 days.";
+  const Q = [
+    { k: "who", q: "Who is it for?", o: [["partner","💕","My partner"],["mom","👩","Mom"],["dad","👨","Dad"],["grandma","👵","Grandma"],["friend","🤝","A friend"],["pet","🐶","A pet parent"],["team","💼","Someone at work"],["me","😊","Me!"]] },
+    { k: "love", q: "What do they love?", o: [["coffee","☕","Coffee & chai"],["pets","🐾","Their pet"],["love","❤️","Us two"],["funny","😂","A good laugh"],["flowers","🌸","Pretty things"],["photo","📸","A special photo"],["name","✍️","Their name"],["words","💌","Sweet words"]] },
+    { k: "type", q: "Mug or phone case?", o: [["mug","☕","A mug"],["case","📱","A phone case"],["any","🎁","Surprise me"]] },
+  ];
+  return `${head({title, desc, url, image:`${BASE}/images/og-home.jpg`, root:"../"})}
+<body class="gf-body">
+${header("../","")}
+<main class="gf" id="gf">
+  <div class="gf-top"><button type="button" class="gf-back" hidden aria-label="Back">←</button><div class="gf-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div><a class="gf-skip" href="../index.html#shop">See everything</a></div>
+  ${Q.map((q, i) => `<section class="gf-step${i ? "" : " on"}" data-k="${q.k}" aria-live="polite">
+    <p class="gf-n">${i + 1} of 3</p><h1 class="gf-q">${q.q}</h1>
+    <div class="gf-opts gf-opts-${q.o.length}">${q.o.map(([v, e, t]) => `<button type="button" class="gf-o" data-v="${v}"><span class="gf-e">${e}</span><span class="gf-t">${t}</span></button>`).join("")}</div>
+  </section>`).join("\n  ")}
+  <section class="gf-step gf-res" data-k="res" aria-live="polite">
+    <p class="gf-n">Your gifts</p><h1 class="gf-q" id="gf-rh">Here are 3 we think they’ll love</h1>
+    <div class="gf-cards" id="gf-cards"></div>
+    <div class="gf-more"><button type="button" class="gf-again">↺ Start again</button><a href="../index.html#shop">See all gifts →</a></div>
+  </section>
+</main>
+${footer("../")}
+<script>window.NV_FINDER = ${JSON.stringify(finderData())};</script>
+<script defer src="/assets/finder.js"></script>`;
+}
 // ---------- Welcome mugs for new joiners: /new-employee-welcome-mugs/ ----------
 const WELCOME_PATH = "new-employee-welcome-mugs";
 function welcomePage() {
@@ -1758,7 +1819,7 @@ ${(() => {
         <div class="hp-kick">Personalised gifts · made to order</div>
         <h1>Gifts with their name, their pet, <em>their photo.</em></h1>
         <p>Mugs and phone cases printed just for them. See a preview before you pay, delivered in 4–9 days.</p>
-        <div class="hp-ctas"><a class="hp-btn" href="#personalise">Personalise a gift</a><a class="hp-lnk" href="#shop">Shop all designs →</a></div>
+        <div class="hp-ctas"><a class="hp-btn" href="${FINDER_PATH}/">🎁 Find a gift in 3 taps</a><a class="hp-lnk" href="#shop">Shop all designs →</a></div>
         <ul class="hp2-trust"><li>Preview before print</li><li>Secure Razorpay checkout</li><li>${ADMIN.cities.and}</li></ul>
       </div>
       <div class="hp2-picks">${[
@@ -2041,6 +2102,7 @@ fs.copyFileSync(path.join(SRC,"custommug","petmaker.js"), path.join(OUT,"assets"
 fs.copyFileSync(path.join(SRC,"custommug","photohub.js"), path.join(OUT,"assets","photohub.js"));
 fs.copyFileSync(path.join(SRC,"motion.js"), path.join(OUT,"assets","motion.js"));
 fs.copyFileSync(path.join(SRC,"custommug","welcome.js"), path.join(OUT,"assets","welcome.js"));
+fs.copyFileSync(path.join(SRC,"custommug","finder.js"), path.join(OUT,"assets","finder.js"));
 fs.mkdirSync(path.join(OUT,"images"),{recursive:true}); fs.copyFileSync(path.join(SRC,"sample-dog.jpg"), path.join(OUT,"images","sample-dog.jpg")); fs.copyFileSync(path.join(SRC,"sipper-600ml-wm.jpg"), path.join(OUT,"images","sipper-600ml-wm.jpg")); fs.copyFileSync(path.join(SRC,"case-photo-sample.jpg"), path.join(OUT,"images","case-photo-sample.jpg")); fs.copyFileSync(path.join(SRC,"sample-puppy.jpg"), path.join(OUT,"images","sample-puppy.jpg"));  // stock photo (Unsplash, Berkay Gumustekin), shown as "Representation only"  // stock photo (Unsplash, Alvan Nee), shown as "Representation only"
 fs.copyFileSync(path.join(SRC,"custommug","wish.js"), path.join(OUT,"assets","wish.js"));
 fs.copyFileSync(path.join(SRC,"custommug","swipe.js"), path.join(OUT,"assets","swipe.js"));
@@ -2056,6 +2118,7 @@ fs.copyFileSync(path.join(SRC,"custommug","team.js"), path.join(OUT,"assets","te
 fs.copyFileSync(path.join(SRC,"custommug","team-template.xlsx"), path.join(OUT,"assets","team-template.xlsx"));
 fs.mkdirSync(path.join(OUT,"team"),{recursive:true}); fs.writeFileSync(path.join(OUT,"team","index.html"), teamPage());
 fs.mkdirSync(path.join(OUT,WELCOME_PATH),{recursive:true}); fs.writeFileSync(path.join(OUT,WELCOME_PATH,"index.html"), welcomePage());
+fs.mkdirSync(path.join(OUT,FINDER_PATH),{recursive:true}); fs.writeFileSync(path.join(OUT,FINDER_PATH,"index.html"), finderPage());
 if (TEAM_API) { fs.mkdirSync(path.join(OUT,"team","join"),{recursive:true}); fs.writeFileSync(path.join(OUT,"team","join","index.html"), customMugPage(true)); }
 fs.mkdirSync(path.join(OUT,"assets","custommug"),{recursive:true}); for (const f of ["mug-a.jpg","mug-b.jpg","map-a-s.png","map-a-v.png","map-b-s.png","map-b-v.png","tint-a.png","tint-b.png","iconindex.json"]) fs.copyFileSync(path.join(SRC,"custommug",f), path.join(OUT,"assets","custommug",f));
 fs.mkdirSync(path.join(OUT,"assets","fonts"),{recursive:true}); for (const f of fs.readdirSync(path.join(SRC,"custommug","fonts"))) fs.copyFileSync(path.join(SRC,"custommug","fonts",f), path.join(OUT,"assets","fonts",f));
@@ -2086,7 +2149,7 @@ fs.writeFileSync(path.join(OUT,"admin","catalog.json"), JSON.stringify({ content
   pages: CMS.C.pages, reserved: [...CMS_RESERVED], cats: CAT_NAMES,
   settings: { sale_on: SALE.on, sale_percent: SALE.pct, sale_name: SALE.label, sale_ends: SALE.ends, christmas_cutoff: ADMIN.cutLong, delivery_cities: ADMIN.cities.list.map(c => c[0] + " " + c[1]).join(", ") } }));
 fs.writeFileSync(path.join(OUT,"robots.txt"), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${BASE}/sitemap.xml\n`);
-const urls = [BASE+"/", BASE+"/custom-mug/", BASE+"/"+FAMILY_PATH+"/", BASE+"/"+COUPLE_PATH+"/", BASE+"/"+WISH_PATH+"/", ...Object.values(WISH_OCC).map(x => `${BASE}/${WISH_PATH}/${x.seo.slug}/`), BASE+"/team/", BASE+"/new-employee-welcome-mugs/", BASE+"/cases/", BASE+"/initials/", ...INITIALS().map(p => `${BASE}/initials/${p.letter.toLowerCase()}/`), BASE+"/corporate.html", BASE+"/blog/index.html", BASE+"/wall-art/", ...PAGES.map(pg=>`${BASE}/policies/${pg.slug}.html`), ...POSTS.map(p=>`${BASE}/blog/${p.slug}.html`), ...PRODUCTS.map(p=>`${BASE}/products/${p.slug}.html`), ...CMS_PAGES.map(pg=>`${BASE}/${pg.slug}/`)];
+const urls = [BASE+"/", BASE+"/custom-mug/", BASE+"/"+FAMILY_PATH+"/", BASE+"/"+COUPLE_PATH+"/", BASE+"/"+WISH_PATH+"/", ...Object.values(WISH_OCC).map(x => `${BASE}/${WISH_PATH}/${x.seo.slug}/`), BASE+"/team/", BASE+"/new-employee-welcome-mugs/", BASE+"/gift-finder/", BASE+"/cases/", BASE+"/initials/", ...INITIALS().map(p => `${BASE}/initials/${p.letter.toLowerCase()}/`), BASE+"/corporate.html", BASE+"/blog/index.html", BASE+"/wall-art/", ...PAGES.map(pg=>`${BASE}/policies/${pg.slug}.html`), ...POSTS.map(p=>`${BASE}/blog/${p.slug}.html`), ...PRODUCTS.map(p=>`${BASE}/products/${p.slug}.html`), ...CMS_PAGES.map(pg=>`${BASE}/${pg.slug}/`)];
 fs.writeFileSync(path.join(OUT,"sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT,"404.html"), `${head({title:"Page not found | Nevervoid Store", desc:"This page doesn't exist. Browse our Christmas mugs, pet mugs and phone cases.", url:BASE+"/404.html", image:BASE+"/images/og-home.jpg", root:"/"})}
 <body>${header("/","")}<main class="wrap" style="text-align:center;padding:80px 20px"><h1 style="font-family:Marcellus,serif;font-size:40px">This page wandered off</h1><p style="color:var(--muted);margin:10px 0 24px">Let's get you back to the mugs.</p><a class="buy" style="display:inline-block;padding:12px 22px" href="/index.html">Browse all products</a></main><script>
