@@ -47,12 +47,10 @@
   var hero = document.querySelector(".hp-hero");
   if (hero) {
     var au = document.createElement("div"); au.className = "nv-aura"; au.setAttribute("aria-hidden", "true"); au.innerHTML = "<i></i><i></i><i></i>"; hero.prepend(au);
-    sparkles(hero, window.innerWidth < 700 ? 22 : 46);
   }
   var hub = document.querySelector(".hub-stage");
   if (hub) {
     var halo = document.createElement("div"); halo.className = "nv-halo"; halo.setAttribute("aria-hidden", "true"); hub.prepend(halo);
-    sparkles(hub, 18);
     var f = document.getElementById("hub-file");
     if (f) f.addEventListener("change", function () { hub.classList.remove("nv-flash"); void hub.offsetWidth; setTimeout(function () { hub.classList.add("nv-flash"); }, 350); });
   }

@@ -1,8 +1,8 @@
 import json,re
 B="https://nevervoidstore.com"
 s=open('src/corporate-src.html').read()
-title="Custom Name & Logo Mugs for Employees | Corporate Gifts & Welcome Kit Mugs, No Minimum | NevervoidStore"
-desc="Custom mugs with your logo and each employee's name, for welcome kits, joining kits and team gifts in Bengaluru, Chennai, Mumbai, Hyderabad and Kochi. No minimum order, preview before print, from ₹319 a mug for bigger teams."
+title="Corporate Gifts: Logo & Name Mugs, No Minimum | NevervoidStore"
+desc="Custom mugs with your logo and each employee's name for welcome kits and team gifts. No minimum order, preview before print, from ₹319 for bigger teams."
 faq=[("Can each employee get a different design?","Yes. With team pet mugs, every person gets their own pet and name. We collect the photos through a simple form, so you don't have to."),
 ("Can you ship to remote employees?","Yes, anywhere in Bengaluru, Chennai, Mumbai, Hyderabad and Kochi. Send us a list of addresses and we'll ship to each person directly. Shipping is quoted per address. Other cities are coming soon."),
 ("What if a mug arrives broken?","Send a photo within 48 hours of delivery and we'll replace that piece free."),

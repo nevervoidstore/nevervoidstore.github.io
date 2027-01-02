@@ -87,7 +87,7 @@ PRODUCTS.forEach(p => {
   if (o.show === false && p.id !== "mug-custom" && p.id !== "case-custom") p.cmsHidden = true;
 });
 // pages made in the admin: nevervoidstore.com/<slug>/ (names already used by the site are not allowed)
-const CMS_RESERVED = new Set(["gift-finder","new-employee-welcome-mugs","admin","assets","blog","cases","custom-mug","family-mug","images","initials","policies","products","valentines-couple-mugs","send-a-wish","send-a-wish-custom-mug","team","wall-art","corporate","thank-you","index","404","p"]);
+const CMS_RESERVED = new Set(["gifts","gift-finder","new-employee-welcome-mugs","admin","assets","blog","cases","custom-mug","family-mug","images","initials","policies","products","valentines-couple-mugs","send-a-wish","send-a-wish-custom-mug","team","wall-art","corporate","thank-you","index","404","p"]);
 const CMS_PAGES = CMS.C.pages.filter(x => x && /^[a-z0-9][a-z0-9-]*$/.test(x.slug || "") && !CMS_RESERVED.has(x.slug) && x.title && x.show !== false);
 const MASTER_MODELS = REAL[0].models;
 PRODUCTS.forEach(p => { if (p.type === "case" && !p.models) { p.models = MASTER_MODELS; p.imgFor = null; } });
@@ -164,7 +164,7 @@ ${metaHead()}
 function header(root, active) {
   const I = {search:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
     menu:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'};
-  const links = [["🎁 Find a gift", `${root}${FINDER_PATH}/`, "finder"], ["Shop", `${root}index.html#shop`, "shop"], ["Personalised", `${root}index.html#personalise`, ""], ["Gifts", `${root}index.html#occasions`, ""], ["Phone cases", `${root}cases/`, "cases"], ["Corporate", `${root}corporate.html`, "corp"]];
+  const links = [["🎁 Find a gift", `${root}${FINDER_PATH}/`, "finder"], ["Shop", `${root}index.html#shop`, "shop"], ["Personalised", `${root}index.html#personalise`, ""], ["Gifts", `${root}gifts/`, "gifts"], ["Phone cases", `${root}cases/`, "cases"], ["Corporate", `${root}corporate.html`, "corp"]];
   return `<header>
   <div class="wrap">
     <a class="logo" href="${root}index.html">NevervoidStore</a>
@@ -192,6 +192,11 @@ function footer(root) {
   <div class="foot-links">
     <a href="${root}index.html">All products</a>
     <a href="${root}${FINDER_PATH}/">Gift finder</a>
+    <a href="${root}gifts/for-mom/">Gifts for Mom</a>
+    <a href="${root}gifts/for-dad/">Gifts for Dad</a>
+    <a href="${root}gifts/for-her/">Gifts for her</a>
+    <a href="${root}gifts/for-him/">Gifts for him</a>
+    <a href="${root}gifts/for-pet-lovers/">Gifts for pet lovers</a>
     <a href="${root}index.html#pets">Pet gifts</a>
     <a href="${root}products/custom-pet-portrait-mug.html">Custom pet portrait mug</a>
     <a href="${root}wall-art/">Wall art</a>
@@ -595,6 +600,110 @@ ${footer("../")}
 }
 
 
+
+// ---------- Gift hubs: /gifts/ and /gifts/for-<who>/ — people-first collections (SEO: "personalised gifts for mom" etc.) ----------
+const HUBS = [
+  { slug: "for-mom", who: "mom", e: "👩", label: "Mom", title: "Personalised Gifts for Mom", h1: "Gifts for the woman who <em>remembers everything</em>",
+    kw: "Personalised Gifts for Mom in India | Name, Photo & Message",
+    intro: "She remembers your exam dates, your best friend's mother's name and exactly how you like your dosa. A gift with her name, your words or a family photo tells her you remember too.",
+    posts: ["gifts-for-amma-appa-ajji-paati", "what-to-write-on-a-personalised-mug", "personalised-birthday-gifts-every-age"],
+    faq: [["What is a good personalised gift for Mom?", "Something she'll use every day with something only she would recognise: her name, what you call her, a family photo or a line she always says. A mug with her morning tea does that quietly, every day."], ["Can I send it straight to her home?", "Yes. Add her address at checkout and we deliver to her door in Bengaluru, Chennai, Mumbai, Hyderabad or Kochi."]] },
+  { slug: "for-dad", who: "dad", e: "👨", label: "Dad", title: "Personalised Gifts for Dad", h1: "For the man who says <em>“don't get me anything”</em>",
+    kw: "Personalised Gifts for Dad in India | Name & Message Gifts",
+    intro: "He'll say he doesn't need anything. Then he'll use the mug with his name on it every single morning and tell visitors you made it. Here are gifts that are easy to say yes to.",
+    posts: ["gifts-for-amma-appa-ajji-paati", "personalised-birthday-gifts-every-age", "what-to-write-on-a-personalised-mug"],
+    faq: [["What do you gift a dad who has everything?", "Something that can't be bought off a shelf: his name, a line he always says, or a photo of the family or his dog. It's the story on it that makes it his."], ["How long does delivery take?", "4–9 days to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi, after you approve the preview."]] },
+  { slug: "for-her", who: "partner", e: "💕", label: "Her", title: "Personalised Gifts for Her", h1: "Gifts that say <em>“I was listening”</em>",
+    kw: "Personalised Gifts for Her: Wife & Girlfriend Gifts India",
+    intro: "The best gifts for her aren't expensive, they're specific: the nickname only you use, the night you met, the two of you in one photo. Pick a way to say it and see it before you order.",
+    posts: ["gifts-for-her-from-him", "valentines-day-gifts-india-personal", "anniversary-gift-ideas-by-year"],
+    faq: [["What is a romantic personalised gift for my wife or girlfriend?", "Matching couple mugs with your names, a mug with the words you'd never say out loud, or your favourite photo of the two of you on her phone case."], ["Can I see the design before I pay?", "Yes. Every personalised gift shows a live preview, and we never print anything you haven't seen."]] },
+  { slug: "for-him", who: "partner", e: "💙", label: "Him", title: "Personalised Gifts for Him", h1: "For him, with <em>the inside joke</em> on it",
+    kw: "Personalised Gifts for Him: Husband & Boyfriend Gifts India",
+    intro: "He won't remember the brand of the last gift you bought him. He'll remember the one with the inside joke, his dog or your names on it. Make it about the two of you.",
+    posts: ["gifts-for-him-from-her", "anniversary-gift-ideas-by-year", "valentines-day-gifts-india-personal"],
+    faq: [["What is a thoughtful personalised gift for my husband or boyfriend?", "Something he uses daily with something only you two share: a nickname, a date, his pet or a photo. Mugs and phone cases get seen every day."], ["Do you deliver to offices?", "Yes. Add his office address at checkout. We deliver in Bengaluru, Chennai, Mumbai, Hyderabad and Kochi."]] },
+  { slug: "for-best-friend", who: "friend", e: "🤝", label: "Best friend", title: "Personalised Gifts for Your Best Friend", h1: "For the friend who <em>knows too much</em>",
+    kw: "Personalised Gifts for Best Friend in India | Funny & Sweet",
+    intro: "Years of voice notes, late-night chai and that one trip nobody talks about. Put a little of it on something they'll use every day and watch them text you a photo of it.",
+    posts: ["gifts-for-your-best-friend", "personalised-birthday-gifts-every-age", "affordable-meaningful-gifts-under-500"],
+    faq: [["What is a unique gift for a best friend?", "Their name with an inside joke, a photo of you two or their pet, on a mug or phone case. Specific beats expensive every time."], ["Can I add my own message?", "Yes. Write your own words, choose a style and see it on the mug before you order."]] },
+  { slug: "for-pet-lovers", who: "pet", e: "🐾", label: "Pet parents", title: "Personalised Gifts for Pet Lovers", h1: "Their pet, <em>on everything they use</em>",
+    kw: "Personalised Gifts for Pet Lovers India | Pet Photo Mugs & Cases",
+    intro: "Every dog and cat parent has a camera roll that's 80% pet. Pick the best photo and put that face on their morning mug or the back of their phone.",
+    posts: ["gifts-for-dog-and-cat-parents-india", "how-to-take-pet-photo-for-custom-portrait", "pet-photo-tips-custom-mug-case"],
+    faq: [["Which photo works best for a pet portrait mug?", "A sharp, well-lit photo where you can see their eyes, taken at their eye level. Our guide to taking the perfect pet photo has more tips."], ["Can I put my pet on a phone case?", "Yes. Upload the photo and see it on your exact phone model before you order."]] },
+  { slug: "for-grandparents", who: "grandma", e: "👵", label: "Grandparents", title: "Personalised Gifts for Grandparents", h1: "For Ajji, Paati, Nani, <em>Amma</em>",
+    kw: "Personalised Gifts for Grandma & Grandpa India | Ajji, Paati, Nani",
+    intro: "Whatever you call them, they've earned a mug that says it. Add the name the whole family uses and the line they're famous for, and it becomes theirs at the breakfast table.",
+    posts: ["gifts-for-amma-appa-ajji-paati", "what-to-write-on-a-personalised-mug", "thank-you-gifts-teachers-house-help-doctors"],
+    faq: [["What is a meaningful gift for grandparents in India?", "Something with what you call them (Ajji, Paati, Nani, Dadi, Amma) and a family line or photo. It's used daily and it starts conversations with every visitor."], ["Is the text large enough to read?", "Yes. Names are printed big and clear, and you can check the preview before ordering."]] },
+  { slug: "for-coworkers", who: "team", e: "💼", label: "Coworkers", title: "Personalised Gifts for Coworkers & Teams", h1: "For the people you <em>see more than family</em>",
+    kw: "Personalised Gifts for Coworkers & New Joiners India",
+    intro: "A welcome mug with their name on day one, a thank-you that lands on their desk, or matching mugs for the whole team. No minimum order, and you see every mug before it's printed.",
+    posts: ["welcome-kit-for-new-employees-india", "what-to-write-on-a-new-joinee-mug", "thank-you-gifts-teachers-house-help-doctors"],
+    faq: [["Is there a minimum order for office gifts?", "No. Order one mug for one new joiner, or a batch for the whole team. More than 20 gets team pricing."], ["Can you add our company logo?", "Yes. Logo and each person's name, with a preview of every mug before printing."]] },
+];
+const HUB_PATH = "gifts";
+function hubPicks(h) {
+  return finderData().map((it, i) => ({ it, s: (it.who.includes(h.who) ? 10 : -99) + (it.maker ? 3 : 0) + it.love.length * .5 - i * .01 }))
+    .filter(x => x.s > 0).sort((a, b) => b.s - a.s).map(x => x.it);
+}
+function hubCard(it) {
+  return `<a class="gh-c" href="${it.url}"><div class="gh-ci"><img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" width="600" height="600">${/sample/.test(it.img) ? `<em class="hp2-rep">Sample photo</em>` : ""}${it.maker ? `<i class="gh-tag">Made for them</i>` : ""}</div><div class="gh-ct"><b>${esc(it.name)}</b><small>${esc(it.line || "")}</small><span class="gh-pr">${it.was ? `<s>${rupee(it.was)}</s>` : ""}${rupee(it.price)}</span><span class="gh-go">${esc(it.cta)} →</span></div></a>`;
+}
+function hubNav(cur) {
+  return `<nav class="gh-nav" aria-label="Gifts by person">${HUBS.map(x => `<a href="/${HUB_PATH}/${x.slug}/"${x.slug === cur ? ' class="on" aria-current="page"' : ""}><span>${x.e}</span>${x.label}</a>`).join("")}</nav>`;
+}
+function hubPage(h) {
+  const url = `${BASE}/${HUB_PATH}/${h.slug}/`, picks = hubPicks(h), made = picks.filter(x => x.maker), ready = picks.filter(x => !x.maker).slice(0, 8);
+  const posts = h.posts.map(sl => POSTS_ALL.find(p => p.slug === sl)).filter(Boolean);
+  const desc = h.intro.length > 155 ? h.intro.slice(0, h.intro.lastIndexOf(" ", 150)) + "…" : h.intro;
+  const jsonld = [
+    {"@context":"https://schema.org","@type":"CollectionPage","name":h.title,"description":desc,"url":url,
+     "mainEntity":{"@type":"ItemList","itemListElement":picks.slice(0, 12).map((it, i) => ({"@type":"ListItem","position":i + 1,"url":BASE + it.url,"name":it.name}))}},
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shop","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"Gifts","item":`${BASE}/${HUB_PATH}/`},{"@type":"ListItem","position":3,"name":h.title,"item":url}]},
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":h.faq.map(([q, a]) => ({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))}];
+  return `${head({title: h.kw + " | NevervoidStore", desc, url, image:`${BASE}/images/og-home.jpg`, root:"../../", jsonld})}
+<body>
+${header("../../","gifts")}
+<main class="wrap gh">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Shop</a> › <a href="/${HUB_PATH}/">Gifts</a> › <span>${esc(h.label)}</span></nav>
+  ${hubNav(h.slug)}
+  <section class="gh-hero">
+    <div class="gh-e" aria-hidden="true">${h.e}</div>
+    <p class="hp-kick">${esc(h.title)}</p>
+    <h1>${h.h1}</h1>
+    <p class="gh-intro">${esc(h.intro)}</p>
+    <div class="hp-ctas"><a class="hp-btn" href="/${FINDER_PATH}/#${h.who}">🎁 Find the one in 2 taps</a><a class="hp-lnk" href="#made">See the gifts ↓</a></div>
+  </section>
+  <section class="gh-sec" id="made"><div class="hp-h"><h2>Made just for ${esc(h.label === "Her" ? "her" : h.label === "Him" ? "him" : "them")}</h2></div>
+    <div class="gh-grid">${made.map(hubCard).join("")}</div></section>
+  ${ready.length ? `<section class="gh-sec"><div class="hp-h"><h2>Ready-made designs ${esc(h.label === "Her" ? "she" : h.label === "Him" ? "he" : "they")}’ll love</h2><a href="/index.html#shop">All designs →</a></div>
+    <div class="gh-grid">${ready.map(hubCard).join("")}</div></section>` : ""}
+  ${posts.length ? `<section class="gh-sec"><div class="hp-h"><h2>Ideas &amp; guides</h2></div><div class="gh-posts">${posts.map(p => `<a href="/blog/${p.slug}.html"><b>${esc(p.title)}</b><small>${esc(p.excerpt || p.desc || "")}</small><span>Read →</span></a>`).join("")}</div></section>` : ""}
+  <section class="gh-sec faq"><div class="hp-h"><h2>Good to know</h2></div>
+    ${h.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+  </section>
+  <section class="gh-sec"><div class="hp-h"><h2>More people to celebrate</h2></div>${hubNav(h.slug)}</section>
+</main>
+${footer("../../")}`;
+}
+function hubIndex() {
+  const url = `${BASE}/${HUB_PATH}/`, title = "Personalised Gifts for Everyone You Love | NevervoidStore";
+  const desc = "Personalised gifts by person: Mom, Dad, her, him, best friends, pet parents, grandparents and coworkers. Names, photos and your own words, delivered in 4–9 days.";
+  return `${head({title, desc, url, image:`${BASE}/images/og-home.jpg`, root:"../"})}
+<body>
+${header("../","gifts")}
+<main class="wrap gh">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Shop</a> › <span>Gifts</span></nav>
+  <section class="gh-hero"><p class="hp-kick">Gifts by person</p><h1>Who are you <em>celebrating?</em></h1>
+    <p class="gh-intro">Start with the person, not the product. Pick who it's for and we'll show you the gifts made for them.</p></section>
+  <div class="gh-people">${HUBS.map(x => `<a href="/${HUB_PATH}/${x.slug}/"><span>${x.e}</span><b>${x.label}</b><small>${esc(x.intro.split(". ")[0])}.</small></a>`).join("")}</div>
+  <p class="gh-alt">Not sure? <a href="/${FINDER_PATH}/">Let the gift finder pick in 3 taps →</a></p>
+</main>
+${footer("../")}`;
+}
 // ---------- Gift finder: /gift-finder/ — three taps (who · what they love · mug or case) to three gifts ----------
 const FINDER_PATH = "gift-finder";
 function finderData() {
@@ -606,11 +715,11 @@ function finderData() {
     pm && mk("petmug", "Their Pet’s Portrait Mug", "/images/pet-mug.jpg", "products/custom-pet-portrait-mug.html", pm, "mug", ["pet","friend","partner","me","mom","dad"], ["pets","photo"], "Add their pet", "Upload a photo of their pet"),
     pc && mk("petcase", "Their Photo Phone Case", "/images/case-photo-sample.jpg", "products/custom-pet-iphone-case.html", pc, "case", ["pet","friend","partner","me"], ["pets","photo"], "Add a photo", "Any photo, edge to edge on their model"),
     mk("family", "Ajji, Paati, Nani, Amma Mug", "/images/family-mug.jpg", FAMILY_PATH + "/", cp, "mug", ["grandma","mom"], ["name","words","coffee"], "Make theirs", "What you call them, plus their famous line"),
-    mk("wish-mom", "A Mug That Says It For You (Mom)", "/images/send-a-wish.jpg", WISH_PATH + "/mom/", cp, "mug", ["mom"], ["words","love","flowers"], "Write your words", "Your own words, with a pretty pattern"),
-    mk("wish-dad", "A Mug That Says It For You (Dad)", "/images/send-a-wish.jpg", WISH_PATH + "/dad/", cp, "mug", ["dad"], ["words","funny","coffee"], "Write your words", "Your own words, with a pattern he'll like"),
-    mk("wish-love", "Your Words, On Their Mug", "/images/send-a-wish.jpg", WISH_PATH + "/anniversary/", cp, "mug", ["partner"], ["love","words"], "Write your words", "Say it your way, see it before you order"),
-    mk("wish-friend", "A Mug For Your Best Friend", "/images/send-a-wish.jpg", WISH_PATH + "/best-friend/", cp, "mug", ["friend"], ["funny","words"], "Write your words", "Inside jokes welcome"),
-    mk("wish-thanks", "A Thank-You Mug", "/images/send-a-wish.jpg", WISH_PATH + "/thank-you/", cp, "mug", ["team","friend"], ["words"], "Write your words", "A thank-you they'll see every morning"),
+    mk("wish-mom", "A Mug That Says It For You (Mom)", "/images/wish/wish-mom.jpg", WISH_PATH + "/mom/", cp, "mug", ["mom"], ["words","love","flowers"], "Write your words", "Your own words, with a pretty pattern"),
+    mk("wish-dad", "A Mug That Says It For You (Dad)", "/images/wish/wish-dad.jpg", WISH_PATH + "/dad/", cp, "mug", ["dad"], ["words","funny","coffee"], "Write your words", "Your own words, with a pattern he'll like"),
+    mk("wish-love", "Your Words, On Their Mug", "/images/wish/wish-anniversary.jpg", WISH_PATH + "/anniversary/", cp, "mug", ["partner"], ["love","words"], "Write your words", "Say it your way, see it before you order"),
+    mk("wish-friend", "A Mug For Your Best Friend", "/images/wish/wish-best-friend.jpg", WISH_PATH + "/best-friend/", cp, "mug", ["friend"], ["funny","words"], "Write your words", "Inside jokes welcome"),
+    mk("wish-thanks", "A Thank-You Mug", "/images/wish/wish-thank-you.jpg", WISH_PATH + "/thank-you/", cp, "mug", ["team","friend"], ["words"], "Write your words", "A thank-you they'll see every morning"),
     mk("welcome", "Welcome Mug With Their Name & Your Logo", "/images/og-corporate.jpg", WELCOME_PATH + "/", cp, "mug", ["team"], ["name","coffee"], "Design it", "No minimum order, preview first"),
     { id: "couple", name: "A Matching Couple Mug Set", img: "/images/couple-mugs.jpg", url: "/" + COUPLE_PATH + "/", price: COUPLE_PRICE, was: 0, type: "mug", who: ["partner"], love: ["love","name"], cta: "Make the pair", line: "Two mugs, your names, one little story", maker: 1 },
   ].filter(Boolean);
@@ -1790,7 +1899,7 @@ ${footer("../")}`;
 
 function indexPage() {
   const title = "Personalised Mugs, Pet Mugs & Phone Cases | NevervoidStore Bengaluru";
-  const desc = (SALE.on ? SALE.label + ": " + SALE.pct + "% off. " : "") + "Made-to-order personalised mugs, pet mugs, custom pet portrait gifts and phone cases. Delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi. Made to order, delivery timelines shown at checkout.";
+  const desc = (SALE.on ? SALE.label + ": " + SALE.pct + "% off. " : "") + "Personalised gifts with their name, pet or photo: mugs and phone cases, previewed live and delivered to Bengaluru, Chennai, Mumbai, Hyderabad & Kochi.";
   const jsonld = [
     Object.assign({"@context":"https://schema.org"}, org),
     {"@context":"https://schema.org","@type":"WebSite","name":"Nevervoid Store","url":BASE+"/"},
@@ -1829,13 +1938,18 @@ ${(() => {
       ].filter(x => x[0]).map(([p, img, name, cta, href]) => `<a class="hp2-pk" href="${href}"><div class="hp2-im">${SALE.on ? `<i class="hp2-off">${SALE.pct}% off</i>` : ""}<img src="${img}" alt="${name}" width="620" height="620">${img.includes("sample") ? `<em class="hp2-rep">Sample photo</em>` : ""}</div><div class="hp2-pt"><b>${name}</b><span class="hp2-pr">${SALE.on ? `<s>${rupee(p.price)}</s>` : ""}${rupee(salePrice(p))}</span><span class="hp2-go">${cta}</span></div></a>`).join("")}</div>
     </section>
 
+    <section class="hp-sec hp-people" aria-labelledby="hp-who">
+      <div class="hp-h"><h2 id="hp-who">Who are you <em>celebrating?</em></h2><a href="${HUB_PATH}/">All gift ideas →</a></div>
+      <div class="gh-people gh-people-row">${HUBS.map(x => `<a href="${HUB_PATH}/${x.slug}/"><span>${x.e}</span><b>${x.label}</b></a>`).join("")}</div>
+    </section>
+
     <section class="hp-sec hp-first" aria-labelledby="hp-cat">
       <div class="hp-h"><h2 id="hp-cat">Shop by category</h2></div>
       <div class="hp2-cats">
         <a class="hp2-ct" href="#shop" data-filter="mug"><div class="hp2-ci"><span>${PRODUCTS.filter(p => p.type === "mug").length}+ designs</span><img src="/images/products/cats-and-blooms-mug.jpg" alt="Mugs" width="1000" height="1000" loading="lazy"></div><b>Mugs</b><small>Ready designs &amp; custom</small></a>
         <a class="hp2-ct" href="cases/"><div class="hp2-ci"><span>iPhone · Galaxy · OnePlus</span><em class="hp2-rep">Sample photo</em><img src="/images/case-photo-sample.jpg" alt="Phone cases" width="1000" height="1000" loading="lazy"></div><b>Phone cases</b><small>Your photo or our designs</small></a>
         <div class="hp2-ct hp2-soon"><div class="hp2-ci"><span class="hp2-new">Launching soon</span><img src="/images/sipper-600ml-wm.jpg" alt="Sipper bottle" width="1100" height="1100" loading="lazy"></div><b>Sippers</b><small>600 ml, with carabiner</small></div>
-        <a class="hp2-ct" href="#personalise"><div class="hp2-ci"><img src="/images/send-a-wish.jpg" alt="Personalised mugs" width="620" height="620" loading="lazy"></div><b>Personalised</b><small>Names, pets, photos, wishes</small></a>
+        <a class="hp2-ct" href="#personalise"><div class="hp2-ci"><img src="/images/wish/wish-birthday.jpg" alt="Personalised mugs" width="620" height="620" loading="lazy"></div><b>Personalised</b><small>Names, pets, photos, wishes</small></a>
         <a class="hp2-ct" href="corporate.html"><div class="hp2-ci"><img src="/images/custom-name-mug.jpg" alt="Corporate gifts" width="620" height="620" loading="lazy"></div><b>Corporate</b><small>Logo &amp; names, no minimum</small></a>
       </div>
     </section>
@@ -1909,9 +2023,11 @@ ${(() => {
       <button data-f="christmas">🎄 Christmas</button>
       <a class="chip-link" href="initials/">🔤 Initials A–Z</a>
     </div>
-    <div class="grid" id="grid">
-${(() => { const list = PRODUCTS.filter(p => !p.collection).map(p => card(p, "")); list.splice(0, 0, nameMugCard("")); list.splice(1, 0, wishCard("")); list.splice(2, 0, familyCard("")); list.splice(2, 0, initialsCard("")); list.splice(4, 0, casesCard("")); return list.join("\n"); })()}
+    <div class="grid gl-c" id="grid">
+${(() => { const xm = p => (p.cats || [p.cat]).includes("christmas") ? 1 : 0; const list = PRODUCTS.filter(p => !p.collection).slice().sort((a, b) => xm(a) - xm(b)).map(p => card(p, "")); list.splice(0, 0, nameMugCard("")); list.splice(1, 0, wishCard("")); list.splice(2, 0, familyCard("")); list.splice(2, 0, initialsCard("")); list.splice(4, 0, casesCard("")); return list.join("\n"); })()}
     </div>
+    <div class="gl-more"><button type="button" id="gl-all">Show all ${PRODUCTS.length} designs ↓</button></div>
+    <script>(function(){var g=document.getElementById("grid"),b=document.getElementById("gl-all");function open(){g.classList.remove("gl-c");b.parentNode.hidden=true;}b.addEventListener("click",open);document.getElementById("filters").addEventListener("click",function(e){if(e.target.closest("[data-f]"))open();});if(/^#(christmas|pets|mug|case|shop-all)/.test(location.hash))open();window.addEventListener("hashchange",function(){if(/^#(christmas|pets|mug|case)/.test(location.hash))open();});})();</script>
   </div>
   <div class="wrap">${reviewsBlock(ADMIN.REVIEWS, "Loved by our customers")}</div>
   <section class="band">
@@ -1988,6 +2104,7 @@ ${header("../","blog")}
     <div class="meta">${fmtDate(post.date)} · ${readMins(post.body)} min read</div>
     ${cover ? `<div class="cover stage ${cover.cat}">${cover.art}</div>` : `<div class="cover"><img src="${post.coverImg}" alt="" style="width:100%;height:auto;display:block;border-radius:14px"></div>`}
     <div class="body">${renderBody(post.body)}</div>
+    ${(() => { const hs = HUBS.filter(h => h.posts.includes(post.slug)).slice(0, 3); return hs.length ? `<aside class="gh-rel"><b>Shop these gift ideas</b><div>${hs.map(h => `<a href="/${HUB_PATH}/${h.slug}/"><span>${h.e}</span>${esc(h.title)} →</a>`).join("")}</div></aside>` : ""; })()}
   </article>
   <section class="wrap related">
     <h2>More from the blog</h2>
@@ -2103,7 +2220,7 @@ fs.copyFileSync(path.join(SRC,"custommug","photohub.js"), path.join(OUT,"assets"
 fs.copyFileSync(path.join(SRC,"motion.js"), path.join(OUT,"assets","motion.js"));
 fs.copyFileSync(path.join(SRC,"custommug","welcome.js"), path.join(OUT,"assets","welcome.js"));
 fs.copyFileSync(path.join(SRC,"custommug","finder.js"), path.join(OUT,"assets","finder.js"));
-fs.mkdirSync(path.join(OUT,"images"),{recursive:true}); fs.copyFileSync(path.join(SRC,"sample-dog.jpg"), path.join(OUT,"images","sample-dog.jpg")); fs.copyFileSync(path.join(SRC,"sipper-600ml-wm.jpg"), path.join(OUT,"images","sipper-600ml-wm.jpg")); fs.copyFileSync(path.join(SRC,"case-photo-sample.jpg"), path.join(OUT,"images","case-photo-sample.jpg")); fs.copyFileSync(path.join(SRC,"sample-puppy.jpg"), path.join(OUT,"images","sample-puppy.jpg"));  // stock photo (Unsplash, Berkay Gumustekin), shown as "Representation only"  // stock photo (Unsplash, Alvan Nee), shown as "Representation only"
+fs.mkdirSync(path.join(OUT,"images"),{recursive:true}); fs.copyFileSync(path.join(SRC,"sample-dog.jpg"), path.join(OUT,"images","sample-dog.jpg")); fs.copyFileSync(path.join(SRC,"sipper-600ml-wm.jpg"), path.join(OUT,"images","sipper-600ml-wm.jpg")); fs.copyFileSync(path.join(SRC,"case-photo-sample.jpg"), path.join(OUT,"images","case-photo-sample.jpg")); fs.mkdirSync(path.join(OUT,"images","wish"),{recursive:true}); fs.readdirSync(path.join(SRC,"wishsq")).forEach(f => fs.copyFileSync(path.join(SRC,"wishsq",f), path.join(OUT,"images","wish",f))); fs.copyFileSync(path.join(SRC,"sample-puppy.jpg"), path.join(OUT,"images","sample-puppy.jpg"));  // stock photo (Unsplash, Berkay Gumustekin), shown as "Representation only"  // stock photo (Unsplash, Alvan Nee), shown as "Representation only"
 fs.copyFileSync(path.join(SRC,"custommug","wish.js"), path.join(OUT,"assets","wish.js"));
 fs.copyFileSync(path.join(SRC,"custommug","swipe.js"), path.join(OUT,"assets","swipe.js"));
 fs.mkdirSync(path.join(OUT,"assets","wish"),{recursive:true}); fs.readdirSync(path.join(SRC,"wish")).forEach(f => fs.copyFileSync(path.join(SRC,"wish",f), path.join(OUT,"assets","wish",f)));
@@ -2119,6 +2236,8 @@ fs.copyFileSync(path.join(SRC,"custommug","team-template.xlsx"), path.join(OUT,"
 fs.mkdirSync(path.join(OUT,"team"),{recursive:true}); fs.writeFileSync(path.join(OUT,"team","index.html"), teamPage());
 fs.mkdirSync(path.join(OUT,WELCOME_PATH),{recursive:true}); fs.writeFileSync(path.join(OUT,WELCOME_PATH,"index.html"), welcomePage());
 fs.mkdirSync(path.join(OUT,FINDER_PATH),{recursive:true}); fs.writeFileSync(path.join(OUT,FINDER_PATH,"index.html"), finderPage());
+fs.mkdirSync(path.join(OUT,HUB_PATH),{recursive:true}); fs.writeFileSync(path.join(OUT,HUB_PATH,"index.html"), hubIndex());
+HUBS.forEach(h => { fs.mkdirSync(path.join(OUT,HUB_PATH,h.slug),{recursive:true}); fs.writeFileSync(path.join(OUT,HUB_PATH,h.slug,"index.html"), hubPage(h)); });
 if (TEAM_API) { fs.mkdirSync(path.join(OUT,"team","join"),{recursive:true}); fs.writeFileSync(path.join(OUT,"team","join","index.html"), customMugPage(true)); }
 fs.mkdirSync(path.join(OUT,"assets","custommug"),{recursive:true}); for (const f of ["mug-a.jpg","mug-b.jpg","map-a-s.png","map-a-v.png","map-b-s.png","map-b-v.png","tint-a.png","tint-b.png","iconindex.json"]) fs.copyFileSync(path.join(SRC,"custommug",f), path.join(OUT,"assets","custommug",f));
 fs.mkdirSync(path.join(OUT,"assets","fonts"),{recursive:true}); for (const f of fs.readdirSync(path.join(SRC,"custommug","fonts"))) fs.copyFileSync(path.join(SRC,"custommug","fonts",f), path.join(OUT,"assets","fonts",f));
@@ -2149,7 +2268,7 @@ fs.writeFileSync(path.join(OUT,"admin","catalog.json"), JSON.stringify({ content
   pages: CMS.C.pages, reserved: [...CMS_RESERVED], cats: CAT_NAMES,
   settings: { sale_on: SALE.on, sale_percent: SALE.pct, sale_name: SALE.label, sale_ends: SALE.ends, christmas_cutoff: ADMIN.cutLong, delivery_cities: ADMIN.cities.list.map(c => c[0] + " " + c[1]).join(", ") } }));
 fs.writeFileSync(path.join(OUT,"robots.txt"), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${BASE}/sitemap.xml\n`);
-const urls = [BASE+"/", BASE+"/custom-mug/", BASE+"/"+FAMILY_PATH+"/", BASE+"/"+COUPLE_PATH+"/", BASE+"/"+WISH_PATH+"/", ...Object.values(WISH_OCC).map(x => `${BASE}/${WISH_PATH}/${x.seo.slug}/`), BASE+"/team/", BASE+"/new-employee-welcome-mugs/", BASE+"/gift-finder/", BASE+"/cases/", BASE+"/initials/", ...INITIALS().map(p => `${BASE}/initials/${p.letter.toLowerCase()}/`), BASE+"/corporate.html", BASE+"/blog/index.html", BASE+"/wall-art/", ...PAGES.map(pg=>`${BASE}/policies/${pg.slug}.html`), ...POSTS.map(p=>`${BASE}/blog/${p.slug}.html`), ...PRODUCTS.map(p=>`${BASE}/products/${p.slug}.html`), ...CMS_PAGES.map(pg=>`${BASE}/${pg.slug}/`)];
+const urls = [BASE+"/", BASE+"/custom-mug/", BASE+"/"+FAMILY_PATH+"/", BASE+"/"+COUPLE_PATH+"/", BASE+"/"+WISH_PATH+"/", ...Object.values(WISH_OCC).map(x => `${BASE}/${WISH_PATH}/${x.seo.slug}/`), BASE+"/team/", BASE+"/new-employee-welcome-mugs/", BASE+"/gift-finder/", BASE+"/gifts/", ...HUBS.map(h => `${BASE}/gifts/${h.slug}/`), BASE+"/cases/", BASE+"/initials/", ...INITIALS().map(p => `${BASE}/initials/${p.letter.toLowerCase()}/`), BASE+"/corporate.html", BASE+"/blog/index.html", BASE+"/wall-art/", ...PAGES.map(pg=>`${BASE}/policies/${pg.slug}.html`), ...POSTS.map(p=>`${BASE}/blog/${p.slug}.html`), ...PRODUCTS.map(p=>`${BASE}/products/${p.slug}.html`), ...CMS_PAGES.map(pg=>`${BASE}/${pg.slug}/`)];
 fs.writeFileSync(path.join(OUT,"sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT,"404.html"), `${head({title:"Page not found | Nevervoid Store", desc:"This page doesn't exist. Browse our Christmas mugs, pet mugs and phone cases.", url:BASE+"/404.html", image:BASE+"/images/og-home.jpg", root:"/"})}
 <body>${header("/","")}<main class="wrap" style="text-align:center;padding:80px 20px"><h1 style="font-family:Marcellus,serif;font-size:40px">This page wandered off</h1><p style="color:var(--muted);margin:10px 0 24px">Let's get you back to the mugs.</p><a class="buy" style="display:inline-block;padding:12px 22px" href="/index.html">Browse all products</a></main><script>
