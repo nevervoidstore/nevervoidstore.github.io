@@ -72,10 +72,10 @@
   function placeholder() {
     var c = document.createElement("canvas"); c.width = 720; c.height = 1500; var g = c.getContext("2d");
     var gr = g.createLinearGradient(0, 0, 720, 1500); gr.addColorStop(0, "#efe4d2"); gr.addColorStop(.55, "#e3d3bb"); gr.addColorStop(1, "#cdb999"); g.fillStyle = gr; g.fillRect(0, 0, 720, 1500);
-    g.fillStyle = "rgba(31,77,54,.85)"; g.textAlign = "center";
-    g.font = "64px Prata, Georgia, serif"; g.fillText("Your photo", 360, 790);
-    g.font = "600 34px 'Josefin Sans', sans-serif"; g.fillText("EDGE TO EDGE", 360, 860);
-    g.strokeStyle = "rgba(31,77,54,.55)"; g.lineWidth = 6; g.strokeRect(300, 560, 120, 96); g.beginPath(); g.arc(360, 608, 26, 0, 6.283); g.stroke();
+    g.fillStyle = "rgba(30,35,71,.85)"; g.textAlign = "center";
+    g.font = "64px Marcellus, Georgia, serif"; g.fillText("Your photo", 360, 790);
+    g.font = "600 34px Jost, sans-serif"; g.fillText("EDGE TO EDGE", 360, 860);
+    g.strokeStyle = "rgba(30,35,71,.55)"; g.lineWidth = 6; g.strokeRect(300, 560, 120, 96); g.beginPath(); g.arc(360, 608, 26, 0, 6.283); g.stroke();
     return c;
   }
   function show() {

@@ -18,13 +18,13 @@
     ".srch-box{background:var(--cream,#fbf6ec);width:100%;max-width:620px;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.2);overflow:hidden;margin-top:6vh}" +
     ".srch-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line,#e6dfd0)}" +
     ".srch-in input{flex:1;border:0;background:none;font:inherit;font-size:17px;outline:none;color:var(--ink,#1c2420)}" +
-    ".srch-in button{border:0;background:none;font-size:15px;font-weight:600;color:var(--green,#1f4d36);cursor:pointer}" +
+    ".srch-in button{border:0;background:none;font-size:15px;font-weight:600;color:var(--green,#1e2347);cursor:pointer}" +
     ".srch-list{max-height:65vh;overflow-y:auto}" +
     ".srch-list a{display:flex;align-items:center;gap:12px;padding:10px 16px;text-decoration:none;color:inherit}" +
     ".srch-list a:hover,.srch-list a.on{background:#fff}" +
     ".srch-list img{width:48px;height:48px;object-fit:cover;border-radius:6px;background:#fff;flex:none}" +
-    ".srch-list b{display:block;font-size:15px;font-weight:600}.srch-list span{font-size:13px;color:var(--muted,#5d6862)}.srch-list s{margin-left:6px}" +
-    ".srch-none{padding:18px 16px;color:var(--muted,#5d6862);font-size:15px}";
+    ".srch-list b{display:block;font-size:15px;font-weight:600}.srch-list span{font-size:13px;color:var(--muted,#5f6275)}.srch-list s{margin-left:6px}" +
+    ".srch-none{padding:18px 16px;color:var(--muted,#5f6275);font-size:15px}";
   document.head.appendChild(css);
 
   var SYN = { dog: ["pup", "puppy", "puppies", "dachshund", "retriever"], dogs: ["pup", "puppies"], puppy: ["pup", "dog"], cat: ["kitten", "kitty"], cats: ["cat"], mobile: ["phone", "case"], cover: ["case"], amma: ["mom", "mother"], mom: ["amma", "mother"], ajji: ["grandma", "paati", "nani"], grandma: ["ajji", "paati", "nani"], xmas: ["christmas"] };

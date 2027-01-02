@@ -22,7 +22,7 @@ headextra=f'''<link rel="stylesheet" href="assets/festive.css">
 <script defer src="assets/chat.js"></script>
 <link rel="canonical" href="{B}/corporate.html">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#1f4d36">
+<meta name="theme-color" content="#1e2347">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nevervoid Store">
 <meta property="og:title" content="{esc(title)}">

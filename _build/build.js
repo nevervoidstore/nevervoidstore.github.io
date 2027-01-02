@@ -123,7 +123,7 @@ const POL = require(path.join(SRC, "policies.js"));
 const TEAM_API = process.env.TEAM_API || POL.CONTACT.teamApi || "";
 // ---------- shared pieces ----------
 const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Parisienne&family=Prata&display=swap" rel="stylesheet">`;
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Marcellus&family=Parisienne&display=swap" rel="stylesheet">`;
 
 function head({title, desc, url, image, type="website", root="", jsonld=[]}) {
   return `<!DOCTYPE html>
@@ -135,7 +135,7 @@ function head({title, desc, url, image, type="website", root="", jsonld=[]}) {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#1f4d36">
+<meta name="theme-color" content="#1e2347">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="Nevervoid Store">
 <meta property="og:title" content="${esc(title)}">
@@ -191,13 +191,13 @@ function footer(root) {
   return `<footer>
   <div class="foot-links">
     <a href="${root}index.html">All products</a>
-    <a href="${root}index.html#christmas">Christmas mugs &amp; cases</a>
     <a href="${root}index.html#pets">Pet gifts</a>
     <a href="${root}products/custom-pet-portrait-mug.html">Custom pet portrait mug</a>
     <a href="${root}wall-art/">Wall art</a>
     <a href="${root}corporate.html">Corporate gifting</a>
     <a href="${root}new-employee-welcome-mugs/">Welcome mugs for new joiners</a>
-    <a href="${root}blog/index.html">Gift ideas &amp; blog</a>${CMS_PAGES.filter(x => x.footer).map(x => `
+    <a href="${root}blog/index.html">Gift ideas &amp; blog</a>
+    <a href="${root}index.html#christmas">Christmas collection</a>${CMS_PAGES.filter(x => x.footer).map(x => `
     <a href="${root}${x.slug}/">${esc(x.title)}</a>`).join("")}
   </div>
   <div class="foot-links foot-policy">
@@ -327,12 +327,12 @@ function initialsPage(letter) {
   const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(L => have[L]
     ? `<a class="lt ok${L === cur.letter ? " on" : ""}" href="/initials/${L.toLowerCase()}/" data-letter="${L}" aria-current="${L === cur.letter ? "true" : "false"}" aria-label="Letter ${L}">${L}</a>`
     : `<span class="lt soon" aria-label="Letter ${L}, coming soon" title="Coming soon">${L}</span>`).join("");
-  const desc = letter ? `A Christmas mug with a big festive letter ${cur.letter} in a Santa hat, printed on both sides. ${SALE.on ? rupee(salePrice(cur)) + " in the " + SALE.label + ". " : ""}Made to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.`
+  const desc = letter ? `A Christmas mug with a big festive letter ${cur.letter} in a Santa hat, printed on both sides. ${SALE.on ? rupee(salePrice(cur)) + " (" + SALE.label + ")" + ". " : ""}Made to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.`
                       : "Christmas mugs with a big festive initial in a Santa hat, printed on both sides. Choose your letter and order. Made to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi.";
   const title = letter ? `${cur.name} | Christmas Initial Mugs | Nevervoid Store` : "Christmas Initial Mugs A–Z | Personalised Letter Mugs | Nevervoid Store";
   const jsonld = [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shop","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"Christmas Initial Mugs","item":`${BASE}/initials/`}].concat(letter ? [{"@type":"ListItem","position":3,"name":cur.name,"item":url}] : [])}];
   const askUrl = `https://wa.me/${wa}?text=${encodeURIComponent("Hi Antony, I'd like the Christmas initial mug with the letter ")}`;
-  const shareText = L => `${have[L].name} · ${SALE.on ? rupee(salePrice(have[L])) + " in the " + SALE.label : rupee(have[L].price)} at NevervoidStore`;
+  const shareText = L => `${have[L].name} · ${SALE.on ? rupee(salePrice(have[L])) + " (" + SALE.label + ")" : rupee(have[L].price)} at NevervoidStore`;
   const p = cur;
   return `${head({title, desc, url, image:`${BASE}/images/share/${cur.slug}.jpg`, root, jsonld})}
 <body>
@@ -347,7 +347,7 @@ ${header(root,"shop")}
     </div>
     <div class="gal-col ini-gal">
       <div class="gallery christmas ph" role="img" aria-label="${esc(p.name)} photo">${SALE.on ? `<span class="fx-badge big">−${SALE.pct}%</span>` : ""}<img id="pimg" class="photo" src="/images/mugs/${p.slug}-${p.view}.webp" alt="${esc(p.name)}" width="620" height="620"><div id="m3d" class="m3d" hidden data-wrap="/images/mugs/${p.slug}-wrap.webp" data-start="${p.view === "a" ? "3.1416" : "0"}"><span class="m3d-side" aria-live="polite"></span><span class="m3d-hint" aria-hidden="true">⟵ Drag to spin ⟶</span><span class="m3d-note">Illustration only · sides shown for a right-hand hold</span></div></div>
-      <div class="views" role="group" aria-label="Mug views"><button type="button" class="view on" data-src="/images/mugs/${p.slug}-${p.view}.webp"><img src="/images/mugs/${p.slug}-${p.view}.webp" alt="" loading="lazy"><span>Handle right</span></button><button type="button" class="view" data-src="/images/mugs/${p.slug}-${p.alt}.webp"><img src="/images/mugs/${p.slug}-${p.alt}.webp" alt="" loading="lazy"><span>Handle left</span></button><button type="button" class="view v360" data-spin="1" aria-label="3D preview of the design"><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="26" rx="19" ry="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 17l7 3-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Josefin Sans,sans-serif">3D</text></svg><span>3D preview</span></button></div>
+      <div class="views" role="group" aria-label="Mug views"><button type="button" class="view on" data-src="/images/mugs/${p.slug}-${p.view}.webp"><img src="/images/mugs/${p.slug}-${p.view}.webp" alt="" loading="lazy"><span>Handle right</span></button><button type="button" class="view" data-src="/images/mugs/${p.slug}-${p.alt}.webp"><img src="/images/mugs/${p.slug}-${p.alt}.webp" alt="" loading="lazy"><span>Handle left</span></button><button type="button" class="view v360" data-spin="1" aria-label="3D preview of the design"><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="26" rx="19" ry="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 17l7 3-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Jost,sans-serif">3D</text></svg><span>3D preview</span></button></div>
       <div class="ini-pick">
         <div class="pick-head"><b>Choose a letter</b><span id="ini-chosen">Showing ${cur.letter}</span></div>
         <div class="letters" role="group" aria-label="Choose a letter">${letters}</div>
@@ -815,17 +815,17 @@ ${footer("../").replace(/<script defer src="[^"]*guide\.js"><\/script>\n?/, "")}
 .cp .cm-chips{display:flex;flex-wrap:wrap}.cp .cm-views{grid-template-columns:1fr 1fr}
 .cp-hero{position:relative;background:#3b1a49 url(/images/valentine-night.webp?v=1) 82% 100%/cover no-repeat;color:#fff;min-height:min(640px,88vh);display:flex}
 .cp-hin{width:100%;max-width:1120px;margin:0 auto;padding:clamp(84px,14vh,124px) 20px 40px}
-.cp-hero h1{font-family:Prata,Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,60px);line-height:1.1;max-width:11em;text-wrap:balance;text-shadow:0 2px 22px rgba(35,16,60,.55)}
+.cp-hero h1{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,60px);line-height:1.1;max-width:11em;text-wrap:balance;text-shadow:0 2px 22px rgba(35,16,60,.55)}
 .cp-hero h1 em{display:block;font-family:Parisienne,cursive;font-style:normal;font-size:1.28em;line-height:1.05;padding-bottom:.26em;color:#ffd9a0}
 .cp-hero p{max-width:27em;margin-top:14px;font-size:18px;line-height:1.5;text-shadow:0 1px 12px rgba(35,16,60,.75)}
 .cp-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.cp-cta a{padding:14px 22px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none}
 .cp-b1{background:#ffe3b8;color:#5a1030}.cp-b2{border:1.5px solid #ffe3b8;color:#fff;background:rgba(43,17,40,.42)}
 .cp-hero a:focus-visible,.cp-r:focus-visible{outline:3px solid #ffd27d;outline-offset:3px}
-.cp-ready{background:#fae3dc;padding:52px 0 60px}.cp-ready h2,.cp .cm-hero h2{font-family:Prata,Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,44px);line-height:1.12;color:#5a1030;text-align:left;margin:0 0 10px;letter-spacing:0}
+.cp-ready{background:#fae3dc;padding:52px 0 60px}.cp-ready h2,.cp .cm-hero h2{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,44px);line-height:1.12;color:#5a1030;text-align:left;margin:0 0 10px;letter-spacing:0}
 .cp .cm-hero h2 em{font-family:Parisienne,cursive;font-style:normal;font-size:1.24em;color:#9c1836}.cp-ready p{margin-top:6px;font-size:18px;color:#6d3a48}
 .cp-rg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
 .cp-r{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#3a1020;padding-bottom:16px;transition:transform .25s}
-.cp-r img{width:100%;height:auto;display:block}.cp-r b,.cp-r span,.cp-r i{padding:0 14px}.cp-r b{font-family:Prata,Georgia,serif;font-weight:400;font-size:18px;line-height:1.25;margin-top:8px}.cp-r span{font-size:15px;line-height:1.35;color:#6d4a55;margin:5px 0 10px}.cp-r i{font-style:normal;font-weight:700;font-size:17px;margin-top:auto}.cp-r s{font-weight:400;color:#8a6a73;font-size:15px}
+.cp-r img{width:100%;height:auto;display:block}.cp-r b,.cp-r span,.cp-r i{padding:0 14px}.cp-r b{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:18px;line-height:1.25;margin-top:8px}.cp-r span{font-size:15px;line-height:1.35;color:#6d4a55;margin:5px 0 10px}.cp-r i{font-style:normal;font-weight:700;font-size:17px;margin-top:auto}.cp-r s{font-weight:400;color:#8a6a73;font-size:15px}
 .cp-own{background:#7a1530;color:#fff;justify-content:flex-end;padding-top:40px}.cp-own b{font-family:Parisienne,cursive;font-size:36px;line-height:1.05}.cp-own span{color:#ffdccb}
 #make,#ready{scroll-margin-top:60px}.cp#make{padding-top:52px}
 .cp .buy{background:#9c1836}.cp .buy:hover{background:#7a1530}.cp .cm-chip.on,.cp .cm-chip[aria-pressed=true]{background:#9c1836;border-color:#9c1836;color:#fff}.cp .view.on{border-color:#9c1836;box-shadow:inset 0 0 0 1px #9c1836}
@@ -975,25 +975,25 @@ const extraCss = `
 .flat-wrap figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;text-align:center}
 .pdp .gallery{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:36px}
 .pdp .gallery.christmas{background:radial-gradient(circle at 50% 40%,#fff 0,#f1ebdf 75%)}
-.pdp .gallery.pets{background:radial-gradient(circle at 50% 40%,#fff 0,#e9efe4 75%)}
+.pdp .gallery.pets{background:radial-gradient(circle at 50% 40%,#fff 0,#efe7de 75%)}
 .pdp .gallery svg{height:100%;width:auto;max-width:100%}
-.pdp h1{font-family:Prata,serif;font-weight:700;font-size:clamp(30px,4vw,42px);line-height:1.08;letter-spacing:-.01em;margin:8px 0 10px}
+.pdp h1{font-family:Marcellus,serif;font-weight:700;font-size:clamp(30px,4vw,42px);line-height:1.08;letter-spacing:-.01em;margin:8px 0 10px}
 .pdp .pprice{font-size:26px;font-weight:700;margin-bottom:4px}
 .pdp .pnote{font-size:13.5px;color:var(--muted);margin-bottom:16px}
-.pdp .lead{font-size:16.5px;color:#36413b;margin-bottom:20px}
+.pdp .lead{font-size:16.5px;color:#33364a;margin-bottom:20px}
 .pdp .buybox{display:grid;gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
 .field{display:grid;gap:8px;font-size:15px;font-weight:700}
 .buybox select.model{font:inherit;font-size:16px;font-weight:600;padding:13px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);min-height:50px}
 .buybox select.model:focus{outline:2px solid var(--green);outline-offset:1px}
 .model-note{font-size:13.5px;color:var(--muted);margin:-2px 0 2px}
-.model-miss{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 12px;border-radius:12px;border:1.5px dashed #9cc3a8;background:#f2f8f4;color:#1f4d36;font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-top:-2px}
+.model-miss{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 12px;border-radius:12px;border:1.5px dashed #9cc3a8;background:#f6eee8;color:#1e2347;font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-top:-2px}
 .model-miss:hover{background:#e6f2ea}
 .buy-row{display:flex;gap:10px;align-items:stretch}.buy-row .buy{flex:1;margin:0}
 .wa-icon{flex:none;width:58px;border:0;border-radius:14px;background:#25d366;color:#fff;display:grid;place-items:center;cursor:pointer}.wa-icon:hover{background:#1ebe5a}
 .field .hint{font-weight:400;color:var(--muted)}
 .pin{font:inherit;font-size:17px;padding:13px 12px;border-radius:10px;border:1px solid var(--line);background:var(--cream)}
 .pin-msg{font-size:13.5px;line-height:1.5;padding:10px 12px;border-radius:10px;background:#fbeeee;color:#7a1d23}
-.pin-msg.ok{background:#e9f2ec;color:#1f4d36}
+.pin-msg.ok{background:#e9f2ec;color:#1e2347}
 .pin-msg a{color:inherit;font-weight:700}
 .buy.alt-wa{background:#fff;color:var(--ink);border:1px solid var(--line);margin-top:0}
 .buy.alt-wa:hover{background:#f4f1ea}
@@ -1003,10 +1003,10 @@ const extraCss = `
 .checks li{font-size:14.5px;display:flex;gap:8px}
 .checks li::before{content:"✓";color:var(--green);font-weight:700}
 .specs{margin-top:26px;border-top:1px solid var(--line)}
-.specs h2,.pdp-steps h2{font-family:Prata,serif;font-size:20px;text-align:left;margin:18px 0 10px}
+.specs h2,.pdp-steps h2{font-family:Marcellus,serif;font-size:20px;text-align:left;margin:18px 0 10px}
 .specs dl{display:grid;grid-template-columns:140px 1fr;gap:8px 14px;font-size:14.5px}
 .specs dt{color:var(--muted)}
-.pdp-steps ol{padding-left:20px;display:grid;gap:6px;font-size:14.5px;color:#36413b}
+.pdp-steps ol{padding-left:20px;display:grid;gap:6px;font-size:14.5px;color:#33364a}
 .related{padding:10px 0 50px}
 .related h2{text-align:left;font-size:26px}
 .related .grid{grid-template-columns:repeat(4,1fr)}
@@ -1038,7 +1038,7 @@ const extraCss = `
 .co{position:absolute;left:50%;bottom:0;transform:translate(-50%,105%);width:min(520px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.18);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .co-wrap.open .co{transform:translate(-50%,0)}
 @media (min-width:700px){.co{top:50%;bottom:auto;border-radius:22px;transform:translate(-50%,-40%);opacity:0;transition:transform .25s,opacity .25s}.co-wrap.open .co{transform:translate(-50%,-50%);opacity:1}}
-.co h2{font-family:Prata,Georgia,serif;font-size:24px;margin:0 0 14px}
+.co h2{font-family:Marcellus,Georgia,serif;font-size:24px;margin:0 0 14px}
 .co-x{position:absolute;right:14px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:#f3efe7;font-size:22px;cursor:pointer}
 .co-sum{display:flex;gap:14px;align-items:center;background:#faf6ef;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:16px}
 .co-sum img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:10px;flex:none}
@@ -1051,13 +1051,13 @@ const extraCss = `
 .co-err{background:#fdecea;color:#a8332f;border-radius:10px;padding:9px 12px;font-size:14px;margin:4px 0 10px}
 .co-pay{width:100%;margin-top:4px;font-size:16px;padding:15px}
 .co-ic{width:18px;height:18px;vertical-align:-3px;fill:currentColor;margin-right:4px}
-.co-chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}.co-chips i{font-style:normal;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:#3a463f}
+.co-chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}.co-chips i{font-style:normal;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:#3a3d52}
 label small{font-weight:400;color:var(--muted);font-size:11.5px}
 .co-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:10px 0 2px;font-size:12px;color:var(--muted)}.co-trust span{display:inline-flex;align-items:center;gap:5px}.co-trust svg{width:16px;height:16px;color:var(--green)}
 .co-ways svg{width:16px;height:16px;fill:currentColor;flex:none}
 .co-row label small{font-weight:400;color:var(--muted);font-size:11.5px}
 .co-ways{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 6px}
-.co-ways span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#3a463f;border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:#fff}
+.co-ways span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#3a3d52;border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:#fff}
 .co-note{font-size:12px;color:var(--muted);text-align:center;margin:6px 0 0}
 body.co-lock{overflow:hidden}
 .buybar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;align-items:center;gap:12px;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.08);transform:translateY(110%);transition:transform .25s}
@@ -1067,13 +1067,13 @@ body.co-lock{overflow:hidden}
 @media (max-width:860px){.buybar{display:flex}body.has-buybar .wa-wrap{bottom:86px}}
 .ty{padding:30px 0 60px}.ty-card{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 24px;text-align:center}
 .ty-tick{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--green);color:#fff;font-size:34px;line-height:64px}
-.ty h1{font-family:Prata,Georgia,serif;font-size:clamp(26px,4vw,34px);margin:0 0 8px}
+.ty h1{font-family:Marcellus,Georgia,serif;font-size:clamp(26px,4vw,34px);margin:0 0 8px}
 .ty .co-sum{text-align:left;margin:18px 0}
 .ty-steps{text-align:left;margin:18px 0;padding-left:20px;line-height:1.5}.ty-steps li{margin:8px 0}
 .ty-wa{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;margin-top:8px}
 .ty-back{display:block;margin:14px 0 6px;color:var(--green);font-weight:600}
 .ty-note{font-size:13px;color:var(--muted)}
-.cm-hero{padding:14px 0 18px;max-width:720px}.cm-hero h1{font-family:Prata,Georgia,serif;font-size:clamp(30px,4.4vw,48px);line-height:1.06;margin:8px 0 10px}.cm-hero h1 em{color:#a8332f}
+.cm-hero{padding:14px 0 18px;max-width:720px}.cm-hero h1{font-family:Marcellus,Georgia,serif;font-size:clamp(30px,4.4vw,48px);line-height:1.06;margin:8px 0 10px}.cm-hero h1 em{color:#a8332f}
 .pdp.cm-grid{align-items:start}.cm-grid>*{min-width:0}.cm canvas{max-width:100%}
 .cm-own{display:flex;gap:8px;margin-top:10px}.cm-own input{flex:1;min-width:0;padding:12px;font:inherit;font-size:16px;border:1px solid #d8d0c2;border-radius:12px;background:#fff}.cm-own input:focus{outline:2px solid var(--green);border-color:var(--green)}.cm-own button{padding:0 18px;border:0;border-radius:12px;background:var(--green);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .cm-chip.custom{border-style:dashed}.cm-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.cm-mode{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink)}.cm-mode.on{background:var(--green);color:#fff;border-color:var(--green)}
@@ -1112,7 +1112,7 @@ body.co-lock{overflow:hidden}
 .sw-arts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .sw-art{display:grid;gap:4px;padding:6px;border:1px solid #d8d0c2;border-radius:14px;background:#fff;cursor:pointer;color:var(--ink);min-width:0}
 .sw-art img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:10px}.sw-art span{font-size:11.5px;line-height:1.25;text-align:center}
-.sw-art.on{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset;background:#f2f8f4}
+.sw-art.on{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset;background:#f6eee8}
 .sw-buy{margin-top:6px}.sw-cta{font-size:17px}.sw-cta:disabled{opacity:.55;cursor:not-allowed}
 .sw-tag{text-align:center;font-family:NVDancingH,cursive;font-size:22px;color:#1c603a;margin:12px 0 4px}
 @media (max-width:520px){.sw-arts{grid-template-columns:repeat(2,1fr)}.sw-stage::before{width:76px;height:76px}}
@@ -1120,10 +1120,10 @@ body.co-lock{overflow:hidden}
 .cm-colors{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .cm-color{display:grid;justify-items:center;gap:4px;width:72px;padding:8px 4px 6px;border:1px solid #d8d0c2;border-radius:12px;background:#fff;cursor:pointer;color:var(--ink)}
 .cm-color i{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.18);box-shadow:inset 0 -3px 6px rgba(0,0,0,.12)}
-.cm-color small{font-size:11px;color:var(--muted);line-height:1.2;text-align:center}.cm-color.on{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset;background:#f2f8f4}
+.cm-color small{font-size:11px;color:var(--muted);line-height:1.2;text-align:center}.cm-color.on{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset;background:#f6eee8}
 .cm-fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:10px}
 .cm-font{display:grid;gap:2px;justify-items:center;padding:10px 6px 8px;border:1px solid #d8d0c2;border-radius:12px;background:#fff;cursor:pointer;color:var(--ink);min-width:0}
-.cm-font.on{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset;background:#f2f8f4}
+.cm-font.on{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset;background:#f6eee8}
 .cm-font-name{font-size:24px;line-height:1.25;padding:0 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cm-font small{font-size:11.5px;color:var(--muted);font-family:inherit}
 .cm-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-top:10px}
 .cm-chip{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;text-align:left}
@@ -1136,7 +1136,7 @@ body.co-lock{overflow:hidden}
 .cm-hint{font-size:14px;color:var(--muted);margin:4px 0 12px}.cm-hint.warn{color:#a8332f;font-weight:600}
 .cm-actions{display:flex;gap:10px}.cm-actions .buy{flex:2}.cm-actions .ask{flex:1;margin:0}
 #cm-approve:disabled{opacity:.45;cursor:not-allowed}
-.cm-ok{background:#eef6f0;color:var(--green);border-radius:10px;padding:10px 12px;font-size:14px}
+.cm-ok{background:#f7e9e1;color:var(--green);border-radius:10px;padding:10px 12px;font-size:14px}
 .cm-team{margin-top:22px;padding:14px;border:1px dashed #cdbfa6;border-radius:14px;font-size:14px;background:#fffaf1}.cm-team a{color:var(--green);font-weight:700}
 .tm-setup{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.tm-setup>*{min-width:0}
 .tm-chips{max-height:260px;overflow:auto;padding:2px}
@@ -1156,10 +1156,10 @@ body.co-lock{overflow:hidden}
 .tm-img{position:relative;display:block;border:0;padding:0;background:#f4f1ec;cursor:pointer;aspect-ratio:1}.tm-img img{width:100%;height:100%;object-fit:cover;display:block}.tm-img img[src=""]{visibility:hidden}
 .tm-turn{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:15px;color:var(--ink)}
 .tm-card figcaption{padding:10px 12px 12px;display:grid;gap:3px;font-size:13px}.tm-card figcaption b{font-size:14px}.tm-card figcaption>span{color:var(--muted);line-height:1.4}
-.tm-own-tag{font-style:normal;font-size:11px;background:#eef6f0;color:var(--green);padding:1px 6px;border-radius:6px}
+.tm-own-tag{font-style:normal;font-size:11px;background:#f7e9e1;color:var(--green);padding:1px 6px;border-radius:6px}
 .tm-err{color:#a8332f!important;font-weight:600}.tm-note{color:#7a5200!important;font-size:12px}
 .tm-dl1{margin-top:6px;font:inherit;font-size:12.5px;padding:6px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
-.tm-send-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:10px 0 26px}.tm-send-box h2{margin:0 0 4px;font-family:Prata,Georgia,serif}
+.tm-send-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:10px 0 26px}.tm-send-box h2{margin:0 0 4px;font-family:Marcellus,Georgia,serif}
 .tm-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}.tm-fields input:not([type=radio]){font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--cream);font-weight:400}
 .tm-ship{align-content:start}.tm-ship label{font-weight:400;display:flex;gap:8px;align-items:center}
 .tm-more{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--green);font-weight:700;text-decoration:underline;cursor:pointer}
@@ -1174,30 +1174,30 @@ body.co-lock{overflow:hidden}
 .shown-on{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0}
 .model-help{font-size:12.5px;color:var(--muted);margin:-4px 0 2px}
 .cases-hero{padding:16px 0 22px;max-width:760px}
-.cases-hero h1{font-family:Prata,Georgia,serif;font-size:clamp(30px,4.4vw,48px);line-height:1.06;margin:8px 0 12px}.cases-hero h1 em{color:#a8332f}
+.cases-hero h1{font-family:Marcellus,Georgia,serif;font-size:clamp(30px,4.4vw,48px);line-height:1.06;margin:8px 0 12px}.cases-hero h1 em{color:#a8332f}
 .coll-letters{position:absolute;right:12px;bottom:12px;background:var(--green);color:#fff;font-weight:700;font-size:14px;padding:5px 11px;border-radius:99px}
 .chip-link{display:inline-flex;align-items:center;padding:8px 14px;border-radius:99px;border:1px solid var(--green);color:var(--green);font-size:14px;font-weight:600;text-decoration:none;background:#fff}
 .chip-link:hover{background:var(--green);color:#fff}
 .ini-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:20px 0 30px}
-.ini-hero h1{font-family:Prata,Georgia,serif;font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:8px 0 14px}
+.ini-hero h1{font-family:Marcellus,Georgia,serif;font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:8px 0 14px}
 .ini-hero h1 em{color:var(--red,#a8332f)}
 .ini-price{font-size:18px;margin:14px 0 4px}.ini-price s{color:var(--muted)}.ini-price b{font-size:28px;color:#a8332f}.ini-price span{display:inline-block;margin-left:6px;background:#a8332f;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;vertical-align:middle}
 .ini-pic{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}.ini-pic img{width:100%;height:auto;display:block}
-.ini-pick{padding:10px 0 34px}.ini-pick h2,section h2{font-family:Prata,Georgia,serif}
+.ini-pick{padding:10px 0 34px}.ini-pick h2,section h2{font-family:Marcellus,Georgia,serif}
 .letters{display:grid;grid-template-columns:repeat(13,1fr);gap:8px;margin-top:14px}
-.lt{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;font-family:Prata,Georgia,serif;font-size:22px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--muted)}
-.lt.ok{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 12px rgba(31,77,54,.25)}
+.lt{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;font-family:Marcellus,Georgia,serif;font-size:22px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.lt.ok{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 12px rgba(30,35,71,.25)}
 .lt{cursor:pointer;padding:0}
 .lt.ok{background:#fff;color:var(--green);border:2px solid var(--green);box-shadow:none}
 .lt.ok:hover{background:#eef4f0}
-.lt.ok.on{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(31,77,54,.25)}
+.lt.ok.on{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(30,35,71,.25)}
 .lt.soon{cursor:not-allowed;opacity:.38;background:#f6f1e8}
 .pdp.ini-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"gal title" "gal buy";grid-template-rows:auto 1fr;column-gap:44px;row-gap:0;align-items:start;padding:10px 0 26px}
 .ini-title{grid-area:title}.ini-gal{grid-area:gal}.ini-buy{grid-area:buy}
-.ini-title h1{font-family:Prata,Georgia,serif;font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin:6px 0 10px}
+.ini-title h1{font-family:Marcellus,Georgia,serif;font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin:6px 0 10px}
 .ini-gal .ini-pick{margin:16px 0 0}
 .ini-gal .letters{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin-top:10px}
-.ini-gal .lt{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-family:Prata,Georgia,serif;font-size:17px;font-weight:700;text-decoration:none}
+.ini-gal .lt{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-family:Marcellus,Georgia,serif;font-size:17px;font-weight:700;text-decoration:none}
 .ini-flat{margin:6px 0 40px}
 #pimg{transition:opacity .18s}#pimg.swap{opacity:.35}
 @media (max-width:860px){.pdp.ini-grid{grid-template-columns:1fr;grid-template-areas:"title" "gal" "buy";row-gap:14px}.ini-title h1{font-size:28px;margin:4px 0 6px}.ini-title .save{margin-bottom:12px}.ini-gal .letters{grid-template-columns:repeat(9,1fr)}.ini-gal .lt{font-size:18px}.ini-gal .gal-col,.ini-gal{position:static}}
@@ -1232,16 +1232,16 @@ body.co-lock{overflow:hidden}
 .trustbar a{color:var(--green);font-weight:600;text-decoration:none}.trustbar a:hover{text-decoration:underline}
 .tb-li{display:inline-flex;vertical-align:-3px}.tb-li svg{width:15px;height:15px}
 .tb-mob{display:none}
-@media (max-width:640px){.tb-mob{display:block;width:100%;text-align:center;font-weight:600;color:#1f4d36;font-size:11.5px;letter-spacing:-.1px}.tb-mob b{font-weight:700}.tb-wide,.tb-dot{display:none}.trustbar{font-size:12px}.tb-in{padding:6px 0;gap:2px 10px}}
+@media (max-width:640px){.tb-mob{display:block;width:100%;text-align:center;font-weight:600;color:#1e2347;font-size:11.5px;letter-spacing:-.1px}.tb-mob b{font-weight:700}.tb-wide,.tb-dot{display:none}.trustbar{font-size:12px}.tb-in{padding:6px 0;gap:2px 10px}}
 .trust-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .trust-links a{font-size:13px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .checks a,.trust a{color:var(--green);font-weight:600}
 .policy{max-width:760px;margin:0 auto;padding:10px 20px 50px}
-.policy h1{font-family:Prata,serif;font-size:clamp(30px,4.6vw,42px);line-height:1.1;margin:10px 0 6px}
+.policy h1{font-family:Marcellus,serif;font-size:clamp(30px,4.6vw,42px);line-height:1.1;margin:10px 0 6px}
 .policy .meta{margin-bottom:22px}
-.policy .lead{font-size:18px;color:#2b332f;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.policy h2{font-family:Prata,serif;font-size:23px;text-align:left;margin:30px 0 10px}
-.policy p,.policy li,.policy td,.policy th{font-size:16px;line-height:1.65;color:#2b332f}
+.policy .lead{font-size:18px;color:#2a2c3d;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.policy h2{font-family:Marcellus,serif;font-size:23px;text-align:left;margin:30px 0 10px}
+.policy p,.policy li,.policy td,.policy th{font-size:16px;line-height:1.65;color:#2a2c3d}
 .policy p,.policy ul,.policy ol,.policy table{margin:0 0 14px}
 .policy ul,.policy ol{padding-left:22px}
 .policy table{width:100%;border-collapse:collapse}
@@ -1255,23 +1255,23 @@ body.co-lock{overflow:hidden}
 .foot-links a{font-weight:500;color:var(--ink)}
 .intro-seo{max-width:760px;margin:0 auto;padding:10px 20px 40px;text-align:center;color:var(--muted);font-size:15px}
 .blog-hero{padding:44px 0 18px;text-align:center}
-.blog-hero h1{font-family:Prata,serif;font-size:clamp(32px,5vw,46px);letter-spacing:-.01em}
+.blog-hero h1{font-family:Marcellus,serif;font-size:clamp(32px,5vw,46px);letter-spacing:-.01em}
 .blog-hero p{color:var(--muted);margin-top:8px}
 .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:20px 0 56px}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
 .pcard .stage{aspect-ratio:16/10;padding:16px}
 .pcard .stage svg{height:100%;width:auto;max-width:100%}
 .pcard .pb{padding:16px 18px 20px;border-top:1px solid var(--line)}
-.pcard h2{font-family:Prata,serif;font-size:20px;font-weight:500;line-height:1.25;text-align:left;margin:6px 0 8px}
+.pcard h2{font-family:Marcellus,serif;font-size:20px;font-weight:500;line-height:1.25;text-align:left;margin:6px 0 8px}
 .pcard p{font-size:14px;color:var(--muted)}
 .meta{font-size:12.5px;color:var(--muted);font-weight:500;letter-spacing:.02em}
 .post{max-width:720px;margin:0 auto;padding:10px 20px 40px}
 .post .cover{border-radius:22px;border:1px solid var(--line);aspect-ratio:16/8;display:flex;align-items:center;justify-content:center;padding:20px;margin:18px 0 26px}
 .post .cover svg{height:100%;width:auto}
-.post h1{font-family:Prata,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.1;letter-spacing:-.01em;margin:10px 0 10px}
-.post .body{font-size:17px;line-height:1.7;color:#2b332f}
+.post h1{font-family:Marcellus,serif;font-size:clamp(30px,4.6vw,44px);line-height:1.1;letter-spacing:-.01em;margin:10px 0 10px}
+.post .body{font-size:17px;line-height:1.7;color:#2a2c3d}
 .post .body p,.post .body ul,.post .body table{margin:0 0 18px}
-.post .body h2{font-family:Prata,serif;font-size:26px;text-align:left;margin:34px 0 12px;line-height:1.2}
+.post .body h2{font-family:Marcellus,serif;font-size:26px;text-align:left;margin:34px 0 12px;line-height:1.2}
 .post .body h3{font-size:18px;margin:24px 0 8px}
 .post .body ul{padding-left:22px}
 .post .body li{margin-bottom:6px}
@@ -1281,11 +1281,11 @@ body.co-lock{overflow:hidden}
 .inline-prod{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 18px;text-decoration:none}
 .inline-prod .thumb{width:96px;height:96px;flex:none;display:flex;align-items:center;justify-content:center}
 .inline-prod .thumb svg{height:100%;width:auto}
-.inline-prod b{display:block;font-family:Prata,serif;font-weight:500;font-size:18px}
+.inline-prod b{display:block;font-family:Marcellus,serif;font-weight:500;font-size:18px}
 .inline-prod span{font-size:14px;color:var(--muted)}
 .inline-prod em{font-style:normal;font-weight:700;color:var(--green);font-size:14px}
 .cta-box{background:var(--green);color:#fff;border-radius:18px;padding:22px;margin:26px 0}
-.cta-box b{font-family:Prata,serif;font-size:22px;display:block;margin-bottom:6px}
+.cta-box b{font-family:Marcellus,serif;font-size:22px;display:block;margin-bottom:6px}
 .cta-box a{display:inline-block;margin-top:12px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;padding:10px 16px;border-radius:10px}
 @media (max-width:760px){
   .posts{grid-template-columns:1fr}
@@ -1441,7 +1441,7 @@ const CONFIG = {
       if (!o.ok) { reset(o.err || "Couldn’t start the payment. Please try again."); return; }
       const rz = new window.Razorpay({
         key: o.key, order_id: o.order_id, amount: o.amount, currency: "INR", name: "NevervoidStore", description: parts[0].slice(0, 120),
-        image: location.origin + "/images/nv-logo.png", prefill: { name: v.n, contact: "+91" + v.p, email: v.e }, theme: { color: "#1f4d36" },
+        image: location.origin + "/images/nv-logo.png", prefill: { name: v.n, contact: "+91" + v.p, email: v.e }, theme: { color: "#1e2347" },
         modal: { ondismiss: () => reset("") },
         handler: r => {
           payBtn.textContent = "Confirming your payment…";
@@ -1634,7 +1634,7 @@ function galleryHtml(p) {
   return g.replace(/<\/div>$/, `<div class="views cms-views" role="group" aria-label="Photos">${first ? view(first, "Photo 1").replace('class="view"', 'class="view on"') : ""}${extra}</div></div>`);
 }
 function galleryHtmlBase(p) {
-  return petGal(p, `<div class="gal-col"><div class="gallery ${p.cat}${p.photoMug ? " ph" : ""}" role="img" aria-label="${esc(p.name)} mock-up">${SALE.on ? `<span class="fx-badge big">−${SALE.pct}%</span>` : ""}${p.photoMug ? `<img id="pimg" class="photo" src="/images/mugs/${p.slug}-${p.view}.webp" alt="${esc(p.name)}" width="620" height="620"><div id="m3d" class="m3d" hidden data-wrap="/images/mugs/${p.slug}-wrap.webp" data-start="${p.view === "a" ? "3.1416" : "0"}"><span class="m3d-side" aria-live="polite"></span><span class="m3d-hint" aria-hidden="true">⟵ Drag to spin ⟶</span><span class="m3d-note">Illustration only · sides shown for a right-hand hold</span></div>` : p.real ? `<img id="pimg" class="photo" data-base="/images/cases/${p.folder}/" src="${p.imgFor(p.defaultModel)}" alt="${esc(p.name)}" width="600" height="800">` : (p.galleryArt || p.art)}${p.code ? `<canvas id="pcanvas" class="photo" width="1200" height="1600" hidden data-art="/images/cases/designs/${p.slug.replace(/-glass-phone-case$/, "")}-art.webp?v=8"></canvas>` : ""}</div>${p.shownOn ? `<p class="shown-on" id="shown-on">Shown on an ${p.shownOn}. Made to fit the phone you choose.</p>` : ""}${p.photoMug ? `<div class="views" role="group" aria-label="Mug views"><button type="button" class="view on" data-src="/images/mugs/${p.slug}-${p.view}.webp"><img src="/images/mugs/${p.slug}-${p.view}.webp" alt="" loading="lazy"><span>${p.view === "a" ? "Handle left" : "Handle right"}</span></button><button type="button" class="view" data-src="/images/mugs/${p.slug}-${p.alt}.webp"><img src="/images/mugs/${p.slug}-${p.alt}.webp" alt="" loading="lazy"><span>${p.alt === "a" ? "Handle left" : "Handle right"}</span></button>${p.noExtras ? "" : `<button type="button" class="view v360" data-spin="1" aria-label="3D preview of the design"><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="26" rx="19" ry="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 17l7 3-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Josefin Sans,sans-serif">3D</text></svg><span>3D preview</span></button>`}</div>${p.noExtras ? "" : `<figure class="flat-wrap"><img src="/images/mugs/${p.slug}-flat.webp" alt="Full wrap design for the ${esc(p.name)}" loading="lazy"><figcaption>The full design, as it wraps around the mug. The NevervoidStore watermark is only on this online preview, not on your mug.</figcaption></figure>`}` : ""}</div>`);
+  return petGal(p, `<div class="gal-col"><div class="gallery ${p.cat}${p.photoMug ? " ph" : ""}" role="img" aria-label="${esc(p.name)} mock-up">${SALE.on ? `<span class="fx-badge big">−${SALE.pct}%</span>` : ""}${p.photoMug ? `<img id="pimg" class="photo" src="/images/mugs/${p.slug}-${p.view}.webp" alt="${esc(p.name)}" width="620" height="620"><div id="m3d" class="m3d" hidden data-wrap="/images/mugs/${p.slug}-wrap.webp" data-start="${p.view === "a" ? "3.1416" : "0"}"><span class="m3d-side" aria-live="polite"></span><span class="m3d-hint" aria-hidden="true">⟵ Drag to spin ⟶</span><span class="m3d-note">Illustration only · sides shown for a right-hand hold</span></div>` : p.real ? `<img id="pimg" class="photo" data-base="/images/cases/${p.folder}/" src="${p.imgFor(p.defaultModel)}" alt="${esc(p.name)}" width="600" height="800">` : (p.galleryArt || p.art)}${p.code ? `<canvas id="pcanvas" class="photo" width="1200" height="1600" hidden data-art="/images/cases/designs/${p.slug.replace(/-glass-phone-case$/, "")}-art.webp?v=8"></canvas>` : ""}</div>${p.shownOn ? `<p class="shown-on" id="shown-on">Shown on an ${p.shownOn}. Made to fit the phone you choose.</p>` : ""}${p.photoMug ? `<div class="views" role="group" aria-label="Mug views"><button type="button" class="view on" data-src="/images/mugs/${p.slug}-${p.view}.webp"><img src="/images/mugs/${p.slug}-${p.view}.webp" alt="" loading="lazy"><span>${p.view === "a" ? "Handle left" : "Handle right"}</span></button><button type="button" class="view" data-src="/images/mugs/${p.slug}-${p.alt}.webp"><img src="/images/mugs/${p.slug}-${p.alt}.webp" alt="" loading="lazy"><span>${p.alt === "a" ? "Handle left" : "Handle right"}</span></button>${p.noExtras ? "" : `<button type="button" class="view v360" data-spin="1" aria-label="3D preview of the design"><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="26" rx="19" ry="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M38 17l7 3-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Jost,sans-serif">3D</text></svg><span>3D preview</span></button>`}</div>${p.noExtras ? "" : `<figure class="flat-wrap"><img src="/images/mugs/${p.slug}-flat.webp" alt="Full wrap design for the ${esc(p.name)}" loading="lazy"><figcaption>The full design, as it wraps around the mug. The NevervoidStore watermark is only on this online preview, not on your mug.</figcaption></figure>`}` : ""}</div>`);
 }
 function petGal(p, html) { const h = petHost(p); return h ? html.replace(/<\/div>$/, h + "</div>") : html; }
 
@@ -1707,7 +1707,7 @@ ${header("../","")}
       <h1>${esc(p.name)}</h1>
       ${priceHtml(p,"pprice")}${SALE.on ? `<div class="save">You save ${rupee(p.price - salePrice(p))} · ${SALE.label}</div>` : ""}
       <div class="pnote">Made to order · delivering to Bengaluru, Chennai, Mumbai, Hyderabad &amp; Kochi</div>
-      <div class="share"><button type="button" class="share-btn" data-share-url="${BASE}/products/${p.slug}.html" data-share-title="${esc(p.name)}" data-share-text="${esc(p.name)} · ${SALE.on ? rupee(salePrice(p)) + " in the " + SALE.label : rupee(p.price)} at NevervoidStore" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Share</span></button><div class="share-menu" hidden role="menu"><a role="menuitem" data-net="wa" target="_blank" rel="noopener">WhatsApp</a><a role="menuitem" data-net="fb" target="_blank" rel="noopener">Facebook</a><a role="menuitem" data-net="x" target="_blank" rel="noopener">X</a><button type="button" role="menuitem" data-net="copy">Copy link</button></div></div>
+      <div class="share"><button type="button" class="share-btn" data-share-url="${BASE}/products/${p.slug}.html" data-share-title="${esc(p.name)}" data-share-text="${esc(p.name)} · ${SALE.on ? rupee(salePrice(p)) + " (" + SALE.label + ")" : rupee(p.price)} at NevervoidStore" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Share</span></button><div class="share-menu" hidden role="menu"><a role="menuitem" data-net="wa" target="_blank" rel="noopener">WhatsApp</a><a role="menuitem" data-net="fb" target="_blank" rel="noopener">Facebook</a><a role="menuitem" data-net="x" target="_blank" rel="noopener">X</a><button type="button" role="menuitem" data-net="copy">Copy link</button></div></div>
       <p class="lead">${esc(p.long)}</p>
       <div class="buybox">
       ${orderBlock(p)}
@@ -1745,31 +1745,44 @@ ${(() => {
   const price = p => `<div class="hp-pr">${rupee(salePrice(p))}${SALE.on ? `<s>${rupee(p.price)}</s><i>−${SALE.pct}%</i>` : ""}</div>`;
   const pcard = (p, kind) => `<a class="hp-pc" href="products/${p.slug}.html"><div class="hp-ph"><img src="/images/products/${p.slug}.jpg" alt="${esc(p.name)}" width="1000" height="1000" loading="lazy"></div>${kind ? `<div class="hp-t">${kind}</div>` : ""}<h3>${esc(p.name)}</h3>${price(p)}</a>`;
   const kindOf = p => p.type === "case" ? "Glass phone case" : "Mug · 11oz";
-  const FEATURED = ["sausage-dog-christmas-mug", "christmas-elf-village-glass-phone-case", "i-regret-nothing-christmas-cat-mug", "baubles-and-gold-reindeer-glass-phone-case", "dear-santa-i-can-explain-mug", "knitted-christmas-puppies-glass-phone-case"].map(bySlug).filter(Boolean);
+  const FEATURED = ["same-moon-couple-mug", "cats-and-blooms-mug", "filter-coffee-for-two-mug", "life-is-better-with-dogs-mug", "jasmine-heart-love-mug", "rainy-auto-ride-couple-mug"].map(bySlug).filter(Boolean);
   const CASES = PRODUCTS.filter(p => p.collection === "cases");
   const RAIL = ["snowy-gnome", "pink-christmas-trees", "candy-cane-pattern", "three-gnomes", "midnight-baubles", "santa-by-the-tree", "ice-blue-wonderland", "festive-puppies"].map(c => bySlug(c + "-glass-phone-case")).filter(Boolean);
   const TRIO = ["nordic-ornaments", "christmas-elf-village", "golden-reindeer"];
-  const OCC = [["💘 Valentine’s", COUPLE_PATH + "/"], ["🎄 Christmas", "index.html#christmas"], ["🎂 Birthday", WISH_PATH + "/birthday/"], ["💐 For Mom", WISH_PATH + "/mom/"], ["👔 For Dad", WISH_PATH + "/dad/"], ["💞 Anniversary", WISH_PATH + "/anniversary/"], ["🐾 Pet lovers", "index.html#pets"], ["👵 Family", FAMILY_PATH + "/"], ["🙏 Thank you", WISH_PATH + "/thank-you/"], ["🏢 Office & team", "corporate.html"]];
+  const OCC = [["💘 Valentine’s", COUPLE_PATH + "/"], ["🎂 Birthday", WISH_PATH + "/birthday/"], ["💐 For Mom", WISH_PATH + "/mom/"], ["👔 For Dad", WISH_PATH + "/dad/"], ["💞 Anniversary", WISH_PATH + "/anniversary/"], ["🐾 Pet lovers", "index.html#pets"], ["👵 Family", FAMILY_PATH + "/"], ["🙏 Thank you", WISH_PATH + "/thank-you/"], ["🏢 Office & team", "corporate.html"], ["🎄 Christmas", "index.html#christmas"]];
   const SHOW_XMAS = false;   // set false after Christmas to remove the Christmas panel
   return `
   <div class="wrap">
-    <section class="hp-hero">
-      <div>
+    <section class="hp-hero hp2">
+      <div class="hp2-tx">
         <div class="hp-kick">Personalised gifts · made to order</div>
-        <h1>Make everyday things <em>personal</em></h1>
-        <p>Thoughtful mugs, personalised gifts and phone cases made just for you.</p>
-        <div class="hp-ctas"><a class="hp-btn" href="#shop">Explore the collection</a><a class="hp-lnk" href="#personalise">Shop personalised gifts</a></div>
-        <div class="hp-meta"><b>Delivered in 4–9 days</b> to ${ADMIN.cities.and}</div>
+        <h1>Gifts with their name, their pet, <em>their photo.</em></h1>
+        <p>Mugs and phone cases printed just for them. See a preview before you pay, delivered in 4–9 days.</p>
+        <div class="hp-ctas"><a class="hp-btn" href="#personalise">Personalise a gift</a><a class="hp-lnk" href="#shop">Shop all designs →</a></div>
+        <ul class="hp2-trust"><li>Preview before print</li><li>Secure Razorpay checkout</li><li>${ADMIN.cities.and}</li></ul>
       </div>
-      <div class="hp-hg">
-        <a href="custom-mug/"><img src="/images/custom-name-mug.jpg" alt="Personalised name mug" width="620" height="620"><span>Their name</span></a>
-        <a href="products/custom-pet-portrait-mug.html"><img src="/images/pet-mug.jpg" alt="Custom pet portrait mug" width="620" height="620"><span>Your pet</span></a>
-        <a href="cases/"><img src="/images/products/nordic-ornaments-glass-phone-case.jpg" alt="Glass phone case" width="1000" height="1000"><span>Phone cases</span></a>
-        <a href="${WISH_PATH}/"><img src="/images/send-a-wish.jpg" alt="Mug with your own wish" width="620" height="620"><span>Your wish</span></a>
+      <div class="hp2-picks">${[
+        [bySlug("custom-pet-portrait-mug"), "/images/pet-mug.jpg", "Your pet’s portrait mug", "Add your pet", "products/custom-pet-portrait-mug.html"],
+        [PRODUCTS.find(p => p.id === "mug-custom"), "/images/custom-name-mug.jpg", "Name &amp; message mug", "Add a name", "custom-mug/"],
+        [bySlug("custom-pet-iphone-case"), "/images/case-photo-sample.jpg", "Your photo phone case", "Add your photo", "products/custom-pet-iphone-case.html"],
+      ].filter(x => x[0]).map(([p, img, name, cta, href]) => `<a class="hp2-pk" href="${href}"><div class="hp2-im">${SALE.on ? `<i class="hp2-off">${SALE.pct}% off</i>` : ""}<img src="${img}" alt="${name}" width="620" height="620">${img.includes("sample") ? `<em class="hp2-rep">Sample photo</em>` : ""}</div><div class="hp2-pt"><b>${name}</b><span class="hp2-pr">${SALE.on ? `<s>${rupee(p.price)}</s>` : ""}${rupee(salePrice(p))}</span><span class="hp2-go">${cta}</span></div></a>`).join("")}</div>
+    </section>
+
+    <section class="hp-sec hp-first" aria-labelledby="hp-cat">
+      <div class="hp-h"><h2 id="hp-cat">Shop by category</h2></div>
+      <div class="hp2-cats">
+        <a class="hp2-ct" href="#shop" data-filter="mug"><div class="hp2-ci"><span>${PRODUCTS.filter(p => p.type === "mug").length}+ designs</span><img src="/images/products/cats-and-blooms-mug.jpg" alt="Mugs" width="1000" height="1000" loading="lazy"></div><b>Mugs</b><small>Ready designs &amp; custom</small></a>
+        <a class="hp2-ct" href="cases/"><div class="hp2-ci"><span>iPhone · Galaxy · OnePlus</span><em class="hp2-rep">Sample photo</em><img src="/images/case-photo-sample.jpg" alt="Phone cases" width="1000" height="1000" loading="lazy"></div><b>Phone cases</b><small>Your photo or our designs</small></a>
+        <div class="hp2-ct hp2-soon"><div class="hp2-ci"><span class="hp2-new">Launching soon</span><img src="/images/sipper-600ml-wm.jpg" alt="Sipper bottle" width="1100" height="1100" loading="lazy"></div><b>Sippers</b><small>600 ml, with carabiner</small></div>
+        <a class="hp2-ct" href="#personalise"><div class="hp2-ci"><img src="/images/send-a-wish.jpg" alt="Personalised mugs" width="620" height="620" loading="lazy"></div><b>Personalised</b><small>Names, pets, photos, wishes</small></a>
+        <a class="hp2-ct" href="corporate.html"><div class="hp2-ci"><img src="/images/custom-name-mug.jpg" alt="Corporate gifts" width="620" height="620" loading="lazy"></div><b>Corporate</b><small>Logo &amp; names, no minimum</small></a>
       </div>
     </section>
 
-    <div class="nv-tick" aria-hidden="true"><div>${[1,2].map(()=>`<span>✦ Made to order</span><span>✦ See it before you buy</span><span>✦ Your photo, your words</span><span>✦ Delivered in 4–9 days</span><span>✦ ${ADMIN.cities.and}</span><span>✦ Secure payments by Razorpay</span>`).join("")}</div></div>
+    <section class="hp-sec hp-tight" aria-labelledby="hp-feat">
+      <div class="hp-h"><h2 id="hp-feat">Gifts people love to give</h2><a href="#shop">View all →</a></div>
+      <div class="hp-fp">${FEATURED.map(p => pcard(p, kindOf(p))).join("")}</div>
+    </section>
 
     <section class="hp-sec hub" id="hub" aria-labelledby="hub-h">
       <div class="hub-tx">
@@ -1790,28 +1803,8 @@ ${(() => {
       </div>
     </section>
     <script defer src="/assets/photohub.js"></script>
-
-    <section class="hp-sec hp-first" aria-labelledby="hp-cat">
-      <div class="hp-h"><h2 id="hp-cat">Shop by category</h2></div>
-      <div class="hp-cats">
-        <a class="hp-cat" href="#personalise"><div class="hp-ph"><img src="/images/family-mug.jpg" alt="Personalised family mug" width="620" height="620" loading="lazy"></div><h3>Personalised Mugs</h3><p>Add a name, message or personal touch.</p><span class="hp-go">Shop →</span></a>
-        <a class="hp-cat" href="index.html#pets"><div class="hp-ph"><img src="/images/products/life-is-better-with-dogs-mug.jpg" alt="Life Is Better With Dogs mug" width="1000" height="1000" loading="lazy"></div><h3>Pet Gifts</h3><p>Celebrate the companions who make life special.</p><span class="hp-go">Shop →</span></a>
-        <a class="hp-cat" href="cases/"><div class="hp-ph hp-trio">${TRIO.map(t => `<img src="/images/cases/designs/${t}-sm.webp" alt="" width="480" height="640" loading="lazy">`).join("")}<b class="hp-cnt">${CASES.length} designs</b></div><h3>Phone Cases</h3><p>Find a design that suits your phone.</p><span class="hp-go">Shop →</span></a>
-        <a class="hp-cat" href="index.html#christmas"><div class="hp-ph"><img src="/images/products/dear-santa-i-can-explain-mug.jpg" alt="Dear Santa, I Can Explain mug" width="1000" height="1000" loading="lazy"></div><h3>Ready-made Gifts</h3><p>Thoughtful designs, ready to gift.</p><span class="hp-go">Shop →</span></a>
-      </div>
-    </section>
-
-    <section class="hp-sec hp-tight" aria-labelledby="hp-feat">
-      <div class="hp-h"><h2 id="hp-feat">Featured</h2><a href="#shop">View all →</a></div>
-      <div class="hp-fp">${FEATURED.map(p => pcard(p, kindOf(p))).join("")}</div>
-    </section>
+    <script>document.addEventListener("click",function(e){var a=e.target.closest("[data-filter]");if(!a)return;var b=document.querySelector('#filters [data-f="'+a.dataset.filter+'"]');if(b)setTimeout(function(){b.click()},50);});</script>
     ${(() => { const rp = PRODUCTS.find(p => REALPH[p.slug]); return rp ? `<div class="hp-sec hp-tight">${realBlock(rp, "", true)}</div>` : ""; })()}
-
-    <section class="hp-sec hp-tight hp-rail" aria-labelledby="hp-cases">
-      <div class="hp-h"><h2 id="hp-cases">Phone cases</h2><a href="cases/">See all ${CASES.length} designs →</a></div>
-      <p class="hp-note">📱 For iPhone 11–17, Galaxy S22–S25 and OnePlus 11 &amp; 12 · pick your phone on the next page</p>
-      <div class="hp-fp hp-fp8">${RAIL.map(p => pcard(Object.assign({}, p, {name: p.name.replace(/ Glass Case$/, "")}), "")).join("")}</div>
-    </section>
   </div>
 
   <section class="hp-sec hp-ps" id="personalise" aria-labelledby="hp-ps"><div class="wrap hp-psg">
@@ -1849,10 +1842,10 @@ ${(() => {
     <div class="hp-h hp-all"><h2>All products</h2></div>
     <div class="filters" id="filters">
       <button class="on" data-f="all">All</button>
-      <button data-f="christmas">🎄 Christmas</button>
-      <button data-f="pets">🐾 Pets</button>
       <button data-f="mug">Mugs</button>
       <button data-f="case">Phone cases</button>
+      <button data-f="pets">🐾 Pets</button>
+      <button data-f="christmas">🎄 Christmas</button>
       <a class="chip-link" href="initials/">🔤 Initials A–Z</a>
     </div>
     <div class="grid" id="grid">
@@ -1879,7 +1872,7 @@ ${(() => { const list = PRODUCTS.filter(p => !p.collection).map(p => card(p, "")
     <details><summary>How can I pay?</summary><p>Securely online through Razorpay with UPI, debit or credit card, or netbanking. You get a receipt by email straight away.</p></details>
     <details><summary>Can I return or exchange an order?</summary><p>Every piece is made to order for you, so we can't take back items for a change of mind. If anything arrives damaged, defective or wrong, we replace it free. See our <a href="policies/returns.html">returns policy</a>.</p></details>
   </div>
-  <p class="intro-seo">Nevervoid Store makes Christmas mugs, pet mugs, custom pet portrait mugs and glass phone cases to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi. Each piece is printed fresh for you.</p>
+  <p class="intro-seo">Nevervoid Store makes personalised mugs, pet mugs, custom pet portrait mugs and glass phone cases to order, delivered to Bengaluru, Chennai, Mumbai, Hyderabad and Kochi. Each piece is printed fresh for you.</p>
 </main>
 ${footer("")}`;
 }
@@ -2048,7 +2041,7 @@ fs.copyFileSync(path.join(SRC,"custommug","petmaker.js"), path.join(OUT,"assets"
 fs.copyFileSync(path.join(SRC,"custommug","photohub.js"), path.join(OUT,"assets","photohub.js"));
 fs.copyFileSync(path.join(SRC,"motion.js"), path.join(OUT,"assets","motion.js"));
 fs.copyFileSync(path.join(SRC,"custommug","welcome.js"), path.join(OUT,"assets","welcome.js"));
-fs.mkdirSync(path.join(OUT,"images"),{recursive:true}); fs.copyFileSync(path.join(SRC,"sample-dog.jpg"), path.join(OUT,"images","sample-dog.jpg")); fs.copyFileSync(path.join(SRC,"sample-puppy.jpg"), path.join(OUT,"images","sample-puppy.jpg"));  // stock photo (Unsplash, Berkay Gumustekin), shown as "Representation only"  // stock photo (Unsplash, Alvan Nee), shown as "Representation only"
+fs.mkdirSync(path.join(OUT,"images"),{recursive:true}); fs.copyFileSync(path.join(SRC,"sample-dog.jpg"), path.join(OUT,"images","sample-dog.jpg")); fs.copyFileSync(path.join(SRC,"sipper-600ml-wm.jpg"), path.join(OUT,"images","sipper-600ml-wm.jpg")); fs.copyFileSync(path.join(SRC,"case-photo-sample.jpg"), path.join(OUT,"images","case-photo-sample.jpg")); fs.copyFileSync(path.join(SRC,"sample-puppy.jpg"), path.join(OUT,"images","sample-puppy.jpg"));  // stock photo (Unsplash, Berkay Gumustekin), shown as "Representation only"  // stock photo (Unsplash, Alvan Nee), shown as "Representation only"
 fs.copyFileSync(path.join(SRC,"custommug","wish.js"), path.join(OUT,"assets","wish.js"));
 fs.copyFileSync(path.join(SRC,"custommug","swipe.js"), path.join(OUT,"assets","swipe.js"));
 fs.mkdirSync(path.join(OUT,"assets","wish"),{recursive:true}); fs.readdirSync(path.join(SRC,"wish")).forEach(f => fs.copyFileSync(path.join(SRC,"wish",f), path.join(OUT,"assets","wish",f)));
@@ -2096,7 +2089,7 @@ fs.writeFileSync(path.join(OUT,"robots.txt"), `User-agent: *\nAllow: /\nDisallow
 const urls = [BASE+"/", BASE+"/custom-mug/", BASE+"/"+FAMILY_PATH+"/", BASE+"/"+COUPLE_PATH+"/", BASE+"/"+WISH_PATH+"/", ...Object.values(WISH_OCC).map(x => `${BASE}/${WISH_PATH}/${x.seo.slug}/`), BASE+"/team/", BASE+"/new-employee-welcome-mugs/", BASE+"/cases/", BASE+"/initials/", ...INITIALS().map(p => `${BASE}/initials/${p.letter.toLowerCase()}/`), BASE+"/corporate.html", BASE+"/blog/index.html", BASE+"/wall-art/", ...PAGES.map(pg=>`${BASE}/policies/${pg.slug}.html`), ...POSTS.map(p=>`${BASE}/blog/${p.slug}.html`), ...PRODUCTS.map(p=>`${BASE}/products/${p.slug}.html`), ...CMS_PAGES.map(pg=>`${BASE}/${pg.slug}/`)];
 fs.writeFileSync(path.join(OUT,"sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT,"404.html"), `${head({title:"Page not found | Nevervoid Store", desc:"This page doesn't exist. Browse our Christmas mugs, pet mugs and phone cases.", url:BASE+"/404.html", image:BASE+"/images/og-home.jpg", root:"/"})}
-<body>${header("/","")}<main class="wrap" style="text-align:center;padding:80px 20px"><h1 style="font-family:Prata,serif;font-size:40px">This page wandered off</h1><p style="color:var(--muted);margin:10px 0 24px">Let's get you back to the mugs.</p><a class="buy" style="display:inline-block;padding:12px 22px" href="/index.html">Browse all products</a></main><script>
+<body>${header("/","")}<main class="wrap" style="text-align:center;padding:80px 20px"><h1 style="font-family:Marcellus,serif;font-size:40px">This page wandered off</h1><p style="color:var(--muted);margin:10px 0 24px">Let's get you back to the mugs.</p><a class="buy" style="display:inline-block;padding:12px 22px" href="/index.html">Browse all products</a></main><script>
 // Old links (from the earlier Shopify store, Google, ads or shares) go to the closest page instead of a dead end
 (function () {
   var p = location.pathname.toLowerCase().replace(/\\/+$/, ""), go = null;

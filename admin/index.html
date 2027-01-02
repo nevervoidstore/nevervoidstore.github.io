@@ -6,19 +6,19 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Admin · NevervoidStore</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Parisienne&family=Prata&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Marcellus&family=Parisienne&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1c2420;--muted:#5d6862;--cream:#fbf6ec;--green:#1f4d36;--red:#b3262e;--gold:#d9a441;--line:#e6dfd0;--soft:#f3ecdf}
+:root{--ink:#1c2420;--muted:#5d6862;--cream:#fbf6ec;--green:#1e2347;--red:#d8613c;--gold:#d9a441;--line:#e6dfd0;--soft:#f3ecdf}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:"Josefin Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45;font-size:16px;min-height:100vh;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+body{font-family:Jost,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45;font-size:16px;min-height:100vh;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
 html{font-synthesis:style}body{font-size-adjust:.5}
-h1,h2,h3{font-family:Prata,Georgia,serif;font-weight:700;line-height:1.15}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:700;line-height:1.15}
 a{color:var(--green)}
 .top{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
-.logo{font-family:Prata,serif;font-weight:700;font-size:19px}
-.logo small{font-family:"Josefin Sans";font-weight:500;font-size:12px;color:var(--muted);margin-left:6px;letter-spacing:.04em;text-transform:uppercase}
+.logo{font-family:Marcellus,serif;font-weight:700;font-size:19px}
+.logo small{font-family:Jost;font-weight:500;font-size:12px;color:var(--muted);margin-left:6px;letter-spacing:.04em;text-transform:uppercase}
 .top .sp{flex:1}
 .pill{font-size:13px;border-radius:999px;padding:4px 10px;background:#fff;border:1px solid var(--line);white-space:nowrap}
 .pill.live{background:#e5f1e9;border-color:#bcd9c6;color:var(--green)}
@@ -169,7 +169,7 @@ textarea.code{font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height
       <h3 style="font-size:19px">Sale</h3>
       <label class="tog"><input type="checkbox" id="st-sale_on"> Sale is on</label>
       <label class="field"><span>Discount (%)</span><input type="number" min="0" max="90" inputmode="numeric" id="st-sale_percent"></label>
-      <label class="field"><span>Sale name</span><input type="text" id="st-sale_name" placeholder="New Year Sale"></label>
+      <label class="field"><span>Sale name</span><input type="text" id="st-sale_name" placeholder="Launch Offer"></label>
       <label class="field"><span>Sale ends</span><input type="date" id="st-sale_ends"></label>
     </div>
     <div class="card">
@@ -295,7 +295,7 @@ function loadImg(file) {
 }
 function watermark(ctx, W, H) {
   var size = Math.max(18, Math.round(W / 34)), text = "NevervoidStore";
-  ctx.save(); ctx.font = "700 " + size + "px 'Josefin Sans', Arial, sans-serif";
+  ctx.save(); ctx.font = "700 " + size + "px Jost, Arial, sans-serif";
   var tw = ctx.measureText(text).width, sx = tw + size * 3, sy = size * 4.2;
   ctx.translate(W / 2, H / 2); ctx.rotate(-24 * Math.PI / 180);
   var R = Math.hypot(W, H);
@@ -721,7 +721,7 @@ function loadPage(pg) {
   var fr = $("#site");
   fetch(pg + (pg.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
     html = html.replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/\son[a-z]+="[^"]*"/gi, "").replace(/<head([^>]*)>/i, '<head$1><base href="' + location.origin + pg.replace(/[^/]*$/, "") + '">');
-    html = html.replace("</head>", "<style>[data-nv-ed]{outline:2px dashed #d9a441!important;outline-offset:2px;background:rgba(217,164,65,.08)}[contenteditable=true]{outline:3px solid #1f4d36!important;outline-offset:3px;background:#fff!important;cursor:text}" +
+    html = html.replace("</head>", "<style>[data-nv-ed]{outline:2px dashed #d9a441!important;outline-offset:2px;background:rgba(217,164,65,.08)}[contenteditable=true]{outline:3px solid #1e2347!important;outline-offset:3px;background:#fff!important;cursor:text}" +
       "html{scroll-behavior:auto}details>*{display:block}</style></head>");
     fr.onload = function () { wireFrame(fr.contentDocument); };
     fr.srcdoc = html;

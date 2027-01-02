@@ -128,7 +128,7 @@ const CONFIG = {
       if (!o.ok) { reset(o.err || "Couldn’t start the payment. Please try again."); return; }
       const rz = new window.Razorpay({
         key: o.key, order_id: o.order_id, amount: o.amount, currency: "INR", name: "NevervoidStore", description: parts[0].slice(0, 120),
-        image: location.origin + "/images/nv-logo.png", prefill: { name: v.n, contact: "+91" + v.p, email: v.e }, theme: { color: "#1f4d36" },
+        image: location.origin + "/images/nv-logo.png", prefill: { name: v.n, contact: "+91" + v.p, email: v.e }, theme: { color: "#1e2347" },
         modal: { ondismiss: () => reset("") },
         handler: r => {
           payBtn.textContent = "Confirming your payment…";

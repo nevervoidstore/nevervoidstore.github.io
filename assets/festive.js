@@ -1,6 +1,6 @@
 /* Festive season layer. Sale settings come from the site build. */
 (function(){
-  var S = {"on":true,"pct":20,"ends":"2027-01-31","label":"New Year Sale"};
+  var S = {"on":true,"pct":20,"ends":"2027-01-31","label":"Launch Offer"};
   if (!S.on) return;
   var end = new Date(S.ends + "T23:59:59+05:30"), now = new Date();
   if (now > end) return;
@@ -11,7 +11,7 @@
   var corp = /corporate\.html$/.test(location.pathname);
   bar.innerHTML = corp
     ? "🎁 Corporate &amp; bulk orders · made to order, delivery timelines confirmed with your quote" + '<a href="#quote">Get a quote →</a>'
-    : "✨ " + S.label + " · <b>" + S.pct + "% off</b> all mugs &amp; cases" +
+    : "✨ New brand launch · <b>" + S.pct + "% off</b> all mugs &amp; cases for a limited time" +
     '<a href="' + home + '">Shop now →</a>';
   document.body.insertBefore(bar, document.body.firstChild);
 

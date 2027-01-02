@@ -36,7 +36,7 @@
       if (!on) { raf = 0; return; }
       g.clearRect(0, 0, w, h);
       for (var i = 0; i < P.length; i++) { var p = P[i]; p.y -= p.v; p.t += .03; if (p.y < -6) { p.y = h + 6; p.x = Math.random() * w; }
-        var a = .35 + .45 * Math.sin(p.t); g.globalAlpha = Math.max(0, a); g.fillStyle = p.gold ? "#d9a441" : "#2f7a55";
+        var a = .35 + .45 * Math.sin(p.t); g.globalAlpha = Math.max(0, a); g.fillStyle = p.gold ? "#e9a23b" : "#d8613c";
         g.beginPath(); g.arc(p.x + Math.sin(p.t * .7) * 6, p.y, p.r, 0, 6.283); g.fill();
         if (p.r > 1.9) { g.globalAlpha = Math.max(0, a * .5); g.fillRect(p.x + Math.sin(p.t * .7) * 6 - p.r * 2.4, p.y - .4, p.r * 4.8, .8); g.fillRect(p.x + Math.sin(p.t * .7) * 6 - .4, p.y - p.r * 2.4, .8, p.r * 4.8); } }
       raf = requestAnimationFrame(draw);
@@ -57,7 +57,7 @@
     if (f) f.addEventListener("change", function () { hub.classList.remove("nv-flash"); void hub.offsetWidth; setTimeout(function () { hub.classList.add("nv-flash"); }, 350); });
   }
   // gentle 3D tilt toward the pointer (mouse only)
-  if (fine) document.querySelectorAll(".hp-hg a, .card, .hp-cat .hp-ph, .hub-case").forEach(function (el) {
+  if (fine) document.querySelectorAll(".hp-hg a, .card, .hp-cat .hp-ph").forEach(function (el) {
     el.classList.add("nv-tilt");
     el.addEventListener("pointermove", function (e) { var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       el.style.setProperty("--rx", (-y * 7).toFixed(2) + "deg"); el.style.setProperty("--ry", (x * 9).toFixed(2) + "deg"); el.style.setProperty("--mx", (x * 100 + 50) + "%"); el.style.setProperty("--my", (y * 100 + 50) + "%"); });
